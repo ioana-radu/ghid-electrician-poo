@@ -32,8 +32,7 @@ public:
     NivelTreasureHunt(const NivelTreasureHunt& altul);
     friend void swap(NivelTreasureHunt& first, NivelTreasureHunt& second) noexcept;
     NivelTreasureHunt& operator=(NivelTreasureHunt altul);
-    NivelTreasureHunt(NivelTreasureHunt&& altul) noexcept = default;
-    NivelTreasureHunt& operator=(NivelTreasureHunt&& altul) noexcept = default;
+    NivelTreasureHunt(NivelTreasureHunt&& altul) = default;
     ~NivelTreasureHunt();
 
     // Getteri
