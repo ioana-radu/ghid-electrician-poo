@@ -32,6 +32,15 @@ std::unique_ptr<ComponentaElectronica> AcumulatorLitiu::clone() const {
 }
 
 double AcumulatorLitiu::simuleazaFunctionare(double parametruMediu, double tensiuneAlimentare) {
+    const EnergieWh rezerva = rezervaDisponibila(tensiuneAlimentare);
+    if (parametruMediu < 0.0) {
+        throw ConfiguratieInvalidaException("Parametrul de energie pentru acumulator nu poate fi negativ!");
+    }
+    ++cicluriIncarcare;
+    return rezerva.valoareNumerica();
+}
+
+EnergieWh AcumulatorLitiu::rezervaDisponibila(double tensiuneAlimentare) const {
     if (!getEsteFunctionala()) {
         throw ComponentaDefectaException("Bancul de baterii '" + getDenumire() + "' este defect sau celulele sunt desincronizate!");
     }
@@ -40,15 +49,12 @@ double AcumulatorLitiu::simuleazaFunctionare(double parametruMediu, double tensi
                                         std::to_string(tensiuneAlimentare) + " V) este periculoasa!");
     }
 
-    // parametruMediu reprezinta consumul sau incarcarea neta (in Wh)
-    if (parametruMediu < 0.0) {
-        throw ConfiguratieInvalidaException("Parametrul de energie pentru acumulator nu poate fi negativ!");
-    }
+    return EnergieWh(calculeazaEnergieTotalaWh() * (nivelIncarcareProcent / 100.0));
+}
 
-    ++cicluriIncarcare;
-    // Returneaza energia disponibila in Wh = Ah * V * (SoC / 100)
-    const double energieDisponibilaWh = capacitateAmperiOra * getTensiuneNominala() * (nivelIncarcareProcent / 100.0);
-    return energieDisponibilaWh;
+EnergieWh AcumulatorLitiu::energieInInterval(const IntervalSera&, double, double tensiune) {
+    (void)rezervaDisponibila(tensiune);
+    return EnergieWh(0);
 }
 
 std::string AcumulatorLitiu::getTipComponenta() const {

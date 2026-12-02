@@ -1,5 +1,6 @@
 #undef NDEBUG
 #include <cassert>
+#include <cmath>
 #include <memory>
 #include <sstream>
 #include <string>
@@ -16,10 +17,6 @@
 #include "PanouSolar.h"
 #include "SenzorMonitorizare.h"
 
-static_assert(ModulTeoretic::dificultateMin == 1, "Dificultatea minima trebuie sa fie 1");
-static_assert(ModulTeoretic::dificultateMax == 5, "Dificultatea maxima trebuie sa fie 5");
-static_assert(ModulTeoretic::puncteBonusPerIncrement == 10, "Bonusul per incrementare trebuie sa fie 10");
-
 int main() {
     // =========================================================================
     // PARTEA 1: Testare ModulTeoretic
@@ -31,6 +28,8 @@ int main() {
         assert(mImplicit.getPuncte() == 0);
         assert(!mImplicit.getEsteDeblocat());
         assert(mImplicit.esteRecomandatPentruIncepatori());
+        assert(ModulTeoretic::limiteazaDificultatea(0) == 1);
+        assert(ModulTeoretic::limiteazaDificultatea(6) == 5);
 
         ModulTeoretic mParam("Circuite Serie-Paralel", 2, 50, true);
         assert(mParam.getDenumire() == "Circuite Serie-Paralel");
@@ -66,6 +65,15 @@ int main() {
         std::ostringstream oss;
         mParam.afiseazaDetaliiEtapa(oss);
         assert(oss.str().find("Circuite") != std::string::npos);
+        std::istringstream dateModul("Comanda_pompei 4 20 1");
+        dateModul >> copie;
+        assert(!dateModul.fail());
+        assert(copie.getDenumire() == "Comanda_pompei");
+        assert(mParam < copie);
+        std::istringstream dateInvalide("Modul_invalid 8 20 1");
+        dateInvalide >> copie;
+        assert(dateInvalide.fail());
+        assert(copie.getDenumire() == "Comanda_pompei");
     }
 
     // =========================================================================
@@ -248,7 +256,9 @@ int main() {
         assert(circuit.getComponenteSecundare().size() == 2);
 
         // Simulare polimorfica prin pointerul de baza
-        const double bilant = circuit.simuleazaSarcinaCircuit(500.0);
+        const IrigareProgramata programata;
+        const double bilant = circuit.simuleazaSarcinaCircuit(
+            IntervalSera(500.0, 40.0, 30.0, 15.0), programata).valoareNumerica();
         assert(bilant > 0.0);
 
         // Downcast cu dynamic_cast
@@ -278,6 +288,27 @@ int main() {
     }
 
     // =========================================================================
+    // Bilant in Wh si cele doua politici de irigare
+    {
+        CircuitElectric circuit("Sera", 24.0);
+        circuit.conecteazaComponentaPrincipala(
+            std::make_unique<PanouSolar>("Panou", 24.0, 8.0, true, 0.20, 1.0, 0.0));
+        circuit.adaugaComponentaSecundara(
+            std::make_unique<ActuatorSera>("Pompa", 24.0, 2.0, true, "Irigare", 48.0));
+        const IrigareProgramata programata;
+        const auto bilant = circuit.simuleazaSarcinaCircuit(IntervalSera(600.0, 20.0, 30.0, 15.0), programata);
+        assert(std::abs(bilant.valoareNumerica() - 48.0) < 1e-9);
+
+        circuit.adaugaComponentaSecundara(
+            std::make_unique<SenzorMonitorizare>("Senzor", 24.0, 0.05, true, "Umiditate sol",
+                                                30.0, 0.0, SenzorMonitorizare::Rol::UmiditateSol));
+        const IrigareDupaUmiditate automata;
+        const auto solUscat = circuit.simuleazaSarcinaCircuit(IntervalSera(600.0, 20.0, 30.0, 15.0), automata);
+        const auto solUmed = circuit.simuleazaSarcinaCircuit(IntervalSera(600.0, 30.0, 30.0, 15.0), automata);
+        assert(std::abs(solUscat.valoareNumerica() - 47.82) < 1e-9);
+        assert(std::abs(solUmed.valoareNumerica() - 59.82) < 1e-9);
+    }
+
     // PARTEA 8: Testare Ierarhie Excepții
     // =========================================================================
     {

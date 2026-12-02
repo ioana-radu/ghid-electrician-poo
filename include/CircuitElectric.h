@@ -33,7 +33,6 @@ public:
 
     // Mutare (Move semantics)
     CircuitElectric(CircuitElectric&& altul) noexcept = default;
-    CircuitElectric& operator=(CircuitElectric&& altul) noexcept = default;
 
     // Destructor
     ~CircuitElectric();
@@ -43,7 +42,8 @@ public:
     void adaugaComponentaSecundara(std::unique_ptr<ComponentaElectronica> comp);
 
     // Apel polimorfic de nivel inalt: simuleaza intregul circuit electric
-    [[nodiscard]] double simuleazaSarcinaCircuit(double parametruMediu) const;
+    [[nodiscard]] EnergieWh simuleazaSarcinaCircuit(const IntervalSera& interval,
+                                                    const PoliticaIrigare& irigare) const;
 
     // Downcast cu sens folosind dynamic_cast pe pointer de clasa de baza
     void optimizeazaSauCalibreazaEchipamente();

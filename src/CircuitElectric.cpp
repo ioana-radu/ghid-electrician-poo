@@ -65,22 +65,30 @@ void CircuitElectric::adaugaComponentaSecundara(std::unique_ptr<ComponentaElectr
     componenteSecundare.push_back(std::move(comp));
 }
 
-double CircuitElectric::simuleazaSarcinaCircuit(double parametruMediu) const {
+EnergieWh CircuitElectric::simuleazaSarcinaCircuit(const IntervalSera& interval,
+                                                 const PoliticaIrigare& irigare) const {
     if (!componentaPrincipala) {
         throw ComponentaDefectaException("Circuitul '" + denumireCircuit + "' nu are nicio componenta principala conectata!");
     }
 
-    // Apel virtual polimorfic prin pointerul de baza la clasa abstracta
-    double bilantEnergeticW = componentaPrincipala->simuleazaFunctionare(parametruMediu, tensiuneAlimentare);
-
-    // Parcurgere colectie STL de smart pointers la clasa de baza
-    for (const auto& comp : componenteSecundare) {
-        if (comp) {
-            bilantEnergeticW += comp->simuleazaFunctionare(parametruMediu, tensiuneAlimentare);
+    const SenzorMonitorizare* senzor = nullptr;
+    for (const auto& componenta : componenteSecundare) {
+        if (const auto* candidat = dynamic_cast<const SenzorMonitorizare*>(componenta.get());
+            candidat && candidat->masoaraUmiditateaSolului()) {
+            senzor = candidat;
+            break;
         }
     }
-
-    return bilantEnergeticW;
+    const double minuteIrigare = irigare.decideDurata(interval, senzor);
+    // Simulate copies so a failed run or a different policy cannot change the installed equipment.
+    const auto contributie = [&](const ComponentaElectronica& componenta) {
+        return componenta.clone()->energieInInterval(interval, minuteIrigare, tensiuneAlimentare).valoareNumerica();
+    };
+    const double energieNeta = std::accumulate(componenteSecundare.begin(), componenteSecundare.end(),
+        contributie(*componentaPrincipala), [&](double total, const auto& componenta) {
+            return total + contributie(*componenta);
+        });
+    return EnergieWh(energieNeta);
 }
 
 void CircuitElectric::optimizeazaSauCalibreazaEchipamente() {

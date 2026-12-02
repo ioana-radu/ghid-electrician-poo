@@ -1,10 +1,15 @@
 #include "ModulTeoretic.h"
 
+#include <algorithm>
 #include <iostream>
 #include <istream>
 #include <ostream>
 #include <stdexcept>
 #include <utility>
+
+int ModulTeoretic::limiteazaDificultatea(int valoare) {
+    return std::clamp(valoare, dificultateMin, dificultateMax);
+}
 
 void ModulTeoretic::valideaza() const {
     if (denumire.empty()) {
@@ -74,6 +79,10 @@ void ModulTeoretic::setDenumire(std::string denumireNoua) {
 
 int ModulTeoretic::getDificultate() const {
     return dificultate;
+}
+
+bool operator<(const ModulTeoretic& stanga, const ModulTeoretic& dreapta) {
+    return stanga.getDificultate() < dreapta.getDificultate();
 }
 
 void ModulTeoretic::setDificultate(int dificultateNoua) {

@@ -46,12 +46,18 @@ double ActuatorSera::simuleazaFunctionare(double parametruMediu, double tensiune
         throw ConfiguratieInvalidaException("Durata activarii actuatorului nu poate fi negativa!");
     }
 
-    ++totalCicluriComutare;
+    if (parametruMediu > 0) {
+        ++totalCicluriComutare;
+    }
     // Calculeaza energia consumata in Wh: P (W) * (t / 60 ore)
     const double oreFunctionare = parametruMediu / 60.0;
     const double energieConsumataWh = putereNominalaW * oreFunctionare;
 
     return energieConsumataWh;
+}
+
+EnergieWh ActuatorSera::energieInInterval(const IntervalSera&, double minuteIrigare, double tensiune) {
+    return EnergieWh(-simuleazaFunctionare(minuteIrigare, tensiune));
 }
 
 std::string ActuatorSera::getTipComponenta() const {

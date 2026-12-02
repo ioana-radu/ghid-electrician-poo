@@ -53,6 +53,11 @@ double PanouSolar::simuleazaFunctionare(double parametruMediu, double tensiuneAl
     return putereGenerata;
 }
 
+EnergieWh PanouSolar::energieInInterval(const IntervalSera& interval, double, double tensiune) {
+    const PutereW putere(simuleazaFunctionare(interval.radiatieWmp(), tensiune));
+    return energiePeDurata(putere, interval.durataMinute());
+}
+
 std::string PanouSolar::getTipComponenta() const {
     return "Sursa Fotovoltaica";
 }

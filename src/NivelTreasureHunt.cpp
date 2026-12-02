@@ -138,20 +138,14 @@ int NivelTreasureHunt::determinaUrmatorulNivelDificultate(int scorTotal) const {
     const int dificultateCurenta = modulTeoretic.getDificultate();
 
     if (scorTotal >= pragAvansat) {
-        if (dificultateCurenta < ModulTeoretic::dificultateMax) {
-            return dificultateCurenta + 1;
-        }
-        return ModulTeoretic::dificultateMax;
+        return ModulTeoretic::limiteazaDificultatea(dificultateCurenta + 1);
     }
 
     if (scorTotal >= scorMinimPromovare) {
         return dificultateCurenta;
     }
 
-    if (dificultateCurenta > ModulTeoretic::dificultateMin) {
-        return dificultateCurenta - 1;
-    }
-    return ModulTeoretic::dificultateMin;
+    return ModulTeoretic::limiteazaDificultatea(dificultateCurenta - 1);
 }
 
 std::ostream& operator<<(std::ostream& out, const NivelTreasureHunt& nivel) {

@@ -13,11 +13,12 @@ void SenzorMonitorizare::valideazaParametriSenzor() const {
 
 SenzorMonitorizare::SenzorMonitorizare(std::string denumireComp, double tensiuneNominalaComp,
                                        double curentMaximComp, bool functional,
-                                       std::string marime, double prag, double calibrareOffset)
+                                       std::string marime, double prag, double calibrareOffset, Rol rolSenzor)
     : ComponentaElectronica(std::move(denumireComp), tensiuneNominalaComp, curentMaximComp, functional),
       marimeMasurata(std::move(marime)),
       pragAlerta(prag),
-      valoareCalibrareOffset(calibrareOffset) {
+      valoareCalibrareOffset(calibrareOffset),
+      rol(rolSenzor) {
     valideazaParametriSenzor();
 }
 
@@ -25,7 +26,7 @@ std::unique_ptr<ComponentaElectronica> SenzorMonitorizare::clone() const {
     return std::make_unique<SenzorMonitorizare>(*this);
 }
 
-double SenzorMonitorizare::simuleazaFunctionare(double parametruMediu, double tensiuneAlimentare) {
+double SenzorMonitorizare::simuleazaFunctionare(double, double tensiuneAlimentare) {
     if (!getEsteFunctionala()) {
         throw ComponentaDefectaException("Senzorul '" + getDenumire() + "' este defect si genereaza citiri eronate!");
     }
@@ -34,13 +35,24 @@ double SenzorMonitorizare::simuleazaFunctionare(double parametruMediu, double te
                                         std::to_string(tensiuneAlimentare) + " V) este periculoasa!");
     }
 
-    // Calculeaza valoarea masurata corectata cu offset-ul de calibrare
-    const double valoareCorectata = parametruMediu + valoareCalibrareOffset;
-
-    // Intoarce puterea mica de semnal consumata de senzor (P = U * I_standby, e.g. 0.05 W per Volt)
     const double consumSemnalW = tensiuneAlimentare * 0.015;
-    (void)valoareCorectata;
     return consumSemnalW;
+}
+
+EnergieWh SenzorMonitorizare::energieInInterval(const IntervalSera& interval, double, double tensiune) {
+    const PutereW consum(-simuleazaFunctionare(interval.umiditateProcent(), tensiune));
+    return energiePeDurata(consum, interval.durataMinute());
+}
+
+bool SenzorMonitorizare::necesitaIrigare(double citire) const {
+    if (!getEsteFunctionala()) {
+        throw ComponentaDefectaException("Senzorul '" + getDenumire() + "' nu poate comanda irigarea.");
+    }
+    return citire + valoareCalibrareOffset < pragAlerta;
+}
+
+bool SenzorMonitorizare::masoaraUmiditateaSolului() const {
+    return rol == Rol::UmiditateSol;
 }
 
 std::string SenzorMonitorizare::getTipComponenta() const {

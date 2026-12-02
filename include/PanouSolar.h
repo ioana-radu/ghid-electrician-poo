@@ -23,6 +23,8 @@ public:
 
     // Simulare tematica: Calculeaza puterea electrica produsa (W) in functie de radiatia solara (W/m^2)
     [[nodiscard]] double simuleazaFunctionare(double parametruMediu, double tensiuneAlimentare) override;
+    [[nodiscard]] EnergieWh energieInInterval(const IntervalSera& interval,
+                                              double minuteIrigare, double tensiune) override;
 
     [[nodiscard]] std::string getTipComponenta() const override;
 

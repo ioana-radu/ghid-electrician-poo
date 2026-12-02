@@ -20,7 +20,7 @@
       "prag": 320,
       "recompensa": {
         "tip": "senzor", "denumire": "Senzor de umiditate", "tensiune": 24, "curent": 0.05,
-        "functionala": false, "marime": "Umiditate sol", "prag": 30, "offset": 0
+        "functionala": false, "marime": "Umiditate sol", "umiditate_sol": true, "prag": 30, "offset": 0
       }
     },
     {

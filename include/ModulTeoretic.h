@@ -5,12 +5,11 @@
 #include <string>
 
 class ModulTeoretic {
-public:
+private:
     static constexpr int dificultateMin = 1;
     static constexpr int dificultateMax = 5;
     static constexpr int puncteBonusPerIncrement = 10;
 
-private:
     std::string denumire = "Necunoscut";
     int dificultate = 1;
     int puncteRecompensa = 0;
@@ -19,6 +18,7 @@ private:
     void valideaza() const;
 
 public:
+    [[nodiscard]] static int limiteazaDificultatea(int valoare);
     // 1. Constructori și Destructor (Regula celor 3)
     ModulTeoretic();
     ModulTeoretic(std::string denumireModul, int dificultateModul, int puncte, bool deblocat);
@@ -56,5 +56,7 @@ public:
     void afiseazaDetaliiEtapa() const;
     void afiseazaDetaliiEtapa(std::ostream& out) const;
 };
+
+[[nodiscard]] bool operator<(const ModulTeoretic& stanga, const ModulTeoretic& dreapta);
 
 #endif // MODUL_TEORETIC_H

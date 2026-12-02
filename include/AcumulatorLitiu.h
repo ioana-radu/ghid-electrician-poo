@@ -24,6 +24,9 @@ public:
 
     // Simulare tematica: Calculeaza energia utila stocata (Wh) si actualizeaza ciclul de functionare
     [[nodiscard]] double simuleazaFunctionare(double parametruMediu, double tensiuneAlimentare) override;
+    [[nodiscard]] EnergieWh energieInInterval(const IntervalSera& interval,
+                                              double minuteIrigare, double tensiune) override;
+    [[nodiscard]] EnergieWh rezervaDisponibila(double tensiune) const;
 
     [[nodiscard]] std::string getTipComponenta() const override;
 

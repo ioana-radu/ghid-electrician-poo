@@ -25,6 +25,8 @@ public:
 
     // Simulare tematica: Executa comanda de comutare/pompare si returneaza energia consumata
     [[nodiscard]] double simuleazaFunctionare(double parametruMediu, double tensiuneAlimentare) override;
+    [[nodiscard]] EnergieWh energieInInterval(const IntervalSera& interval,
+                                              double minuteIrigare, double tensiune) override;
 
     [[nodiscard]] std::string getTipComponenta() const override;
 

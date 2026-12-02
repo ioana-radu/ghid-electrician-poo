@@ -5,6 +5,8 @@
 #include <memory>
 #include <string>
 
+#include "SimulareSera.h"
+
 // Clasa de baza abstracta pentru toate componentele din sera inteligenta
 class ComponentaElectronica {
 private:
@@ -34,6 +36,8 @@ public:
 
     // Metoda virtuala pura specifica temei (simularea comportamentului in circuit)
     [[nodiscard]] virtual double simuleazaFunctionare(double parametruMediu, double tensiuneAlimentare) = 0;
+    [[nodiscard]] virtual EnergieWh energieInInterval(const IntervalSera& interval,
+                                                      double minuteIrigare, double tensiune) = 0;
 
     // Identificator textual al tipului de componenta
     [[nodiscard]] virtual std::string getTipComponenta() const = 0;

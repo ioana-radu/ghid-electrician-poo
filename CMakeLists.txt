@@ -62,6 +62,8 @@ include(cmake/RegisterTests.cmake)
 
 # always STATIC (simpler); TBD if we ever want dynamic for this; BUILD_SHARED_LIBS is for ext deps
 add_library(${MAIN_LIBRARY_NAME} STATIC
+        src/SimulareSera.cpp
+        include/SimulareSera.h
         src/EroriCircuit.cpp
         include/EroriCircuit.h
         src/ModulTeoretic.cpp

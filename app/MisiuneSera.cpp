@@ -20,6 +20,7 @@
 
 #include "ActuatorSera.h"
 #include "CircuitElectric.h"
+#include "EroriCircuit.h"
 #include "NivelTreasureHunt.h"
 #include "PanouSolar.h"
 #include "SenzorMonitorizare.h"
@@ -115,9 +116,11 @@ std::unique_ptr<ComponentaElectronica> citesteRecompensa(const json& date) {
             date.at("unghi").get<double>());
     }
     if (tip == "senzor") {
+        const auto marime = textPentruConsola(date.at("marime").get<std::string>());
+        const auto rol = date.value("umiditate_sol", marime == "Umiditate sol")
+            ? SenzorMonitorizare::Rol::UmiditateSol : SenzorMonitorizare::Rol::Monitorizare;
         return std::make_unique<SenzorMonitorizare>(denumire, tensiune, curent, functionala,
-            textPentruConsola(date.at("marime").get<std::string>()), date.at("prag").get<double>(),
-            date.at("offset").get<double>());
+            marime, date.at("prag").get<double>(), date.at("offset").get<double>(), rol);
     }
     if (tip == "actuator") {
         return std::make_unique<ActuatorSera>(denumire, tensiune, curent, functionala,
@@ -304,11 +307,17 @@ std::optional<int> citesteOptiune(std::istream& in, std::ostream& out, std::size
 std::size_t urmatorulModul(const std::vector<ModulDeStudiu>& manual, std::size_t curenta, bool accelerat) {
     if (accelerat) {
         const auto dificultate = manual[curenta].nivel().getModulTeoretic().getDificultate();
+        auto candidat = manual.size();
         for (std::size_t i = curenta + 1; i < manual.size(); ++i) {
             const auto& nivel = manual[i].nivel();
             if (!nivel.getEsteCompletat() && nivel.getModulTeoretic().getDificultate() > dificultate + 1) {
-                return i;
+                if (candidat == manual.size() || nivel.getModulTeoretic() < manual[candidat].nivel().getModulTeoretic()) {
+                    candidat = i;
+                }
             }
+        }
+        if (candidat != manual.size()) {
+            return candidat;
         }
     }
     const auto pozitie = std::ranges::find_if(manual, [](const ModulDeStudiu& modul) {
@@ -342,6 +351,37 @@ bool monteazaRecompensa(const NivelTreasureHunt& nivel, std::size_t pozitie, Cir
     }
     out << "Componenta montata in circuitul serei.\n";
     return true;
+}
+
+void simuleazaCircuitulMontat(const CircuitElectric& circuit, std::istream& in, std::ostream& out) {
+    const IrigareDupaUmiditate automata;
+    const IrigareProgramata programata;
+    std::string linie;
+    for (;;) {
+        out << "\n1) Irigare dupa umiditate\n2) Irigare programata\n0) Iesire\n> " << std::flush;
+        if (!std::getline(in, linie) || linie == "0") {
+            return;
+        }
+        if (linie != "1" && linie != "2") {
+            out << "Alege 0, 1 sau 2.\n";
+            continue;
+        }
+        const PoliticaIrigare& politica = linie == "1"
+            ? static_cast<const PoliticaIrigare&>(automata) : programata;
+        out << "Introdu radiatia (W/m^2), umiditatea (%), durata simularii si durata irigarii (minute): "
+            << std::flush;
+        if (!std::getline(in, linie)) {
+            return;
+        }
+        try {
+            std::istringstream valori(linie);
+            const auto interval = IntervalSera::citeste(valori);
+            const auto bilant = circuit.simuleazaSarcinaCircuit(interval, politica);
+            out << "Bilant energetic (productie minus consum): " << bilant.valoareNumerica() << " Wh.\n";
+        } catch (const EroareSera& eroare) {
+            out << textPentruConsola(eroare.what()) << '\n';
+        }
+    }
 }
 }
 
@@ -442,6 +482,7 @@ int ruleazaMisiuneSera(const std::filesystem::path& directorDate, std::istream& 
             }
         }
         out << '\n' << ucenic << ", ai reabilitat sera inteligenta in simulator!\n" << circuit;
+        simuleazaCircuitulMontat(circuit, in, out);
         return 0;
     } catch (const std::exception& eroare) {
         erori << "Misiunea nu poate continua: " << textPentruConsola(eroare.what()) << '\n';

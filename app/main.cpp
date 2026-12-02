@@ -40,7 +40,8 @@ int ruleazaDemoArhitectura() {
     std::cout << "[2] Initializare componente polimorfice (Ierarhie de mostenire):\n";
 
     PanouSolar panouPrincipal("Panou Fotovoltaic Monocristalin", 24.0, 10.0, true, 0.22, 1.8, 30.0);
-    SenzorMonitorizare senzorSol("Senzor Umiditate Industrial 24V", 24.0, 0.05, true, "Umiditate Sol", 40.0, 0.0);
+    SenzorMonitorizare senzorSol("Senzor Umiditate Industrial 24V", 24.0, 0.05, true, "Umiditate sol",
+                                40.0, 0.0, SenzorMonitorizare::Rol::UmiditateSol);
     ActuatorSera pompaIrigare("Pompa Submersibila 24V", 24.0, 3.5, true, "Irigare Sera", 60.0, 0);
     AcumulatorLitiu baterieBanc("Banc Acumulatori LiFePO4", 24.0, 40.0, true, 100.0, 85.0, 12);
 
@@ -79,9 +80,11 @@ int ruleazaDemoArhitectura() {
     // -------------------------------------------------------------------------
     std::cout << "[5] Simulare polimorfica circuit (Apel simuleazaFunctionare):\n";
     const double radiatieSolaraWmp = 850.0; // W/m^2 intr-o zi insorita
-    const double bilantW = circuitSera.simuleazaSarcinaCircuit(radiatieSolaraWmp);
-    std::cout << "  - Putere generata/consumata in circuit la radiatie "
-              << radiatieSolaraWmp << " W/m^2: " << bilantW << " W.\n\n";
+    const IrigareDupaUmiditate irigare;
+    const IntervalSera interval(radiatieSolaraWmp, 25.0, 30.0, 15.0);
+    const auto bilant = circuitSera.simuleazaSarcinaCircuit(interval, irigare);
+    std::cout << "  - Bilant energetic pentru 30 min la radiatie "
+              << radiatieSolaraWmp << " W/m^2: " << bilant.valoareNumerica() << " Wh.\n\n";
 
     // -------------------------------------------------------------------------
     // 6. Testare downcast cu sens folosind dynamic_cast
@@ -181,7 +184,19 @@ int main(int argc, char* argv[]) {
         std::cerr << "Utilizare: oop_main [directorul cu date | --demo]\n";
         return 1;
     }
-    const auto date = argc == 2 ? std::filesystem::path(argv[1])
-                                : gasesteDirectorDate(argv[0]);
-    return ruleazaMisiuneSera(date, std::cin, std::cout, std::cerr);
+    const auto date = argc == 2 ? std::filesystem::path(argv[1]) : gasesteDirectorDate(argv[0]);
+    std::string alegere;
+    for (;;) {
+        std::cout << "1) Joaca misiunea\n2) Demonstratie Tema 2\n0) Iesire\n> " << std::flush;
+        if (!std::getline(std::cin, alegere) || alegere == "0") {
+            return 0;
+        }
+        if (alegere == "1") {
+            return ruleazaMisiuneSera(date, std::cin, std::cout, std::cerr);
+        }
+        if (alegere == "2") {
+            return ruleazaDemoArhitectura();
+        }
+        std::cout << "Alege 0, 1 sau 2.\n";
+    }
 }
