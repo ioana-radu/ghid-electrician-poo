@@ -61,17 +61,37 @@ include(cmake/RegisterTests.cmake)
 # Configure sources
 
 # always STATIC (simpler); TBD if we ever want dynamic for this; BUILD_SHARED_LIBS is for ext deps
-add_library(${MAIN_LIBRARY_NAME} STATIC)
+add_library(${MAIN_LIBRARY_NAME} STATIC
+        src/SimulareSera.cpp
+        include/SimulareSera.h
+        src/EroriCircuit.cpp
+        include/EroriCircuit.h
+        src/ModulTeoretic.cpp
+        include/ModulTeoretic.h
+        src/ComponentaElectronica.cpp
+        include/ComponentaElectronica.h
+        src/PanouSolar.cpp
+        include/PanouSolar.h
+        src/SenzorMonitorizare.cpp
+        include/SenzorMonitorizare.h
+        src/ActuatorSera.cpp
+        include/ActuatorSera.h
+        src/AcumulatorLitiu.cpp
+        include/AcumulatorLitiu.h
+        src/CircuitElectric.cpp
+        include/CircuitElectric.h
+        src/IntrebareQuiz.cpp
+        include/IntrebareQuiz.h
+        src/NivelTreasureHunt.cpp
+        include/NivelTreasureHunt.h)
 
 # NOTE: update EXECUTABLE_NAME in .github/workflows/cmake.yml when changing name here
 add_executable(${MAIN_EXECUTABLE_NAME}
-    app/main.cpp
+        app/main.cpp
+        app/MisiuneSera.cpp
 )
-target_sources(${MAIN_LIBRARY_NAME}
-    PRIVATE
-        src/Example.cpp
-        src/internal/Detail.cpp
-)
+
+target_include_directories(${MAIN_EXECUTABLE_NAME} SYSTEM PRIVATE ${EXT_PRIVATE_DIR})
 
 # NOTE: Add all defined targets (e.g. executables, libraries, etc. )
 # NOTE: RUN_SANITIZERS is optional, if it's not present it will default to true
@@ -127,6 +147,7 @@ if(APPLE)
 endif()
 
 copy_files(FILES tastatura.txt DIRECTORY assets COPY_TO_DESTINATION TARGET_NAME ${MAIN_EXECUTABLE_NAME})
+copy_files(DIRECTORY Teorie_electricitate COPY_TO_DESTINATION TARGET_NAME ${MAIN_EXECUTABLE_NAME})
 # copy_files(FILES tastatura.txt config.json DIRECTORY images sounds COPY_TO_DESTINATION TARGET_NAME ${MAIN_EXECUTABLE_NAME})
 # copy_files(DIRECTORY images sounds COPY_TO_DESTINATION TARGET_NAME ${MAIN_EXECUTABLE_NAME})
 
