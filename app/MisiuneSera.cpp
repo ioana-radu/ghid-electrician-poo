@@ -6,6 +6,7 @@
 #include <fstream>
 #include <iterator>
 #include <limits>
+#include <map>
 #include <memory>
 #include <optional>
 #include <set>
@@ -28,6 +29,7 @@
 namespace {
 using nlohmann::json;
 using Ceas = std::chrono::steady_clock;
+using BancaReparatii = std::map<std::string, IntrebareQuiz>;
 
 // Keep source documents in UTF-8 and render their text on ASCII-only terminals.
 std::string textPentruConsola(std::string_view text) {
@@ -129,6 +131,33 @@ std::unique_ptr<ComponentaElectronica> citesteRecompensa(const json& date) {
     throw std::runtime_error("Tip de recompensa necunoscut: " + tip);
 }
 
+IntrebareQuiz citesteIntrebare(const json& intrebare) {
+    auto variante = intrebare.at("variante").get<std::vector<std::string>>();
+    for (auto& varianta : variante) {
+        varianta = textPentruConsola(varianta);
+    }
+    return IntrebareQuiz(textPentruConsola(intrebare.at("enunt").get<std::string>()), std::move(variante),
+        intrebare.at("corect").get<int>(), intrebare.at("puncte").get<int>(),
+        textPentruConsola(intrebare.at("indiciu").get<std::string>()));
+}
+
+BancaReparatii citesteBancaReparatii(const json& date, const json& dictionar) {
+    if (!date.is_array()) {
+        throw ConfiguratieInvalidaException("Probele de reparare trebuie sa contina o lista de intrebari.");
+    }
+    BancaReparatii banca;
+    for (const auto& intrebare : date) {
+        const auto cod = intrebare.at("lectie").get<std::string>();
+        if (!dictionar.contains(cod) || !banca.emplace(cod, citesteIntrebare(intrebare)).second) {
+            throw ConfiguratieInvalidaException("Lectie necunoscuta sau repetata la reparatii: " + cod);
+        }
+    }
+    if (banca.size() != dictionar.size()) {
+        throw ConfiguratieInvalidaException("Fiecare lectie trebuie sa aiba o intrebare de reparare.");
+    }
+    return banca;
+}
+
 std::vector<ModulDeStudiu> citesteModule(const json& lectii, const json& quizuri, const json& dictionar) {
     if (!lectii.is_array() || lectii.empty()) {
         throw std::runtime_error("Manualul trebuie sa contina cel putin o lectie.");
@@ -161,19 +190,13 @@ std::vector<ModulDeStudiu> citesteModule(const json& lectii, const json& quizuri
                 throw std::runtime_error("Lectie necunoscuta sau repetata in quiz: " + cod);
             }
             subiecte.push_back(cod);
-            const auto puncte = intrebare.at("puncte").get<int>();
-            auto variante = intrebare.at("variante").get<std::vector<std::string>>();
-            for (auto& varianta : variante) {
-                varianta = textPentruConsola(varianta);
-            }
-            nivel.adaugaIntrebare(IntrebareQuiz(
-                textPentruConsola(intrebare.at("enunt").get<std::string>()), std::move(variante),
-                intrebare.at("corect").get<int>(), puncte,
-                textPentruConsola(intrebare.at("indiciu").get<std::string>())));
+            auto intrebareQuiz = citesteIntrebare(intrebare);
+            const auto puncte = intrebareQuiz.getPunctaj();
             if (puncte > std::numeric_limits<int>::max() - punctajMaxim) {
                 throw std::runtime_error("Punctajul quizului depaseste intervalul acceptat.");
             }
             punctajMaxim += puncte;
+            nivel.adaugaIntrebare(std::move(intrebareQuiz));
         }
         if (prag > punctajMaxim) {
             throw std::runtime_error("Pragul depaseste punctajul maxim la lectia: " + titlu);
@@ -326,31 +349,107 @@ std::size_t urmatorulModul(const std::vector<ModulDeStudiu>& manual, std::size_t
     return static_cast<std::size_t>(pozitie - manual.begin());
 }
 
-bool monteazaRecompensa(const NivelTreasureHunt& nivel, std::size_t pozitie, CircuitElectric& circuit,
-                        std::istream& in, std::ostream& out) {
-    auto componenta = nivel.getComponentaRecompensa()->clone();
-    out << "Recompensa castigata: " << componenta->getDenumire() << ".\n";
-    if (!componenta->getEsteFunctionala()) {
-        out << "Componenta virtuala este defecta.\n"
-            << "1) Remediaza defectul in simulator\n2) Incearca montarea directa\n> " << std::flush;
-        auto alegere = citesteOptiune(in, out, 2);
-        while (alegere && *alegere != 0) {
-            out << "Montaj blocat. Remediaza componenta inainte de montare.\n> " << std::flush;
-            alegere = citesteOptiune(in, out, 2);
+// Alternate between completed modules so the test draws on all stages already studied.
+std::vector<std::string> selecteazaProba(const std::vector<ModulDeStudiu>& manual,
+                                        const std::set<std::string>& folosite,
+                                        const std::set<std::string>& deConsolidat) {
+    constexpr std::size_t numarIntrebari = 6;
+    std::vector<std::vector<std::string>> subiecteStudiate;
+    for (const auto& modul : manual) {
+        if (modul.nivel().getEsteCompletat()) {
+            subiecteStudiate.push_back(modul.subiecte());
+            auto& subiecte = subiecteStudiate.back();
+            std::stable_partition(subiecte.begin(), subiecte.end(), [&](const std::string& cod) {
+                return deConsolidat.contains(cod);
+            });
         }
-        if (!alegere) {
-            return false;
-        }
-        componenta->reparaSauCalibreaza();
-        out << "Componenta a fost reparata.\n";
     }
+    std::vector<std::string> coduri;
+    std::vector<std::size_t> pozitii(subiecteStudiate.size());
+    while (coduri.size() < numarIntrebari) {
+        const auto inainte = coduri.size();
+        for (std::size_t i = 0; i < subiecteStudiate.size() && coduri.size() < numarIntrebari; ++i) {
+            const auto& subiecte = subiecteStudiate[i];
+            auto& pozitie = pozitii[i];
+            while (pozitie < subiecte.size() && folosite.contains(subiecte[pozitie])) {
+                ++pozitie;
+            }
+            if (pozitie < subiecte.size()) {
+                coduri.push_back(subiecte[pozitie++]);
+            }
+        }
+        if (coduri.size() == inainte) {
+            throw ConfiguratieInvalidaException("Nu exista sase intrebari noi pentru lectiile studiate.");
+        }
+    }
+    return coduri;
+}
+
+enum class RezultatReparatie { Reusita, Abandonata, Esuata };
+
+std::optional<bool> intreabaPentruReparare(const IntrebareQuiz& intrebare, std::size_t numar,
+                                          std::istream& in, std::ostream& out) {
+    out << "Intrebarea de reparare " << numar << ". " << intrebare.getEnunt() << '\n';
+    const auto& variante = intrebare.getVariante();
+    for (std::size_t i = 0; i < variante.size(); ++i) {
+        out << "   " << i + 1 << ") " << variante[i] << '\n';
+    }
+    out << "> " << std::flush;
+    const auto raspuns = citesteOptiune(in, out, variante.size());
+    if (!raspuns) {
+        return std::nullopt;
+    }
+    return intrebare.verificaRaspuns(*raspuns);
+}
+
+RezultatReparatie ruleazaProbaReparare(const std::vector<std::string>& coduri, const BancaReparatii& banca,
+                                      std::set<std::string>& folosite, const json& dictionar,
+                                      const std::filesystem::path& directorTeorie, std::istream& in,
+                                      std::ostream& out) {
+    out << "\nPiesa este defecta. Proba de reparare are cinci intrebari avansate.\n";
+    bool toateCorecte = true;
+    for (std::size_t i = 0; i + 1 < coduri.size(); ++i) {
+        folosite.insert(coduri[i]);
+        const auto raspuns = intreabaPentruReparare(banca.at(coduri[i]), i + 1, in, out);
+        if (!raspuns) {
+            return RezultatReparatie::Abandonata;
+        }
+        toateCorecte = toateCorecte && *raspuns;
+    }
+    if (toateCorecte) {
+        return RezultatReparatie::Reusita;
+    }
+
+    const auto& codSuplimentar = coduri.back();
+    const auto& suplimentara = banca.at(codSuplimentar);
+    folosite.insert(codSuplimentar);
+    out << "Ai gresit in proba. Raspunde corect la intrebarea suplimentara.\n";
+    const auto raspuns = intreabaPentruReparare(suplimentara, coduri.size(), in, out);
+    if (!raspuns) {
+        return RezultatReparatie::Abandonata;
+    }
+    if (*raspuns) {
+        return RezultatReparatie::Reusita;
+    }
+    out << "Recapituleaza lectia " << codSuplimentar << ", apoi reincearca aceeasi intrebare.\n";
+    if (!parcurgeLectia(codSuplimentar, dictionar, directorTeorie, in, out)) {
+        return RezultatReparatie::Abandonata;
+    }
+    const auto ultimaIncercare = intreabaPentruReparare(suplimentara, coduri.size(), in, out);
+    if (!ultimaIncercare) {
+        return RezultatReparatie::Abandonata;
+    }
+    return *ultimaIncercare ? RezultatReparatie::Reusita : RezultatReparatie::Esuata;
+}
+
+void monteazaRecompensa(std::unique_ptr<ComponentaElectronica> componenta, std::size_t pozitie,
+                        CircuitElectric& circuit, std::ostream& out) {
     if (pozitie == 0) {
         circuit.conecteazaComponentaPrincipala(std::move(componenta));
     } else {
         circuit.adaugaComponentaSecundara(std::move(componenta));
     }
     out << "Componenta montata in circuitul serei.\n";
-    return true;
 }
 
 void simuleazaCircuitulMontat(const CircuitElectric& circuit, std::istream& in, std::ostream& out) {
@@ -400,6 +499,8 @@ int ruleazaMisiuneSera(const std::filesystem::path& directorDate, std::istream& 
         const auto date = citesteJson(directorDate / "manual.json");
         const auto dictionar = citesteJson(directorDate / "dictionar.json");
         const auto quizuri = citesteJson(directorDate / "quizuri.json");
+        const auto bancaReparatii = citesteBancaReparatii(
+            citesteJson(directorDate / "reparatii.json"), dictionar);
         const auto directorTeorie = (directorDate / ".." / "Teorie_electricitate").lexically_normal();
         auto manual = citesteModule(date.at("module"), quizuri, dictionar);
         CircuitElectric circuit(textPentruConsola(date.at("sera").get<std::string>()),
@@ -420,6 +521,8 @@ int ruleazaMisiuneSera(const std::filesystem::path& directorDate, std::istream& 
         }
 
         std::size_t curenta = 0;
+        std::set<std::string> intrebariReparareFolosite;
+        std::set<std::string> lectiiDeConsolidat;
         while (curenta < manual.size()) {
             auto& modul = manual[curenta];
             auto& nivel = modul.nivel();
@@ -469,9 +572,24 @@ int ruleazaMisiuneSera(const std::filesystem::path& directorDate, std::istream& 
                         << " puncte. Recapituleaza lectiile la care ai gresit.\n";
                     continue;
                 }
-                if (!monteazaRecompensa(nivel, curenta, circuit, in, out)) {
-                    return 0;
+                lectiiDeConsolidat.insert(lectiiDeParcurs.begin(), lectiiDeParcurs.end());
+                auto recompensa = nivel.getComponentaRecompensa()->clone();
+                out << "Recompensa castigata: " << recompensa->getDenumire() << ".\n";
+                if (!recompensa->getEsteFunctionala()) {
+                    const auto proba = selecteazaProba(manual, intrebariReparareFolosite, lectiiDeConsolidat);
+                    const auto rezultat = ruleazaProbaReparare(proba, bancaReparatii,
+                        intrebariReparareFolosite, dictionar, directorTeorie, in, out);
+                    if (rezultat == RezultatReparatie::Esuata) {
+                        out << "GAME OVER. Ai pierdut toate componentele. Misiunea s-a incheiat.\n";
+                        return 0;
+                    }
+                    if (rezultat == RezultatReparatie::Abandonata) {
+                        return 0;
+                    }
+                    recompensa->reparaSauCalibreaza();
+                    out << "Componenta a fost reparata.\n";
                 }
+                monteazaRecompensa(std::move(recompensa), curenta, circuit, out);
                 const auto timpLimita = timpAccelerat * static_cast<std::chrono::seconds::rep>(raspunsuri.size());
                 const auto urmator = urmatorulModul(manual, curenta, lectiiDeParcurs.empty() && durata < timpLimita);
                 if (urmator < manual.size() && urmator > curenta + 1) {

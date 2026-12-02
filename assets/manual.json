@@ -30,7 +30,7 @@
       "prag": 190,
       "recompensa": {
         "tip": "actuator", "denumire": "Pompa de irigare", "tensiune": 24, "curent": 2,
-        "functionala": true, "rol": "Irigarea serei", "putere": 48
+        "functionala": false, "rol": "Irigarea serei", "putere": 48
       }
     }
   ]
