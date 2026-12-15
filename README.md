@@ -1,11 +1,24 @@
 # Ghidul Electricianului: Treasure Hunt Educativ (Misiunea Sera Inteligentă)
 
-## Descriere Proiect
-Aplicație educativă sub formă de vânătoare de comori (Treasure Hunt) dedicată noțiunilor fundamentale de electrotehnică și teorie a circuitelor. Ucenicul electrician explorează ateliere tematice, parcurge module teoretice, rezolvă quiz-uri cu învățare adaptivă și colectează componente electronice pentru a reabilita și alimenta circuitul de comandă al unei sere solare autonome.
+## Descrierea proiectului
 
-## Etape Proiect
-* **Etapa 1:** Implementarea claselor de bază, încapsulare, constructori, destructori și supraîncărcarea operatorilor.
-* **Etapa 2:** Ierarhie de moștenire (PanouSolar, SenzorMonitorizare, ActuatorSera, AcumulatorLitiu), interfață NVI, smart pointers, downcast cu `dynamic_cast`, Copy-and-Swap și ierarhie proprie de excepții.
+*Ghidul Electricianului* este un joc educativ dezvoltat în C++ pentru cursul de Programare Orientată pe Obiecte. Jucătorul intră în rolul unui ucenic electrician care studiază electrotehnica, câștigă componente și reabilitează circuitul unei sere inteligente.
+
+## Progresul proiectului
+
+| Etapă | Ce s-a realizat | Versiune publicată |
+|---|---|---|
+| Tema 1 | Modelul de bază al jocului. Un nivel reunește un modul teoretic, întrebări și o recompensă. Implementarea folosește compunere, încapsulare, copiere și operatori supraîncărcați. | [`v0.1`](https://github.com/ioana-radu/ghid-electrician-poo/tree/v0.1) · [CI trecut](https://github.com/ioana-radu/ghid-electrician-poo/actions/runs/45286009757) |
+| Tema 2 | Misiunea completă în consolă, cu progres adaptiv, componente de reparat și simulatorul serei. Codul folosește moștenire, polimorfism, copiere prin `clone()`, Copy-and-Swap și o ierarhie de excepții. | [`v0.2`](https://github.com/ioana-radu/ghid-electrician-poo/tree/v0.2) · [9 verificări CI trecute](https://github.com/ioana-radu/ghid-electrician-poo/actions/runs/49652148918) |
+| Tema 3 | Codul include deja o clasă șablon pentru putere și energie, plus șabloanele de proiectare Prototype și Strategy. Interfața grafică planificată include o hartă cu personaj, bule de dialog și o tablă de laborator pentru lecții. | În lucru |
+
+### Ce poți încerca în versiunea de consolă
+
+- **Misiunea** parcurge 105 lecții organizate în 15 capitole. Poți consulta dicționarul, citi lecția completă sau merge direct la problemele rezolvate. Quiz-urile cronometrate decid dacă recapitulezi, continui sau avansezi accelerat.
+- **Recompensele** deblochează treptat panoul fotovoltaic, senzorul de umiditate și pompa de irigare. Senzorul și pompa necesită probe de reparare. La final, simulatorul permite compararea irigării după umiditate cu irigarea programată.
+- **Demonstrația POO** din meniul principal arată copierea independentă a circuitului, calibrarea componentelor, operatorii modulului și tratarea excepțiilor.
+
+Vezi [instrucțiunile de compilare](#instrucțiuni-de-compilare) și [instrucțiunile de rulare](#instrucțiuni-pentru-a-rula-executabilul).
 
 ### Folosiți template-ul corespunzător grupei voastre!
 
@@ -15,15 +28,9 @@ Aplicație educativă sub formă de vânătoare de comori (Treasure Hunt) dedica
 | Tiberiu M | https://github.com/MaximTiberiu/oop-template |
 | Marius MC | https://github.com/mcmarius/oop-template     |
 
-### Important!
-
-Aveți voie cu agenți care generează cod doar dacă păstrați AGENTS.md și de `.internal/` *pe toată durata semestrului*.
-Știm că se poate trișa foarte ușor. Ideea nu este să învățați să trișați mai bine, ci să înțelegeți ce faceți.
-Codul generat pus "ca să fie"/pe care nu îl înțelegeți nu se punctează.
 
 Codul din proiect trebuie să poată fi ușor de înțeles și de modificat de către altcineva. Pentru detalii, veniți la ore.
 
-O cerință nu se consideră îndeplinită dacă este realizată doar prin cod generat.
 
 - **Fără cod de umplutură/fără sens!**
 - **Fără copy-paste!**
@@ -60,7 +67,7 @@ O cerință nu se consideră îndeplinită dacă este realizată doar prin cod g
   - vor fi adăugate în fișierul `tastatura.txt` DOAR exemple de date de intrare de la tastatură (dacă există) pentru a acoperi cât mai multe cazuri; dacă aveți nevoie de date din fișiere, creați alte fișiere separat
 - [x] minim 52-60% din codul propriu să fie C++, adică să aveți mai mult cod decât ce e inclus în template; testele nu se pun, nu vă luați după procentajul din interfața web; detalii la ore
 - [x] `.gitattributes` configurat corect (nu trebuie făcute modificări aici)
-- [ ] tag de `git`: de exemplu `v0.1`
+- [x] tag de `git` [`v0.1`](https://github.com/ioana-radu/ghid-electrician-poo/tree/v0.1)
 - [x] serviciu de integrare continuă (CI) cu **toate bifele**; exemplu: GitHub Actions
 - [ ] code review #1 2 proiecte
 
@@ -93,7 +100,7 @@ O cerință nu se consideră îndeplinită dacă este realizată doar prin cod g
 - [x] la sfârșit: commit separat cu adăugarea unei noi clase derivate fără a modifica restul codului, **pe lângă cele 3 derivate deja adăugate** din aceeași ierarhie
   - noua derivată nu poate fi una existentă care a fost ștearsă și adăugată din nou
   - noua derivată va fi integrată în codul existent (adică va fi folosită, nu adăugată doar ca să fie)
-- [x] tag de `git` pe commit cu **toate bifele**: de exemplu `v0.2`
+- [x] tag de `git` [`v0.2`](https://github.com/ioana-radu/ghid-electrician-poo/tree/v0.2)
 - [ ] code review #2 2 proiecte
 
 ## Tema 3
@@ -167,18 +174,60 @@ conțin fișiere generate și nu ne ajută să le versionăm.
 
 ## Instrucțiuni pentru a rula executabilul
 
+Executabilul pornește misiunea interactivă. După mesajul de bun-venit, introdu numele ucenicului.
+La începutul lecției, apasă Enter pentru lecția completă sau tastează `p` pentru problemele rezolvate.
+După lecția completă, Enter continuă parcursul. După probleme, poți continua cu Enter sau reveni la
+lecția completă cu `t`. Dicționarul (`d 088`, de exemplu) este disponibil în fiecare ecran.
+După consultarea unei definiții, `t` și `p` revin la lecția curentă din parcurs.
+
+Cele 15 capitole păstrează gruparea din cuprins și au câte un mentor istoric și un quiz cronometrat.
+În traseul standard studiezi 001–013, 040–042, 044, 045, 096 și 043. Lecțiile 045 și 096 sunt
+introduse ca pregătire pentru 043. Întrebările lor rămân în quizurile capitolelor proprii.
+Scorul de promovare este cel puțin 60% din întrebări, rotunjit în sus. Sub prag, traseul
+INAPOI redeschide lecțiile capitolului. Traseul INAINTE trece la capitolul următor.
+Un quiz perfect cu o medie sub 25 de secunde pe întrebare permite traseul SUPER-INAINTE,
+cu un salt de un capitol în grupa curentă. Indiciile rămân în joc, iar deblocarea se face la pragurile fixe.
+
+| Capitolul promovat | Grupă de capitole | Piesa grupei |
+|---|---|---|
+| 5 | 1–5 | Panou fotovoltaic |
+| 10 | 6–10 | Senzor de umiditate defect |
+| 15 | 11–15 | Pompă de irigare defectă |
+
+Pentru o piesă defectă, răspunde corect la toate cele cinci întrebări avansate. Dacă greșești,
+urmează recapitularea generală și o singură întrebare finală. Un răspuns greșit încheie misiunea.
+
+Aplicația citește cele 105 fișiere Markdown din `Teorie_electricitate/`, pe baza indexului
+`assets/dictionar.json`. Comanda de dicționar citește direct secțiunea „Definiție” din lecția
+originală. Cuprinsul se poate consulta și separat în [CUPRINS.md](Teorie_electricitate/CUPRINS.md).
+În terminal, jocul afișează text simplu, fără diacritice sau marcaje Markdown. Formulele și
+schemele folosesc echivalente ASCII, de exemplu `330 ohm`, `I^2` și `sqrt(2)`.
+`assets/manual.json` configurează nivelurile, mentorii, pragurile și recompensele.
+`assets/indicii.json` conține indiciile despre piese, iar `assets/reparatii.json` proba avansată.
+`assets/quizuri.json`
+conține o întrebare de 10 puncte pentru fiecare lecție. Ordinea întrebărilor stabilește și ordinea
+lecțiilor din modul, iar câmpul `corect` este indexat de la zero. Fișierele JSON se citesc cu
+[nlohmann/json 3.11.3](https://github.com/nlohmann/json/tree/v3.11.3).
+
+CMake include folderul de teorie lângă `assets/` la build și instalare. Dacă dai executabilului
+alt director de date, folderul `Teorie_electricitate/` trebuie să fie lângă acel director.
+`tastatura.txt` conține o sesiune completă de exemplu. În simulator, opțiunea `3` adaugă un
+interval măsurat la totalul sesiunii. Introdu în ordine producția și consumul în Wh, de exemplu
+`60 12`. Folosește argumentul `--demo` pentru demonstrația de arhitectură, configurată din
+`assets/demo.json`.
+
 Există mai multe variante:
 
-1. Din directorul de build (implicit `build`). Executabilul se află la locația `./build/oop_main` după ce a fost rulat pasul de compilare al proiectului (`./scripts/cmake.sh build` - pasul 2 de mai sus).
+1. Din directorul de build (implicit `build`). Executabilul se află la locația `./build/ghid-electrician` după ce a fost rulat pasul de compilare al proiectului (`./scripts/cmake.sh build` - pasul 2 de mai sus).
 
 ```sh
-./build/oop_main
+./build/ghid-electrician
 ```
 
-2. Din directorul `install_dir`. Executabilul se află la locația `./install_dir/bin/oop_main` după ce a fost rulat pasul de instalare (`./scripts/cmake.sh install` - pasul 4 de mai sus).
+2. Din directorul `install_dir`. Executabilul se află la locația `./install_dir/bin/ghid-electrician` după ce a fost rulat pasul de instalare (`./scripts/cmake.sh install` - pasul 4 de mai sus).
 
 ```sh
-./install_dir/bin/oop_main
+./install_dir/bin/ghid-electrician
 ```
 
 3. Rularea programului folosind Valgrind se poate face executând script-ul `./scripts/run_valgrind.sh` din rădăcina proiectului. Pe Windows acest script se poate rula folosind WSL (Windows Subsystem for Linux). Valgrind se poate rula în modul interactiv folosind: `RUN_INTERACTIVE=true ./scripts/run_valgrind.sh`
@@ -198,10 +247,10 @@ Valgrind rulează și testele.
 Comanda este aceeași ca la pasul 1 sau 2. Nu merge combinat cu Valgrind.
 
 ```sh
-./build/oop_main
+./build/ghid-electrician
 ./build/oop_test
 # sau
-./install_dir/bin/oop_main
+./install_dir/bin/ghid-electrician
 ./install_dir/bin/oop_test
 ```
 
