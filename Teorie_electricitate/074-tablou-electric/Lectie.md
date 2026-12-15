@@ -1,32 +1,37 @@
-# 074. Tablou electric
+# *074. Tablou electric*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Sistem de distribuție
+Categorie — Sistem de distribuție
 
-## Definiție
+## *Definiție*
 
-Carcasă sau ansamblu care adăpostește aparate electrice de protecție, distribuție, comandă ori măsură.
+Un tablou electric este un ansamblu care reunește într-o carcasă aparate de distribuție, protecție, comandă sau măsură.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-Construcția protejează părțile active, iar dimensionarea ține cont de curenți, scurtcircuit, încălzire și mediu.
+Carcasa limitează accesul la părțile active și protejează aparatele de mediul exterior. La dimensionare se iau în calcul curenții de funcționare, solicitările la scurtcircuit și căldura degajată în interior.
 
-## La ce ajută
+## *La ce ajută*
 
-Citești scheme, identifici circuite și organizezi echipamente.
+Schema și etichetele tabloului permit identificarea circuitelor și a aparatelor asociate.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Tablou de automatizare și tablou de distribuție casnic.
+Un tablou de automatizare comandă utilaje, iar un tablou casnic distribuie alimentarea către circuitele de iluminat și de prize.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-Construiește pe hârtie lista aparatelor și schema unui tablou de comandă de 24 V.
+Desenează schema unui tablou de comandă la 24 V. Întocmește lista aparatelor și marchează pe desen poziția fiecăruia.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. Șase aparate de câte 2 module ocupă 12 module. Pe o șină de 18 rămân 6, înainte de a verifica spațiul termic.
-2. Patru componente disipă câte 3 W. În carcasă se degajă 12 W în total.
+1. Câte module rămân libere pe o șină cu spațiu pentru 18 module dacă montezi șase aparate de câte două module?
+   Spațiul liber este de 18 − 6 × 2 = 6 module.
+   Calculul arată spațiul rămas pe șină. Distanțele de montaj și condițiile de răcire se verifică separat.
+
+2. Câtă putere se disipă în tablou dacă patru componente montate în carcasă disipă câte 3 W?
+   P_totală = 4 × 3 W = 12 W.
+   Cei 12 W reprezintă contribuția acestor componente la încălzirea interiorului tabloului.
 
 [Înapoi la cuprins](../CUPRINS.md)

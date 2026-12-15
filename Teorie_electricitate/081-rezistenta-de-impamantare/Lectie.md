@@ -1,32 +1,37 @@
-# 081. Rezistența de împământare
+# *081. Rezistența de împământare*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Sistem de împământare
+Categorie — Sistem de împământare
 
-## Definiție
+## *Definiție*
 
-Rezistența legăturii electrodului la pământ, influențată de sol și geometrie.
+Rezistența de împământare caracterizează trecerea curentului de la priza de pământ prin sol către pământul îndepărtat. Se exprimă în ohmi (Ω).
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-Depinde de rezistivitatea solului, adâncime, umezeală și interacțiunea dintre electrozi. Se măsoară prin metode și aparate dedicate.
+Rezistența depinde de rezistivitatea solului, de forma și adâncimea electrozilor și de distanța dintre ei. Umiditatea influențează rezistivitatea solului. Valoarea prizei se determină cu un aparat de măsură dedicat.
 
-## La ce ajută
+## *La ce ajută*
 
-Evaluezi performanța electrodului în contextul protecției.
+Rezistența de împământare permite estimarea creșterii de potențial a prizei atunci când prin ea trece un curent de defect.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Prize de pământ pentru clădiri, stații și echipamente exterioare.
+Rezistența prizelor de pământ se măsoară la clădiri, stații electrice și echipamente montate în exterior.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-Modelează în simulator două rezistențe egale în paralel și discută de ce electrozii apropiați nu se comportă independent.
+Simulează două rezistențe egale în paralel, ca model pentru doi electrozi independenți. Când electrozii sunt apropiați, zonele de dispersie se suprapun, iar rezistența ansamblului poate fi mai mare decât cea din model.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. Electrod de 40 Ω, curent de 0,2 A. Ridicarea potențialului în model este 8 V.
-2. Două căi de 40 Ω complet independente în paralel ar da 20 Ω. Pentru electrozi reali se verifică prin măsurare.
+1. Cu cât crește potențialul unui electrod de 40 Ω față de pământul îndepărtat dacă prin el trec 0,2 A?
+   ΔU = 0,2 A × 40 Ω = 8 V.
+   În modelul rezistiv, creșterea de potențial este produsul dintre curent și rezistența de dispersie.
+
+2. Ce rezistență echivalentă au două căi independente de câte 40 Ω, conectate în paralel?
+   R_echiv = 40 Ω / 2 = 20 Ω.
+   Două rezistențe egale și independente în paralel își înjumătățesc valoarea echivalentă. Pentru electrozi reali, valoarea ansamblului se verifică prin măsurare.
 
 [Înapoi la cuprins](../CUPRINS.md)

@@ -1,32 +1,37 @@
-# 066. Motor monofazat
+# *066. Motor monofazat*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Motoare electrice
+Categorie — Motoare electrice
 
-## Definiție
+## *Definiție*
 
-Motor alimentat dintr-o singură fază AC.
+Un motor monofazat este un motor electric alimentat în curent alternativ monofazat.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-Într-un motor asincron monofazat, înfășurarea auxiliară și condensatorul pot crea defazajul necesar cuplului de pornire.
+La un motor asincron monofazat cu condensator, acesta defazează curentul din înfășurarea auxiliară față de cel din înfășurarea principală. Defazajul ajută la producerea cuplului de pornire. În regim de motor, rotorul se rotește mai lent decât câmpul magnetic.
 
-## La ce ajută
+## *La ce ajută*
 
-Identifici rolul condensatorului și interpretezi turația nominală.
+Schema arată cum pornește motorul, iar comparația dintre turația nominală și cea sincronă permite calcularea alunecării.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Ventilator domestic și pompă monofazată.
+Motoarele monofazate antrenează ventilatoare de uz casnic și pompe alimentate monofazat.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-Studiază pe schemă înfășurarea principală și auxiliară și verifică tipul condensatorului în documentație.
+Identifică pe schemă înfășurarea principală și pe cea auxiliară. Verifică în fișa tehnică dacă motorul folosește un condensator de pornire, unul de funcționare sau ambele.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. La 50 Hz și 4 poli, n sincron = 120 × 50/4 = 1500 rpm.
-2. Dacă axul are 1425 rpm, alunecarea este (1500 − 1425)/1500 = 5%.
+1. Care este turația sincronă a unui motor cu 4 poli, alimentat la 50 Hz?
+   n_sincron = 120 × 50/4 = 1500 rpm.
+   Turația sincronă depinde de frecvența alimentării și de numărul de poli.
+
+2. Ce alunecare are motorul dacă rotorul se rotește la 1425 rpm, iar turația sincronă este de 1500 rpm?
+   s = (1500 − 1425)/1500 = 0,05 = 5%.
+   Alunecarea exprimă diferența dintre cele două turații raportată la turația sincronă.
 
 [Înapoi la cuprins](../CUPRINS.md)

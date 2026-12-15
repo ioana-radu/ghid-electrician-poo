@@ -1,32 +1,37 @@
-# 046. Priză
+# *046. Priză*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Întrerupătoare și prize
+Categorie — Întrerupătoare și prize
 
-## Definiție
+## *Definiție*
 
-Conector fix prin care un consumator se cuplează la alimentare.
+O priză este un conector fix prin care un consumator se cuplează la alimentare cu ajutorul unei fișe compatibile.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-Contactele trebuie să fie compatibile cu tensiunea, curentul și fișa. Contactul de protecție asigură continuitatea către PE pentru echipamente compatibile.
+Priza și fișa trebuie să fie compatibile între ele și adecvate tensiunii și curentului circuitului. La echipamentele de clasă I, contactul de protecție asigură legătura carcasei la conductorul PE.
 
-## La ce ajută
+## *La ce ajută*
 
-Interpretezi marcajele și verifici compatibilitatea consumatorului.
+Marcajele prizei permit verificarea compatibilității cu fișa și cu valorile de tensiune și curent cerute de aparat.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Priză casnică și conector de panou pentru alimentare DC.
+O priză casnică alimentează aparate de la rețea, iar o priză de panou poate alimenta un montaj de curent continuu.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-Studiu pe schemă pentru rețea. Pentru montaj, folosește o pereche de conectori DC de 5 V, respectând polaritatea.
+Identifică pe schema unei prize de rețea conexiunile L, N și PE. Pentru un montaj didactic la 5 V în curent continuu, folosește o priză și o fișă compatibile și respectă polaritatea indicată.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. Sarcină rezistivă de 1150 W la 230 V. I = 5 A.
-2. La 5 A, un contact degradat de 0,1 Ω ar disipa 2,5 W. Această putere este concentrată în punctul de contact.
+1. Ce curent absoarbe o sarcină rezistivă de 1 150 W alimentată la 230 V?
+   I = 1 150 W / 230 V = 5 A.
+   Pentru o sarcină rezistivă, puterea activă este produsul dintre tensiunea și curentul eficace.
+
+2. Ce putere disipă un contact degradat cu rezistența de 0,1 Ω dacă prin el trec 5 A?
+   P = (5 A)² × 0,1 Ω = 2,5 W.
+   Puterea se disipă într-o zonă mică și poate supraîncălzi contactul.
 
 [Înapoi la cuprins](../CUPRINS.md)

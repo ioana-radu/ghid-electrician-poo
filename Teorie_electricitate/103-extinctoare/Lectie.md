@@ -1,36 +1,41 @@
-# 103. Extinctoare
+# *103. Extinctoare*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Siguranță electrică
+Categorie — Siguranță electrică
 
-## Definiție
+## *Definiție*
 
-Stingătoare portabile cu agenți diferiți, alese după combustibil și riscurile de utilizare.
+Un extinctor, numit și stingător, este un aparat portabil care eliberează un agent de stingere pentru a combate un incendiu în faza incipientă.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-Marcajul indică focarele potrivite și, când este cazul, condițiile pentru echipamente electrice sub tensiune. Un aparat nepotrivit sau o cale de evacuare nesigură crește riscul.
+Eticheta indică clasele de incendiu pentru care este potrivit stingătorul. Pentru echipamentele electrice sub tensiune, se verifică indicațiile de pe etichetă, inclusiv limita de tensiune și distanța minimă, dacă sunt precizate.
 
-## La ce ajută
+## *La ce ajută*
 
-Identifici după etichetă echipamentul permis și situațiile care cer retragere.
+Marcajele te ajută să identifici stingătorul potrivit. Într-un incendiu real, prioritatea este evacuarea și apelarea la 112 dintr-un loc sigur.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Stingător lângă tablou și echipament de intervenție la atelier.
+Stingătoarele se amplasează în locuri accesibile, de exemplu în ateliere și în apropierea zonelor cu echipamente electrice.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-La exercițiu ghidat citește marcajul, distanța minimă și limitele de utilizare ale stingătorului. În incendiu real, prioritatea este evacuarea și apelul la 112.
+La un exercițiu ghidat, identifică pe etichetă clasele de incendiu, indicațiile pentru utilizarea lângă echipamente sub tensiune și distanța minimă, dacă este indicată.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. Un echipament poate fi încă alimentat, iar stingătorul nu are marcaj de utilizare adecvat. Îl lași și te retragi.
-2. Fumul blochează accesul sigur la stingător. Prioritatea este ieșirea prin traseul sigur și apelul la 112.
+1. Ce faci dacă echipamentul poate fi încă sub tensiune, iar eticheta stingătorului nu indică dacă acesta este adecvat?
+   Retrage-te pe o cale sigură și sună la 112 după evacuare.
+   Folosirea unui stingător a cărui compatibilitate electrică nu este confirmată te poate expune electrocutării.
 
-## Surse
+2. Cum procedezi dacă fumul blochează accesul la stingător?
+   Evacuează zona pe un traseu sigur și sună la 112 din exterior.
+   Traversarea fumului pentru a ajunge la stingător te poate expune gazelor toxice și îți poate îngreuna orientarea.
 
-- [ISU — evacuare și apel la 112](https://isubif.igsu.ro/comunicate-de-presa/activitatea-operativa-si-preventiva-din-perioada-6-9-noiembrie-2026-991)
+## *Surse*
+
+- [ISU București-Ilfov — evacuare și apel la 112](https://isubif.igsu.ro/comunicate-de-presa/activitatea-operativa-si-preventiva-din-perioada-11-12-noiembrie-2026-996)
 
 [Înapoi la cuprins](../CUPRINS.md)

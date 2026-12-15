@@ -1,32 +1,37 @@
-# 061. Transformator coborâtor de tensiune
+# *061. Transformator coborâtor de tensiune*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Transformatoare
+Categorie — Transformatoare
 
-## Definiție
+## *Definiție*
 
-Transformator cu tensiune secundară mai mică decât cea primară.
+Un transformator coborâtor furnizează în secundar o tensiune alternativă mai mică decât cea aplicată în primar.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-N₂ < N₁. În model ideal, capacitatea de curent crește invers raportului de tensiuni la aceeași putere aparentă.
+Secundarul are mai puține spire decât primarul. În modelul ideal, V₂/V₁ = N₂/N₁, iar sub sarcină I₂/I₁ = N₁/N₂. Curentul din secundar este astfel mai mare decât cel din primar, la aceeași putere aparentă.
 
-## La ce ajută
+## *La ce ajută*
 
-Obții o alimentare AC la nivelul necesar și poți adăuga redresare și filtrare.
+Transformatorul permite alimentarea unui circuit la o tensiune alternativă mai mică. Dacă circuitul necesită tensiune continuă, la secundar se pot adăuga un redresor și un filtru.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Sonerie, sursă de laborator și post de distribuție.
+Transformatoarele coborâtoare sunt folosite la sonerii, în unele surse de laborator și în posturile de distribuție.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-În simulare, pune după secundarul de 6 V AC o punte redresoare și compară valoarea de vârf cu valoarea eficace.
+Simulează o punte redresoare cu sarcină rezistivă, alimentată de la un secundar cu tensiune sinusoidală de 6 V eficace. Compară vârful tensiunii din secundar cu vârful tensiunii redresate.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. La raport 2:1 și intrare de 12 V AC, ieșirea este 6 V AC ideal.
-2. Vârful pe secundar este 6√2 ≈ 8,49 V. După punte, aproximativ 7,1 V la vârf dacă fiecare diodă pierde 0,7 V.
+1. Ce tensiune eficace apare în secundar dacă primarul este alimentat la 12 V eficace, iar raportul de spire N₁:N₂ este de 2:1?
+   V₂ = 12 V / 2 = 6 V.
+   În modelul ideal, tensiunea se înjumătățește odată cu numărul de spire.
+
+2. Care este tensiunea de vârf în secundar și cât rămâne după punte dacă fiecare diodă are o cădere directă de aproximativ 0,7 V?
+   V_vârf = 6 V × √2 ≈ 8,49 V, iar V_redresată,vârf ≈ 8,49 V − 2 × 0,7 V ≈ 7,1 V.
+   În fiecare alternanță conduc două diode, iar căderile lor de tensiune se adună.
 
 [Înapoi la cuprins](../CUPRINS.md)

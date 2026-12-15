@@ -1,32 +1,37 @@
-# 014. Siguranță fuzibilă
+# *014. Siguranță fuzibilă*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Dispozitive de protecție
+Categorie — Dispozitive de protecție
 
-## Definiție
+## *Definiție*
 
-Protecție de unică utilizare cu element care se topește la supracurent.
+O siguranță fuzibilă întrerupe circuitul când un supracurent îi topește elementul fuzibil. După declanșare, siguranța se înlocuiește.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-Declanșarea depinde de curent și timp. Energia lăsată să treacă se descrie prin I²t. Contează și tensiunea și capacitatea de rupere.
+Timpul de declanșare depinde de intensitatea supracurentului. Pentru un impuls de curent constant, valoarea I²t se calculează în A²·s. La alegerea siguranței contează și tensiunea nominală, tipul de curent (AC sau DC) și capacitatea de rupere, adică valoarea maximă a curentului de defect pe care îl poate întrerupe în siguranță în condițiile specificate.
 
-## La ce ajută
+## *La ce ajută*
 
-Limitezi consecințele unui defect și alegi o piesă compatibilă.
+Siguranța limitează efectele suprasarcinilor și scurtcircuitelor, protejând conductoarele și componentele din aval.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Alimentări electronice cu fuzibil de sticlă și circuite auto cu fuzibil lamelar.
+Sursele electronice pot folosi siguranțe tubulare de sticlă, iar circuitele auto folosesc frecvent siguranțe lamelare.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-Pe schema unui montaj de 12 V, reprezintă fuzibilul în serie și marchează conductoarele din aval protejate.
+Pe schema unui montaj de 12 V, așază siguranța în serie, cât mai aproape de borna pozitivă a sursei. Marchează conductoarele din aval, prin care alimentarea trece prin siguranță.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. Un impuls dreptunghiular de 10 A în 0,02 s are I²t = 2 A²s.
-2. Fuzibilul original este T 1 A la 250 V. Un F 1 A are altă caracteristică la impuls. Se compară curba și capacitatea de rupere cu specificația originală.
+1. Ce valoare are I²t pentru un impuls constant de 10 A care durează 0,02 s?
+   I²t = (10 A)² × 0,02 s = 2 A²·s.
+   Pentru un curent constant, valoarea se obține înmulțind pătratul curentului cu durata impulsului.
+
+2. Poți înlocui o siguranță T 1 A, 250 V cu una F 1 A, 250 V?
+   Înlocuirea este potrivită doar dacă producătorul echipamentului permite tipul F și sunt respectate celelalte specificații, inclusiv capacitatea de rupere.
+   Tipul T este temporizat, iar tipul F este rapid și se poate topi la un impuls de pornire pe care tipul T îl suportă.
 
 [Înapoi la cuprins](../CUPRINS.md)

@@ -1,32 +1,38 @@
-# 005. Forța electromotoare (FEM)
+# *005. Forța electromotoare (FEM)*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Bazele electricității
+Categorie — Bazele electricității
 
-## Definiție
+## *Definiție*
 
-Energia furnizată de sursă pe unitatea de sarcină, exprimată în volți.
+Într-o sursă electrică, forța electromotoare (FEM) reprezintă energia pe care sursa o furnizează pe unitatea de sarcină transportată. Se notează cu ε și se măsoară în volți (V).
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-În modelul bateriei, FEM ε apare în serie cu rezistența internă r. La descărcare, U = ε − Ir.
+O baterie se poate modela ca o sursă ideală cu FEM ε, conectată în serie cu o rezistență internă r. În gol, tensiunea la borne este egală cu ε. Când bateria alimentează o sarcină, tensiunea la borne scade cu I × r, astfel că U = ε − I × r.
 
-## La ce ajută
+## *La ce ajută*
 
-Estimezi căderea internă și performanța sursei cu sarcină.
+Cunoscând FEM și rezistența internă a sursei, poți estima tensiunea la borne sub sarcină și verifica dacă aceasta este suficientă pentru alimentarea circuitului.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Bateriile cu r mare reduc tensiunea la pornirea unui motor. Generatoarele produc FEM prin inducție.
+La pornirea unui motor, curentul poate fi mare, iar o baterie cu rezistență internă ridicată poate avea o scădere semnificativă a tensiunii la borne. În generatoarele electrice, FEM se produce prin inducție electromagnetică.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-Compară tensiunea în gol a unei baterii AA cu tensiunea la borne când conectezi un rezistor de 100 Ω.
+Măsoară tensiunea în gol a unei baterii AA. Apoi conectează un rezistor de 100 Ω între bornele bateriei și repetă măsurarea cu rezistorul conectat. Diferența dintre cele două valori arată cât scade tensiunea la borne sub această sarcină.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. ε = 1,5 V, r = 1 Ω, R = 14 Ω. I = 1,5/15 = 0,1 A și U = 1,4 V.
-2. La 0,2 A tensiunea cade din 1,6 V în 1,4 V. r ≈ 0,2/0,2 = 1 Ω.
+1. Ce curent trece printr-un rezistor de 14 Ω conectat la o baterie cu FEM de 1,5 V și rezistență internă de 1 Ω? Ce tensiune are bateria la borne?
+   I = 1,5 V / (14 Ω + 1 Ω) = 0,1 A.
+   U = 1,5 V − 0,1 A × 1 Ω = 1,4 V.
+   Rezistența internă și rezistorul sunt în serie, astfel că același curent trece prin ambele.
+
+2. Ce rezistență internă are o baterie dacă tensiunea sa este de 1,6 V în gol și scade la 1,4 V când furnizează un curent de 0,2 A?
+   r = (1,6 V − 1,4 V) / 0,2 A ≈ 1 Ω.
+   Rezistența internă se estimează împărțind scăderea tensiunii la curentul furnizat.
 
 [Înapoi la cuprins](../CUPRINS.md)

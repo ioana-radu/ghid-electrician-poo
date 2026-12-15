@@ -1,35 +1,40 @@
-# 030. Codurile de culori ale firelor
+# *030. Codurile de culori ale firelor*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Fire și cabluri
+Categorie — Fire și cabluri
 
-## Definiție
+## *Definiție*
 
-Marcaje care indică rolul conductorilor în documentație și instalație.
+Codurile de culori indică rolul conductoarelor într-un cablu sau într-o instalație electrică.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-În scheme europene uzuale, verde-galben indică PE, albastru N, iar fazele pot fi maro, negru și gri. Instalațiile vechi pot avea alte convenții.
+În convențiile europene uzuale, verde-galben identifică conductorul de protecție (PE), iar albastrul identifică neutrul (N). Pentru conductoarele de fază se folosesc maro, negru și gri. Instalațiile vechi pot avea alte marcaje.
 
-## La ce ajută
+## *La ce ajută*
 
-Citești mai ușor schemele și eviți confuziile între funcții.
+Culorile și etichetele te ajută să urmărești conexiunile din schemă și să deosebești fazele, neutrul și conductorul de protecție.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Cablu trifazat cu cinci conductori și tablou marcat L1/L2/L3/N/PE.
+Într-un tablou trifazat, bornele pot fi marcate L1, L2, L3, N și PE, corespunzător celor cinci conductoare ale cablului.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-Etichetează macheta după roluri și folosește marcaje la ambele capete ale fiecărui fir.
+Pe o machetă nealimentată, etichetează fiecare conductor la ambele capete cu marcajul corespunzător din schemă.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. Pentru L1/L2/L3/N/PE sunt necesari cinci conductori în exemplul cu N și PE separate.
-2. Găsești un conductor albastru într-o instalație necunoscută. Marcajul sugerează N, iar rolul se confirmă profesional din schemă și verificări.
+1. Câte conductoare sunt necesare într-un cablu trifazat cu neutru și conductor de protecție separate?
+   3 + 1 + 1 = 5 conductoare.
+   Cele trei faze, neutrul și conductorul de protecție au fiecare câte un conductor.
 
-## Surse
+2. Poți identifica sigur neutrul după culoarea albastră într-o instalație necunoscută?
+   Culoarea albastră sugerează că este neutrul.
+   Rolul conductorului se confirmă de un electrician calificat, pe baza schemei și a verificărilor electrice.
+
+## *Surse*
 
 - [IEC 60445 — identificarea bornelor și a conductoarelor](https://webstore.iec.ch/en/publication/66712)
 

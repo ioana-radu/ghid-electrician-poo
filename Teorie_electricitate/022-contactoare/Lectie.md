@@ -1,32 +1,37 @@
-# 022. Contactoare
+# *022. Contactoare*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Dispozitive de protecție
+Categorie — Dispozitive de protecție
 
-## Definiție
+## *Definiție*
 
-Aparate electromecanice de comutație repetată a sarcinilor de putere.
+Un contactor este un aparat electromecanic care conectează și deconectează repetat o sarcină de putere. Rolul său este comutația, iar protecția la supracurent este asigurată separat.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-Bobina atrage armătura și acționează contacte principale și auxiliare. Capacitatea de comutare depinde de categoria sarcinii și de AC/DC.
+Când bobina este alimentată, aceasta atrage armătura mobilă și acționează contactele principale și auxiliare. Contactorul se alege în funcție de tensiunea și curentul sarcinii, de tipul curentului (AC sau DC) și de categoria de utilizare.
 
-## La ce ajută
+## *La ce ajută*
 
-Comanzi o sarcină de putere dintr-un circuit de comandă separat.
+Un contactor permite pornirea și oprirea unei sarcini de putere dintr-un circuit de comandă separat.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Pornire de motor și comandă de încălzire industrială.
+Contactoarele comandă motoare electrice și elemente de încălzire industrială.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-Desenează un circuit de comandă la 24 V cu buton Stop NC, Start NO și contact auxiliar NO pentru automenținere.
+Desenează un circuit de comandă la 24 V, cu butonul Stop normal închis (NC) și butonul Start normal deschis (NO) în serie cu bobina. Pune un contact auxiliar NO al contactorului în paralel cu butonul Start, pentru ca bobina să rămână alimentată după eliberarea acestuia.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. Bobină DC de 24 V, 240 Ω. I = 24/240 = 0,10 A și P = 2,4 W.
-2. La apăsarea Stop, bobina pierde alimentarea, contactul auxiliar se deschide și montajul rămâne oprit după eliberarea butonului.
+1. Ce curent absoarbe și ce putere consumă în regim staționar o bobină de curent continuu de 240 Ω, alimentată la 24 V?
+   I = 24 V / 240 Ω = 0,10 A, iar P = 24 V × 0,10 A = 2,4 W.
+   În regim staționar, rezistența bobinei determină curentul, iar puterea este produsul dintre tensiune și curent.
+
+2. Ce se întâmplă cu contactorul când apeși și apoi eliberezi butonul Stop, cu butonul Start eliberat?
+   Contactorul decuplează și rămâne decuplat.
+   Stop întrerupe alimentarea bobinei, iar contactul auxiliar se deschide și întrerupe calea de automenținere.
 
 [Înapoi la cuprins](../CUPRINS.md)

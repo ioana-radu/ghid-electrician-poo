@@ -1,32 +1,37 @@
-# 031. Dimensiunea firului și a cablului
+# *031. Dimensiunea firului și a cablului*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Fire și cabluri
+Categorie — Fire și cabluri
 
-## Definiție
+## *Definiție*
 
-Secțiunea conductorului exprimată în mm² sau printr-un calibru precum AWG.
+Dimensiunea unui conductor se indică prin aria secțiunii metalice, exprimată în mm², sau printr-un calibru, cum este AWG. La un cablu cu mai mulți conductori, secțiunea nominală se indică pentru fiecare conductor.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-Pentru fir masiv circular, A = πd²/4. La multifilar se adună secțiunile firelor metalice. Diametrul exterior include izolația.
+Pentru un fir masiv circular, aria secțiunii este A = π × d²/4, unde d este diametrul firului fără izolație. La un conductor multifilar, aria totală se obține adunând ariile firelor metalice. Diametrul exterior al cablului include mantaua, dacă aceasta există.
 
-## La ce ajută
+## *La ce ajută*
 
-Calculezi căderea și alegi borne potrivite secțiunii.
+Secțiunea conductorului permite estimarea căderii de tensiune și alegerea bornelor compatibile.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Cabluri de alimentare pentru roboți și trasee de instalații.
+Secțiunea conductoarelor contează atât la alimentarea unui robot, cât și la alegerea cablurilor pentru un traseu de instalație electrică.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-În proiectul didactic, caută secțiunea conductoarelor din fișa cablului și verifică marja de cădere.
+Caută în fișa cablului secțiunea conductoarelor. Folosește lungimea traseului de dus și de întors pentru a calcula căderea de tensiune și compar-o cu limita admisă în proiect.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. Fir masiv cu d = 1 mm are A ≈ 0,785 mm².
-2. 7 fire de 0,20 mm diametru au împreună 7π × 0,2²/4 ≈ 0,220 mm².
+1. Ce arie are secțiunea unui fir masiv circular cu diametrul de 1 mm?
+   A = π × (1 mm)² / 4 ≈ 0,785 mm².
+   Formula folosește diametrul părții metalice a firului.
+
+2. Ce arie totală are secțiunea unui conductor format din 7 fire cu diametrul de 0,20 mm fiecare?
+   A_totală = 7 × π × (0,20 mm)² / 4 ≈ 0,220 mm².
+   Aria totală este suma ariilor celor șapte fire metalice.
 
 [Înapoi la cuprins](../CUPRINS.md)

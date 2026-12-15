@@ -1,36 +1,41 @@
-# 100. Electrocutare
+# *100. Electrocutare*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Siguranță electrică
+Categorie — Siguranță electrică
 
-## Definiție
+## *Definiție*
 
-Trecerea curentului electric prin corp cu posibilitatea de leziuni grave sau fatale.
+Electrocutarea apare când curentul electric trece prin corp și poate provoca arsuri, tulburări ale ritmului cardiac sau leziuni fatale.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-Severitatea depinde de amplitudine, durată, frecvență și traseu. Starea pielii și mediul influențează impedanța.
+Gravitatea leziunilor depinde de intensitatea curentului, de durata trecerii, de frecvență și de traseul prin corp. Pielea umedă poate reduce impedanța la contact și crește curentul la aceeași tensiune.
 
-## La ce ajută
+## *La ce ajută*
 
-Identifici situațiile periculoase și înțelegi importanța deconectării rapide.
+Înțelegerea acestor factori arată de ce trebuie prevenit contactul cu părțile sub tensiune și întreruptă rapid alimentarea în caz de accident.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Cablu deteriorat în mediu umed și carcasă energizată accidental.
+Un cablu cu izolația deteriorată într-un mediu umed sau o carcasă metalică ajunsă accidental sub tensiune poate provoca electrocutarea.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-Modelează situația cu rezistoare în simulator. Evită orice experiment cu corpul în circuit.
+În simulator, folosește un rezistor ca model simplificat al corpului. Compară curenții pentru două valori ale rezistenței, la aceeași tensiune.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. Dacă impedanța din model scade la jumătate la aceeași tensiune, curentul se dublează.
-2. O persoană a fost expusă și are o arsură aparent mică. Se tratează cazul ca urgență și se urmează indicațiile serviciilor medicale, deoarece leziunile pot fi interne.
+1. Cum se schimbă curentul în model dacă impedanța se înjumătățește, iar tensiunea rămâne constantă?
+   I₂ = U/(Z₁/2) = 2 × I₁.
+   La aceeași tensiune, înjumătățirea impedanței dublează curentul.
 
-## Surse
+2. Cum procedezi dacă o persoană are o arsură aparent mică după un accident electric?
+   Sună la 112 și urmează indicațiile operatorului. Atinge persoana numai după ce alimentarea a fost întreruptă și apropierea este sigură.
+   Chiar și o arsură mică poate ascunde leziuni interne sau poate fi însoțită de tulburări ale ritmului cardiac.
 
-- [Crucea Roșie Americană — manual de prim ajutor, inclusiv accidente electrice](https://www.redcross.org/content/dam/redcross/training-services/no-index/First%20Aid-CPR-AED-Participant%27s-Manual.pdf)
+## *Surse*
+
+- [Crucea Roșie Americană — prim ajutor în caz de arsuri electrice](https://www.redcross.org/take-a-class/resources/learn-first-aid/burns)
 
 [Înapoi la cuprins](../CUPRINS.md)

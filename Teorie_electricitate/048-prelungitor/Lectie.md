@@ -1,32 +1,37 @@
-# 048. Prelungitor
+# *048. Prelungitor*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Întrerupătoare și prize
+Categorie — Întrerupătoare și prize
 
-## Definiție
+## *Definiție*
 
-Cablu flexibil cu ștecher și una sau mai multe prize la capăt.
+Un prelungitor este un cablu flexibil cu un ștecher la un capăt și una sau mai multe prize la celălalt.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-Prizele sunt în paralel. Curentul total trece prin ștecher și segmentul comun. Un tambur înfășurat evacuează mai greu căldura.
+Prizele unui prelungitor sunt conectate în paralel, iar ștecherul și cablul comun sunt parcurse de curentul total. Pe un tambur, cablul înfășurat se răcește mai greu decât cel desfășurat.
 
-## La ce ajută
+## *La ce ajută*
 
-Evaluezi sarcina cumulată și limitele declarate ale produsului.
+Prelungitorul permite alimentarea aparatelor aflate la distanță de priză. Marcajele sale indică sarcina totală admisă.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Alimentare temporară a unor scule și conectarea perifericelor.
+Un prelungitor poate alimenta temporar scule electrice sau poate conecta mai multe periferice la aceeași priză.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-Citește puterea maximă inscripționată și valorile distincte de utilizare pe tambur, dacă sunt indicate.
+Citește curentul sau puterea maximă înscrisă pe prelungitor. Pentru un model cu tambur, verifică separat limitele pentru cablul înfășurat și pentru cel complet desfășurat, dacă sunt indicate.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. Încălzitoare rezistive de 1500 W și 1200 W la 230 V trag circa 11,7 A împreună.
-2. Tambur cu limită declarată de 1000 W înfășurat și 3000 W desfășurat. O sarcină de 1800 W depășește limita înfășurată cu 800 W.
+1. Ce curent absorb împreună două încălzitoare rezistive de 1 500 W și 1 200 W, alimentate la 230 V?
+   I_total = (1 500 W + 1 200 W) / 230 V ≈ 11,7 A.
+   Cablul comun al prelungitorului este parcurs de suma curenților celor două încălzitoare.
+
+2. Poate alimenta un tambur o sarcină de 1 800 W dacă limita declarată este de 1 000 W înfășurat și 3 000 W complet desfășurat?
+   Cu cablul înfășurat, sarcina depășește limita cu 1 800 W − 1 000 W = 800 W.
+   Sarcina se încadrează în limita de putere numai cu cablul complet desfășurat.
 
 [Înapoi la cuprins](../CUPRINS.md)

@@ -1,32 +1,37 @@
-# 097. Introducere în siguranță
+# *097. Introducere în siguranță*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Siguranță electrică
+Categorie — Siguranță electrică
 
-## Definiție
+## *Definiție*
 
-Măsuri pentru prevenirea electrocutării, arcului, arsurilor și incendiilor.
+Siguranța electrică cuprinde măsurile care previn electrocutarea, arsurile și incendiile provocate de curentul electric sau de arcul electric.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-Reducerea riscului începe cu eliminarea expunerii, urmată de măsuri tehnice, proceduri și, după caz, echipament individual.
+Înaintea unei intervenții, se identifică toate sursele de energie, inclusiv bateriile și condensatoarele încărcate. Circuitul se separă de surse, se previne realimentarea și se verifică absența tensiunii. Măsurile tehnice, procedurile și echipamentul individual de protecție se aleg în funcție de riscuri.
 
-## La ce ajută
+## *La ce ajută*
 
-Planifici montajul înainte de alimentare și recunoști sursele de energie.
+Verificarea schemei înainte de alimentare te ajută să identifici sursele, să previi scurtcircuitele și să stabilești limitele de tensiune și de curent.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Laborator cu sursă limitată și mentenanță într-un atelier.
+În laborator, o sursă cu limitare de curent protejează componentele montajului. În atelier, izolarea alimentării previne repornirea accidentală în timpul întreținerii.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-Pentru macheta de 5 V, trasează schema, stabilește limita de curent și oprește sursa înainte de a modifica firele.
+Pentru o machetă de 5 V, verifică legăturile după schemă și setează o limită de curent potrivită componentelor. Oprește sursa înainte să modifici conexiunile.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. Un rezistor de 100 Ω la 5 V ar conduce 50 mA. Cu limită de curent la 30 mA, sursa idealizată reduce tensiunea la 3 V.
-2. Montajul are baterie și USB. Scoaterea USB poate lăsa bateria activă, deci se identifică ambele alimentări înainte de intervenție.
+1. Ce curent ar trece printr-un rezistor de 100 Ω la 5 V și ce tensiune rămâne la bornele lui dacă sursa limitează curentul la 30 mA?
+   I = 5 V / 100 Ω = 50 mA, iar U = 0,030 A × 100 Ω = 3 V.
+   Sursa reduce tensiunea la 3 V pentru a menține curentul la limita setată.
+
+2. Mai poate fi alimentat un montaj cu baterie și USB după scoaterea cablului USB?
+   Da, bateria poate continua să alimenteze montajul.
+   Înainte de a modifica legăturile, identifică și deconectează ambele surse.
 
 [Înapoi la cuprins](../CUPRINS.md)

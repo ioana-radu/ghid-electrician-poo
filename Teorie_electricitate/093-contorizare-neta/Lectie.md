@@ -1,35 +1,40 @@
-# 093. Contorizare netă
+# *093. Contorizare netă*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Energie solară
+Categorie — Energie solară
 
-## Definiție
+## *Definiție*
 
-Mecanism de evidență sau compensare a importului și exportului, ale cărui reguli depind de contract și reglementări.
+Contorizarea netă este un mecanism prin care energia livrată în rețea poate compensa energia preluată din rețea, conform regulilor aplicabile.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-Contorul bidirecțional înregistrează separat energia preluată și livrată. Autoconsumul instantaneu poate ocoli punctul de schimb cu rețeaua.
+Contorul bidirecțional înregistrează separat energia importată și energia exportată. Energia produsă și consumată simultan în instalație nu trece prin contorul de la punctul de racordare.
 
-## La ce ajută
+## *La ce ajută*
 
-Separi fluxurile fizice și înțelegi baza calculului de facturare.
+Valorile înregistrate de contor permit calcularea schimbului net de energie cu rețeaua. Compensarea pe factură depinde de contract și de reglementările aplicabile.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Prosumator fotovoltaic și monitorizare a autoconsumului.
+Un prosumator poate folosi o parte din producția fotovoltaică în locuință, poate livra surplusul în rețea și poate prelua energie când producția nu acoperă consumul.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-Fă un tabel pe ore cu producție și sarcină și calculează importul și exportul separat.
+Într-un tabel, notează producția și consumul pe intervale scurte. Într-un model fără baterie, presupune că puterile sunt constante în fiecare interval. Înregistrează surplusul ca export și deficitul ca import, apoi însumează separat cele două valori.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. Pe un interval se produc 10 kWh și se consumă simultan 6 kWh la fața locului, fără baterie. Se exportă 4 kWh.
-2. În alt interval se importă 8 kWh. Diferența fizică pe cele două intervale este 4 kWh import net, iar facturarea urmează regulile aplicabile.
+1. Câtă energie se exportă dacă panourile produc 10 kWh, din care 6 kWh sunt consumați direct în locuință, iar instalația nu are baterie?
+   E_export = 10 kWh − 6 kWh = 4 kWh.
+   Energia produsă care nu este folosită local ajunge în rețea.
 
-## Surse
+2. Care este importul net dacă, pe parcursul celor două intervale, contorul înregistrează în total 8 kWh importați și 4 kWh exportați?
+   E_import_net = 8 kWh − 4 kWh = 4 kWh.
+   Acesta este bilanțul energetic. Factura se calculează conform regulilor de compensare aplicabile.
+
+## *Surse*
 
 - [ANRE — informații pentru prosumatori](https://anre.ro/consumatori/energie-electrica/cum-devin-prosumator/)
 

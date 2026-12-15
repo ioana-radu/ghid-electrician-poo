@@ -1,32 +1,37 @@
-# 012. Legea lui Lenz
+# *012. Legea lui Lenz*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Regulă și lege
+Categorie — Regulă și lege
 
-## Definiție
+## *Definiție*
 
-Curentul indus are sensul care se opune variației fluxului ce l-a produs.
+Într-un circuit închis, curentul indus are un sens astfel încât câmpul magnetic pe care îl produce se opune variației fluxului magnetic care l-a generat.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-Semnul negativ din legea lui Faraday exprimă opoziția. Un circuit deschis poate avea FEM indusă fără curent semnificativ.
+Semnul minus din legea lui Faraday exprimă această opoziție. Într-un circuit deschis, variația fluxului poate produce o tensiune între borne, iar curentul este zero în modelul ideal.
 
-## La ce ajută
+## *La ce ajută*
 
-Prezici polaritatea impulsurilor și efectele de frânare.
+Legea permite stabilirea sensului curentului indus și a polarității tensiunii induse. Ea explică și efectul de frânare magnetică.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Frână cu curenți turbionari, generator și impulsul inductiv al unui releu.
+În frânele magnetice, curenții turbionari se opun mișcării. La întreruperea alimentării unui releu, tensiunea indusă în bobină tinde să mențină curentul în sensul inițial.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-Compară căderea unui magnet printr-un tub de cupru cu aceea printr-un tub de plastic.
+Lasă același magnet să cadă prin două tuburi verticale de dimensiuni similare, unul din cupru și unul din plastic. Magnetul cade mai lent prin cupru, deoarece curenții turbionari induși în pereții tubului îl frânează.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. Polul nord se apropie de bobină. Fața bobinei spre magnet devine nord, pentru a se opune apropierii.
-2. Același pol se îndepărtează. Fața bobinei devine sud, pentru a se opune scăderii fluxului.
+1. Ce pol formează fața unei bobine cu circuit închis când polul nord al unui magnet se apropie de ea?
+   Fața orientată spre magnet devine pol nord.
+   Bobina respinge magnetul, opunându-se astfel creșterii fluxului magnetic.
+
+2. Ce pol formează aceeași față când polul nord al magnetului se îndepărtează?
+   Fața orientată spre magnet devine pol sud.
+   Bobina atrage magnetul, opunându-se astfel scăderii fluxului magnetic.
 
 [Înapoi la cuprins](../CUPRINS.md)

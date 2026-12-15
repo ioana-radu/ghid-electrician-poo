@@ -1,32 +1,37 @@
-# 018. RCBO (diferențial cu protecție la supracurent)
+# *018. RCBO (diferențial cu protecție la supracurent)*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Dispozitive de protecție
+Categorie — Dispozitive de protecție
 
-## Definiție
+## *Definiție*
 
-Dispozitiv care combină protecția diferențială și întreruperea la supracurent.
+Un RCBO combină protecția diferențială cu protecția la suprasarcină și scurtcircuit.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-Măsoară curentul rezidual și acționează separat și când curba termică sau magnetică o cere.
+Funcția diferențială detectează dezechilibrul dintre curenții prin conductoarele active. Funcția de protecție la supracurent poate declanșa și când curentul rezidual este zero, în funcție de intensitatea și durata supracurentului.
 
-## La ce ajută
+## *La ce ajută*
 
-Protejezi individual o plecare și limitezi ce se oprește la defect.
+Un RCBO oferă protecție individuală fiecărui circuit și poate limita întreruperea alimentării la circuitul afectat.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Frigider pe circuit dedicat și circuite de prize distincte.
+Un RCBO poate proteja circuitul dedicat unui frigider sau un circuit de prize cu protecție proprie.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-Pe schemă atribuie câte un RCBO fiecărei plecări și urmărește returul fiecărui circuit prin dispozitivul propriu.
+Pe o schemă monofazată, alocă un RCBO fiecărui circuit. Urmărește faza și neutrul fiecărui circuit prin același dispozitiv.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. La L = 5 A și retur = 4,95 A, IΔ = 50 mA. Pentru 30 mA și formă compatibilă acționează funcția diferențială.
-2. La 24 A într-o unitate de 16 A, cu IΔ = 0, raportul este 1,5. Timpul se citește din curba la suprasarcină.
+1. Ce curent rezidual detectează un RCBO dacă pe fază pleacă 5 A, iar pe neutru se întorc 4,95 A?
+   IΔ = 5 A − 4,95 A = 0,05 A = 50 mA.
+   Cei 50 mA depășesc valoarea IΔn de 30 mA, iar funcția diferențială declanșează dacă forma de undă este compatibilă și curentul persistă suficient.
+
+2. Ce funcție poate declanșa dacă printr-un RCBO de 16 A trec 24 A, iar curentul rezidual este zero?
+   I / In = 24 A / 16 A = 1,5.
+   Protecția la suprasarcină poate declanșa, iar intervalul de timp se citește din curba timp–curent la 1,5 × In.
 
 [Înapoi la cuprins](../CUPRINS.md)

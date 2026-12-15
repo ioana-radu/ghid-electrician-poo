@@ -1,32 +1,37 @@
-# 078. Distribuția sarcinii
+# *078. Distribuția sarcinii*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Sistem de distribuție
+Categorie — Sistem de distribuție
 
-## Definiție
+## *Definiție*
 
-Repartizarea sarcinilor între faze, ramuri sau surse.
+Distribuția sarcinii este repartizarea consumatorilor între faze, ramuri sau surse de alimentare.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-Deplasarea receptoarelor monofazate între faze poate reduce dezechilibrul și curentul de neutru. Contează simultaneitatea și armonicile.
+Într-o instalație trifazată, repartizarea sarcinilor monofazate poate reduce dezechilibrul dintre faze și curentul prin neutru. La evaluare contează ce sarcini funcționează simultan și ce armonici produc.
 
-## La ce ajută
+## *La ce ajută*
 
-Eviți supraîncărcarea unei faze și valorifici capacitatea sistemului.
+O repartizare echilibrată reduce riscul de supraîncărcare a unei faze și permite folosirea mai uniformă a capacității de alimentare.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Distribuție în clădire și separarea consumatorilor mari.
+Într-o clădire, circuitele monofazate de prize și de iluminat se pot repartiza între faze ținând cont de consumatorii cu putere mare.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-Fă un tabel al sarcinilor pe fază și redistribuie consumatori ipotetici cu aceeași tensiune și factor de putere.
+Notează într-un tabel curenții unor sarcini rezistive care funcționează simultan. Redistribuie sarcinile între faze și compară curenții înainte și după mutare.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. Curenți 18, 12 și 6 A. Mutând 6 A de pe prima pe a treia obții 12 A pe fiecare.
-2. Pentru trei curenți sinusoidali egali la 120°, curentul de neutru este zero în modelul echilibrat.
+1. Ce curenți rezultă dacă fazele L1, L2 și L3 au inițial 18 A, 12 A și 6 A, iar o sarcină rezistivă de 6 A este mutată de pe L1 pe L3? Consideră toate sarcinile rezistive și tensiunile de fază egale.
+   I_L1 = 18 A − 6 A = 12 A, I_L2 = 12 A, iar I_L3 = 6 A + 6 A = 12 A.
+   Mutarea sarcinii reduce curentul pe faza cea mai încărcată și îl crește pe faza cea mai puțin încărcată.
+
+2. Ce curent trece prin neutru dacă cei trei curenți de fază sunt sinusoidali, egali ca valoare eficace și defazați cu 120° între ei?
+   I_N = 0 A.
+   Într-un sistem echilibrat, suma instantanee a celor trei curenți este zero.
 
 [Înapoi la cuprins](../CUPRINS.md)

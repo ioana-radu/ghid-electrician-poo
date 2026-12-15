@@ -1,32 +1,37 @@
-# 099. Echipament individual de protecție (EIP)
+# *099. Echipament individual de protecție (EIP)*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Siguranță electrică
+Categorie — Siguranță electrică
 
-## Definiție
+## *Definiție*
 
-Echipament purtat pentru a reduce expunerea la riscurile identificate.
+Echipamentul individual de protecție (EIP) este purtat pentru a reduce expunerea persoanei la riscurile identificate la locul de muncă.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-Mănușile electroizolante, viziera și îmbrăcămintea pentru arc au funcții și valori nominale distincte. Se aleg prin evaluarea riscului.
+Mănușile electroizolante protejează împotriva șocului electric în limitele clasei lor. Vizierele și îmbrăcămintea evaluate pentru arc electric reduc expunerea la efectele termice ale acestuia. Echipamentul se alege pe baza evaluării riscurilor.
 
-## La ce ajută
+## *La ce ajută*
 
-Recunoști scopul, limitele și starea echipamentului înainte de folosire.
+Marcajele și instrucțiunile producătorului indică riscurile acoperite, limitele de utilizare și verificările necesare înainte de folosire.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Mentenanță electrică profesională și lucrări în zone cu risc de arc.
+Personalul calificat folosește EIP adecvat în activitățile de mentenanță electrică și în zonele unde există risc de arc electric.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-Citește marcajul unui produs și notează riscul acoperit, limitele și instrucțiunile de inspecție.
+Examinează marcajul și fișa tehnică ale unei mănuși electroizolante sau ale unei viziere. Notează riscul pentru care a fost evaluată, limitele declarate și modul de verificare a stării sale.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. Mănușă de uz general fără marcaj electric. Nu poate fi considerată barieră electrică validată.
-2. Vizieră cu marcaj exclusiv mecanic. Pentru arc se cere echipament evaluat pentru expunerea identificată.
+1. Poate fi folosită o mănușă de uz general ca protecție electroizolantă dacă documentația indică doar protecție mecanică?
+   Pentru acest risc se aleg mănuși electroizolante cu o clasă adecvată tensiunii de lucru.
+   Marcajul mecanic descrie protecția împotriva unor riscuri precum abraziunea sau tăierea.
+
+2. Este suficientă o vizieră marcată doar pentru impact mecanic într-o zonă cu risc de arc electric?
+   Pentru acest risc se alege o vizieră sau o cagulă evaluată pentru nivelul de expunere la arc.
+   Marcajul pentru impact indică rezistența la lovituri, iar protecția termică la arc se evaluează separat.
 
 [Înapoi la cuprins](../CUPRINS.md)

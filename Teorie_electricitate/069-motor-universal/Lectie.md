@@ -1,32 +1,37 @@
-# 069. Motor universal
+# *069. Motor universal*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Motoare electrice
+Categorie — Motoare electrice
 
-## Definiție
+## *Definiție*
 
-Motor cu colector și înfășurare de câmp în serie, proiectat să poată funcționa la AC și DC.
+Un motor universal este un motor cu perii și colector, proiectat să funcționeze atât în curent alternativ, cât și în curent continuu. Înfășurările statorului și rotorului sunt conectate în serie.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-La inversarea alimentării se inversează ambele câmpuri, menținând sensul cuplului. Poate atinge turație mare la sarcină mică.
+Când curentul își schimbă sensul, câmpurile statorului și rotorului se inversează simultan, iar cuplul își păstrează sensul. La sarcină mică, motorul poate atinge turații foarte mari.
 
-## La ce ajută
+## *La ce ajută*
 
-Recunoști de ce motorul e compact și ce limite contează.
+Turația ridicată permite obținerea unei puteri mari pentru dimensiunile motorului. În exploatare, contează limita de turație și uzura periilor.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Aspirator, mixer și unele mașini de găurit.
+Motoarele universale se folosesc în aspiratoare, mixere și unele mașini de găurit.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-Pe schema motorului identifică legătura serie dintre stator și rotor. Studiază reglarea prin simulare.
+Identifică pe schemă legătura în serie dintre stator și rotor. În simulator, menține aceeași sarcină și observă cum se schimbă turația când reduci tensiunea de alimentare.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. Se inversează alimentarea DC a ansamblului. Ambele sensuri de curent se inversează, deci sensul cuplului rămâne.
-2. La 600 W electric și randament 70%, puterea mecanică este 420 W.
+1. Cum se schimbă sensul cuplului dacă inversezi polaritatea alimentării în curent continuu?
+   Cuplul își păstrează sensul.
+   Curentul se inversează simultan în stator și în rotor, astfel că forțele care rotesc arborele își păstrează orientarea.
+
+2. Ce putere mecanică dezvoltă motorul dacă absoarbe 600 W și are un randament de 70%?
+   P_arbore = 0,70 × 600 W = 420 W.
+   La arbore ajung 70% din puterea electrică absorbită.
 
 [Înapoi la cuprins](../CUPRINS.md)

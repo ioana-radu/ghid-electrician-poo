@@ -1,32 +1,37 @@
-# 063. Transformator de izolare
+# *063. Transformator de izolare*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Transformatoare
+Categorie — Transformatoare
 
-## Definiție
+## *Definiție*
 
-Transformator cu înfășurări distincte, proiectat pentru separare galvanică.
+Un transformator de izolare are înfășurări separate electric, care asigură separarea galvanică între primar și secundar.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-Energia trece prin câmpul magnetic. Raportul poate fi 1:1. Capacitățile parazite și contactul ambelor borne rămân relevante.
+Energia se transferă prin cuplaj magnetic, iar raportul de spire poate fi 1:1. Capacitățile parazite permit un cuplaj electric slab între înfășurări. Atingerea simultană a ambelor borne ale secundarului poate fi periculoasă.
 
-## La ce ajută
+## *La ce ajută*
 
-Separi referințe electrice și reduci anumite căi de cuplaj.
+Separarea galvanică permite circuitelor să aibă referințe electrice independente și poate întrerupe buclele de masă.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Izolarea semnalelor și anumite alimentări prevăzute prin proiect.
+Transformatoarele de izolare se folosesc pentru cuplarea semnalelor audio și în alimentări proiectate pentru separare galvanică.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-În simulator compară un transformator 1:1 cu un autotransformator 1:1 și urmărește legătura conductivă între porturi.
+Compară în simulator un transformator de izolare 1:1 cu un autotransformator 1:1. Urmărește pe fiecare schemă dacă intrarea și ieșirea au o bornă comună.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. Intrare 6 V AC, raport 1:1. Ieșirea ideală este 6 V AC.
-2. Secundarul la 6 V alimentează 60 Ω. Curentul este 0,1 A. Separarea primar–secundar nu împiedică trecerea curentului prin sarcina secundară.
+1. Ce tensiune eficace apare în secundarul unui transformator ideal 1:1 dacă primarul este alimentat la 6 V eficace?
+   U₂ = 6 V × 1/1 = 6 V.
+   Cele două înfășurări au același număr de spire, deci tensiunile lor sunt egale în modelul ideal.
+
+2. Ce curent eficace trece printr-un rezistor de 60 Ω conectat la secundarul de 6 V eficace?
+   I₂ = 6 V / 60 Ω = 0,1 A.
+   Rezistorul închide circuitul secundar, iar curentul circulă prin această buclă.
 
 [Înapoi la cuprins](../CUPRINS.md)

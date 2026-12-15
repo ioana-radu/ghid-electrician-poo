@@ -1,28 +1,28 @@
-# 096. Componente electronice
+# *096. Componente electronice*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Componente electronice
+Categorie — Componente electronice
 
-## Definiție
+## *Definiție*
 
-Elemente precum rezistor, condensator, inductor, diodă, tranzistor și circuit integrat.
+Componentele electronice sunt elementele din care se construiesc circuitele. Printre ele se numără rezistoarele, condensatoarele, bobinele, diodele, tranzistoarele și circuitele integrate.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-Rezistorul disipă energie, condensatorul stochează energie electrică, inductorul energie magnetică, dioda conduce preferențial într-un sens, iar tranzistorul controlează un curent.
+Rezistorul disipă energie sub formă de căldură. Condensatorul stochează energie într-un câmp electric, iar bobina într-un câmp magnetic. Dioda conduce mai ușor într-un sens, iar tranzistorul permite controlul curentului printr-un semnal de comandă.
 
-## La ce ajută
+## *La ce ajută*
 
-Alegi piese după funcție și limite și construiești circuite de semnal sau comandă.
+Funcția și valorile nominale ale fiecărei componente te ajută să alegi piesele potrivite pentru un circuit de semnal sau de comandă.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Filtru RC, indicator LED și comandă tranzistorizată a unui releu.
+Un filtru RC atenuează semnalele de frecvență înaltă, un LED indică starea unui aparat, iar un tranzistor poate comanda un releu.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-Realizează un filtru trece-jos cu 10 kΩ în serie și 100 nF către masă. Ieșirea se ia pe condensator.
+Simulează un filtru trece-jos cu un rezistor de 10 kΩ și un condensator de 100 nF. Ieșirea Vout se măsoară la bornele condensatorului, față de 0 V.
 
 ~~~text
 Vin ── 10 kΩ ──●── Vout
@@ -32,13 +32,18 @@ Vin ── 10 kΩ ──●── Vout
               0 V
 ~~~
 
-1. Folosește un condensator ceramic de 100 nF. În simulator, aplică un semnal sinusoidal de amplitudine mică și măsoară raportul Vout/Vin.
-2. Compară valorile la 16 Hz, 159 Hz și 1,59 kHz. Modelul prezice aproximativ 0,995, 0,707 și 0,100.
-3. Aplică o treaptă de 0–5 V și observă Vout. După 1 ms ar trebui să fie aproximativ 3,16 V. Dacă măsori fizic o astfel de tranziție, folosește un osciloscop sau un instrument suficient de rapid.
+1. Aplică un semnal sinusoidal și compară raportul amplitudinilor Vout/Vin la 16 Hz, 159 Hz și 1,59 kHz. Valorile sunt aproximativ 0,995, 0,707 și 0,100.
 
-## Probleme rezolvate
+2. Aplică o treaptă de la 0 V la 5 V, cu condensatorul inițial descărcat. După 1 ms, Vout ajunge la aproximativ 3,16 V. În montajul fizic, poți observa tranziția cu un osciloscop.
 
-1. Constanta de timp τ = 10 kΩ × 100 nF = 1 ms.
-2. Frecvența de tăiere este f_c = 1/(2πτ) ≈ 159 Hz pentru sarcină de măsurare cu impedanță mare.
+## *Probleme rezolvate*
+
+1. Ce constantă de timp are filtrul cu R = 10 kΩ și C = 100 nF?
+   τ = 10 000 Ω × 0,0000001 F = 0,001 s = 1 ms.
+   După o constantă de timp, tensiunea condensatorului atinge aproximativ 63% din valoarea finală la o treaptă pornită de la 0 V.
+
+2. Care este frecvența de tăiere a filtrului dacă instrumentul de măsură are impedanță de intrare mare?
+   f_c = 1/(2π × 0,001 s) ≈ 159 Hz.
+   La această frecvență, amplitudinea la ieșire este de aproximativ 70,7% din cea de la intrare.
 
 [Înapoi la cuprins](../CUPRINS.md)

@@ -1,32 +1,37 @@
-# 017. RCCB / RCD
+# *017. RCCB / RCD*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Dispozitive de protecție
+Categorie — Dispozitive de protecție
 
-## Definiție
+## *Definiție*
 
-RCD este familia dispozitivelor diferențiale. RCCB este diferențialul fără protecție integrată la supracurent.
+RCD este denumirea generală a dispozitivelor de protecție diferențială. Un RCCB este un RCD fără protecție integrată la suprasarcină sau scurtcircuit.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-Toroidul detectează suma necompensată a curenților prin conductoarele active. Tipul diferențialului se alege după formele posibile de curent rezidual.
+Toroidul detectează dacă suma algebrică a curenților prin conductoarele active este diferită de zero. Tipul dispozitivului se alege în funcție de formele de undă pe care le poate avea curentul rezidual.
 
-## La ce ajută
+## *La ce ajută*
 
-Identifici scurgeri și coordonezi protecția diferențială cu cea la supracurent.
+Protecția diferențială întrerupe alimentarea când detectează un curent rezidual suficient de mare. Un RCCB se coordonează cu o protecție separată la supracurent.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Circuite de prize și echipamente cu electronică de putere.
+Dispozitivele diferențiale se folosesc la circuitele de prize și la alimentarea echipamentelor cu electronică de putere.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-Modelează pe hârtie conductoarele care traversează toroidul și traseul curentului de defect care îl ocolește.
+Desenează un circuit monofazat în care faza și neutrul trec prin toroid, iar conductorul de protecție trece pe lângă el. Marchează traseul unui curent de defect care se întoarce prin conductorul de protecție și ocolește toroidul.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. Pleacă 4,000 A și se întorc 3,960 A. IΔ = 40 mA, peste un IΔn de 30 mA pentru forma de undă aplicabilă.
-2. Pleacă și revin 25 A într-un RCCB de 16 A. IΔ = 0. Protecția coordonată la supracurent trebuie să acopere cazul.
+1. Ce curent rezidual detectează un RCCB dacă pe fază pleacă 4,000 A, iar pe neutru se întorc 3,960 A?
+   IΔ = 4,000 A − 3,960 A = 0,040 A = 40 mA.
+   Cei 40 mA depășesc valoarea IΔn de 30 mA, iar RCCB-ul declanșează dacă forma de undă este detectată de tipul ales și curentul persistă suficient.
+
+2. Declanșează protecția diferențială a unui RCCB de 16 A dacă pe fază pleacă 25 A și pe neutru se întorc tot 25 A?
+   IΔ = 25 A − 25 A = 0 A.
+   Curenții se compensează în toroid, iar suprasarcina trebuie întreruptă de protecția separată la supracurent.
 
 [Înapoi la cuprins](../CUPRINS.md)

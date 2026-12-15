@@ -1,32 +1,37 @@
-# 082. Defecțiune la împământare
+# *082. Defecțiune la împământare*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Sistem de împământare
+Categorie — Sistem de împământare
 
-## Definiție
+## *Definiție*
 
-Defect de izolație care conectează accidental un conductor activ la masă sau pământ.
+Un defect de izolație la pământ apare când un conductor activ intră accidental în contact cu pământul sau cu o parte conductoare accesibilă, cum este carcasa unui aparat.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-Curentul depinde de impedanța buclei. Poate fi sesizat prin protecție la supracurent sau prin diferențial, în funcție de sistem.
+Intensitatea curentului de defect depinde de impedanța totală a buclei de defect. În funcție de schemă și de intensitatea curentului, poate declanșa protecția la supracurent sau cea diferențială.
 
-## La ce ajută
+## *La ce ajută*
 
-Analizezi traseul defectului și motivul deconectării.
+Urmărirea buclei de defect arată pe unde revine curentul la sursă și explică ce protecție poate deconecta circuitul.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Carcasă atinsă de conductor activ și izolație degradată de umezeală.
+Un conductor cu izolația deteriorată poate atinge carcasa metalică a unui aparat. Umezeala poate favoriza trecerea unui curent de scurgere spre pământ.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-Simulează o rezistență de defect între un nod activ și carcasa din model, comparând PE conectat cu PE întrerupt.
+Simulează un defect rezistiv între fază și carcasă. Compară curentul de defect și tensiunea carcasei față de pământ când conductorul de protecție (PE) este conectat și când este întrerupt.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. La 230 V și impedanță totală de 5 Ω, modelul dă I defect ≈ 46 A.
-2. La o scurgere de 40 mA pe lângă o sarcină de 6 A echilibrată, curentul rezidual este 40 mA.
+1. Ce curent de defect rezultă la o tensiune de 230 V dacă impedanța totală a buclei de defect este de 5 Ω?
+   I_defect ≈ 230 V / 5 Ω = 46 A.
+   Calculul folosește impedanța întregului traseu de întoarcere la sursă, inclusiv calea de defect.
+
+2. Ce curent rezidual detectează protecția diferențială dacă o sarcină monofazată absoarbe 6 A, iar încă 40 mA se scurg pe o cale care ocolește neutrul supravegheat?
+   IΔ = 40 mA.
+   Cei 6 A ai sarcinii se compensează în dispozitiv, iar curentul de scurgere rămâne necompensat.
 
 [Înapoi la cuprins](../CUPRINS.md)

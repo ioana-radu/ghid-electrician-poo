@@ -1,32 +1,37 @@
-# 098. Reguli de siguranță electrică
+# *098. Reguli de siguranță electrică*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Siguranță electrică
+Categorie — Siguranță electrică
 
-## Definiție
+## *Definiție*
 
-Practici prin care se previn contactul cu părțile active și realimentarea accidentală.
+Regulile de siguranță electrică previn contactul cu părțile aflate sub tensiune și realimentarea accidentală în timpul lucrului.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-În activități profesionale, se identifică sursele, se izolează, se previne reconectarea și se confirmă lipsa tensiunii cu metodă adecvată.
+Înaintea unei intervenții profesionale, se identifică și se izolează toate sursele de alimentare. Se împiedică reconectarea, apoi personalul calificat verifică absența tensiunii cu un aparat adecvat.
 
-## La ce ajută
+## *La ce ajută*
 
-Lucrezi cu montajul în condiții controlate și alegi instrumentul potrivit.
+Verificarea circuitului și a setărilor aparatului de măsură reduce riscul de scurtcircuit și de deteriorare a componentelor.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Mentenanță, laboratoare școlare și inspecția cablurilor.
+Aceste reguli se aplică la întreținerea echipamentelor, la verificarea cablurilor și la realizarea montajelor de laborator.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-Pentru breadboard, stabilește ordinea verificărilor înainte de alimentare. Folosește funcția ohmmetru numai pe circuit nealimentat.
+Cu sursa de 5 V deconectată de la placa de test, verifică legăturile și polaritatea componentelor. Folosește funcția de rezistență sau de continuitate numai când circuitul este nealimentat și condensatoarele sunt descărcate.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. LED-ul nu se aprinde, dar sursa e pornită. Lipsa luminii nu dovedește lipsa tensiunii. Oprește sursa înainte de a schimba conexiunile.
-2. Vrei să măsori 5 V, dar sonda roșie a rămas în borna de curent. Verifică poziția sondelor înainte de alimentare pentru a evita un scurtcircuit.
+1. Poți modifica legăturile dacă LED-ul este stins, iar sursa este încă pornită?
+   Deconectează sursa înainte de a modifica legăturile.
+   Un LED montat invers sau defect poate rămâne stins chiar dacă montajul este sub tensiune.
+
+2. Cum pregătești multimetrul pentru a măsura 5 V în curent continuu dacă sonda roșie a rămas în borna de curent?
+   Mută sonda roșie în borna marcată V, lasă sonda neagră în COM și selectează modul de tensiune continuă (DC) înainte de a conecta sondele la circuit.
+   Conectarea intrării de curent direct la bornele sursei poate provoca un scurtcircuit.
 
 [Înapoi la cuprins](../CUPRINS.md)

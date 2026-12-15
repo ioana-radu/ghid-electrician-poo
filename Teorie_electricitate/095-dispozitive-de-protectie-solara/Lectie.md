@@ -1,32 +1,37 @@
-# 095. Dispozitive de protecție solară
+# *095. Dispozitive de protecție solară*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Energie solară
+Categorie — Energie solară
 
-## Definiție
+## *Definiție*
 
-Aparate fotovoltaice de protecție sau izolare alese pentru curent continuu și caracteristicile sistemului.
+Dispozitivele de protecție și de separare de pe partea de curent continuu a unei instalații fotovoltaice se aleg în funcție de tensiunea și curenții care pot apărea în circuit.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-Continuitatea arcului în DC, curenții inversi între șiruri și impulsurile de supratensiune cer aparate și coordonare specifice.
+În curent continuu, arcul electric se poate menține mai mult la întreruperea circuitului. Într-un ansamblu cu șiruri în paralel, șirurile sănătoase pot alimenta un defect din alt șir, producând un curent invers.
 
-## La ce ajută
+## *La ce ajută*
 
-Interpretezi rolul fuzibilelor gPV, separatoarelor DC și SPD-urilor de fotovoltaic.
+Fuzibilele gPV protejează împotriva supracurenților, separatoarele DC permit izolarea unor porțiuni ale instalației, iar SPD-urile fotovoltaice limitează supratensiunile tranzitorii.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Tablou de șiruri și protecție a intrării invertorului.
+Aceste dispozitive se folosesc în tablourile de șiruri și pe partea de curent continuu a invertorului.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-Pe schemă identifică sursele care rămân active la lumină după decuplarea invertorului.
+Pe schema instalației, deschide separatorul DC și marchează porțiunile care rămân conectate la module. Cât timp sunt iluminate, modulele pot menține tensiune pe aceste porțiuni.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. Voc maxim al șirului este 480 V. Un aparat cu limită declarată de 400 V DC este sub cerință cu 80 V.
-2. Într-un model cu trei șiruri, dacă două șiruri sănătoase pot furniza fiecare 9 A către defectul din al treilea, curentul invers estimat este 18 A.
+1. Cu cât depășește tensiunea maximă în gol a unui șir, de 480 V, limita unui aparat declarat pentru 400 V DC?
+   ΔU = 480 V − 400 V = 80 V.
+   Aparatul este subdimensionat pentru tensiunea maximă a șirului.
+
+2. Ce curent invers poate ajunge într-un șir defect dacă fiecare dintre celelalte două șiruri furnizează 9 A către defect?
+   I_invers ≈ 9 A + 9 A = 18 A.
+   În modelul dat, contribuțiile celor două șiruri conectate în paralel se adună.
 
 [Înapoi la cuprins](../CUPRINS.md)

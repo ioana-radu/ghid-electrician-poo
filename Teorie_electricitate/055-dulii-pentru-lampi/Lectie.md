@@ -1,32 +1,37 @@
-# 055. Dulii pentru lămpi
+# *055. Dulii pentru lămpi*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Iluminat
+Categorie — Iluminat
 
-## Definiție
+## *Definiție*
 
-Suporturi care fixează lampa și îi asigură contactele electrice.
+Dulia este piesa care fixează lampa în corpul de iluminat și îi asigură contactul electric. Soclul este partea lămpii care se montează în dulie.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-Familiile de socluri diferă prin geometrie, tensiune, putere permisă și rezistență la temperatură.
+Soclul lămpii și dulia trebuie să aibă același tip de prindere. Marcajele corpului de iluminat indică tensiunea de alimentare și puterea maximă admisă pentru lampă.
 
-## La ce ajută
+## *La ce ajută*
 
-Alegi combinația mecanică și electrică lampa–corp.
+Verificarea tipului de soclu, a tensiunii și a puterii te ajută să alegi o lampă compatibilă cu corpul de iluminat.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-E27 în lămpi de interior și GU10 în spoturi.
+Duliile E27 au filet și sunt frecvente la lămpile de interior. Duliile GU10 fixează lampa prin rotire și se folosesc adesea la spoturi.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-Compară soclurile pe desene de catalog și verifică marcajul maxim al corpului.
+Compară desenele de catalog pentru soclurile E27 și GU10. Apoi identifică tipul duliei și puterea maximă înscrisă pe corpul de iluminat.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. Corp marcat max. 40 W și bec de 60 W. Puterea becului depășește limita cu 20 W.
-2. Lampă LED cu același soclu și 8 W respectă criteriul puterii, dar se verifică tensiunea și utilizarea în corp închis.
+1. Cu cât depășește un bec de 60 W limita unui corp de iluminat marcat cu „max. 40 W”?
+   60 W − 40 W = 20 W.
+   Becul depășește limita de putere a corpului și poate provoca supraîncălzirea acestuia.
+
+2. Se încadrează o lampă LED de 8 W, cu soclu compatibil, în limita de 40 W?
+   8 W < 40 W, deci lampa respectă limita de putere.
+   Se verifică și tensiunea nominală, iar dacă corpul este închis, se verifică dacă producătorul permite utilizarea lămpii în astfel de corpuri.
 
 [Înapoi la cuprins](../CUPRINS.md)

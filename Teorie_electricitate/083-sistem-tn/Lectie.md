@@ -1,32 +1,37 @@
-# 083. Sistem TN
+# *083. Sistem TN*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Sistem de împământare
+Categorie — Sistem de împământare
 
-## Definiție
+## *Definiție*
 
-Sistem cu un punct al sursei legat la pământ și mase conectate la acel punct prin PE sau PEN, în funcție de variantă.
+Într-un sistem TN, un punct al sursei este legat direct la pământ. Carcasele conductoare ale echipamentelor sunt legate la acel punct prin PE sau PEN, în funcție de variantă.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-TN-S are N și PE separate. TN-C folosește PEN, iar TN-C-S combină o secțiune PEN cu o secțiune cu conductoare separate.
+În TN-S, neutrul (N) și conductorul de protecție (PE) sunt separați. În TN-C, conductorul PEN îndeplinește ambele funcții. În TN-C-S, funcțiile sunt combinate într-o porțiune a instalației și separate în aval.
 
-## La ce ajută
+## *La ce ajută*
 
-Înțelegi bucla de defect cu retur metalic și rolul continuității de protecție.
+Schema TN arată cum se întoarce curentul de defect la sursă pe o cale metalică și de ce contează continuitatea conductorului de protecție.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Distribuție în clădiri și instalații industriale.
+Sistemele TN se întâlnesc în instalațiile electrice ale clădirilor și în rețelele industriale de joasă tensiune.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-În desenul TN-S urmărește bucla L–masă–PE–sursă și marchează separat N.
+Pe o schemă TN-S, trasează bucla de defect de la sursă prin fază, carcasă și PE, înapoi la sursă. Marchează separat neutrul.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. U₀ = 230 V și Z buclă = 1,15 Ω. I defect ≈ 200 A.
-2. Dacă Z se dublează la 2,30 Ω, curentul scade la circa 100 A. Timpul se verifică pe curba protecției.
+1. Ce curent rezultă la un defect fază–carcasă dacă tensiunea fază–neutru este de 230 V, iar impedanța buclei de defect este de 1,15 Ω?
+   I_defect ≈ 230 V / 1,15 Ω = 200 A.
+   Calculul folosește impedanța întregii bucle de defect.
+
+2. Cât devine curentul de defect dacă impedanța buclei se dublează la 2,30 Ω?
+   I_defect ≈ 230 V / 2,30 Ω = 100 A.
+   Curentul se înjumătățește, iar timpul de deconectare se verifică pe curba timp–curent a protecției, la 100 A.
 
 [Înapoi la cuprins](../CUPRINS.md)

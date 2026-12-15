@@ -1,32 +1,37 @@
-# 037. Transportul energiei electrice
+# *037. Transportul energiei electrice*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Generarea energiei
+Categorie — Generarea energiei
 
-## Definiție
+## *Definiție*
 
-Transferul puterii pe distanțe mari la tensiuni înalte.
+Transportul energiei electrice se realizează prin linii de înaltă tensiune care leagă centralele, stațiile electrice și rețelele interconectate.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-Pentru aceeași putere și același factor de putere, creșterea tensiunii reduce curentul și pierderile I²R. Stațiile adaptează nivelurile de tensiune.
+La aceeași putere activă și același factor de putere, o tensiune mai mare permite transportul cu un curent mai mic și reduce pierderile prin efect Joule. Transformatoarele din stații adaptează tensiunea la diferitele niveluri ale rețelei.
 
-## La ce ajută
+## *La ce ajută*
 
-Explici alegerea tensiunii de transport și costul pierderilor.
+Relația dintre tensiune, curent și pierderi explică de ce se folosesc tensiuni înalte pentru transportul energiei pe distanțe mari.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Legături între centrale și stații de sistem sau interconexiuni.
+Liniile de transport leagă centralele de stațiile electrice și permit schimburi de energie între rețelele naționale.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-Simulează o linie rezistivă și compară două tensiuni pentru aceeași putere la sarcină.
+Simulează o linie cu rezistență constantă. Compară pierderile la două tensiuni, menținând aceeași putere activă la sarcină și același factor de putere.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. Dacă U se dublează și P rămâne constantă, I se înjumătățește. Pierderile scad la 1/4.
-2. Linie trifazată cu R = 2 Ω pe fază și I = 100 A. Pierderile sunt 3 × 100² × 2 = 60 kW.
+1. Cum se schimbă curentul și pierderile dacă tensiunea se dublează, iar puterea activă, factorul de putere și rezistența liniei rămân constante?
+   I₂ = I₁/2, iar P_pierderi,₂ = P_pierderi,₁/4.
+   Curentul se înjumătățește, iar pierderile scad la un sfert deoarece sunt proporționale cu pătratul curentului.
+
+2. Ce pierderi are o linie trifazată dacă fiecare conductor de fază are rezistența de 2 Ω și este parcurs de un curent cu valoarea eficace de 100 A?
+   P_pierderi = 3 × (100 A)² × 2 Ω = 60 kW.
+   Pierderile totale sunt suma pierderilor din cele trei conductoare de fază.
 
 [Înapoi la cuprins](../CUPRINS.md)

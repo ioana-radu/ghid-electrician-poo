@@ -1,32 +1,39 @@
-# 044. Conexiuni baterie
+# *044. Conexiuni baterie*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Circuite în serie și în paralel
+Categorie — Circuite în serie și în paralel
 
-## Definiție
+## *Definiție*
 
-Legarea celulelor pentru a obține tensiunea, capacitatea și curentul necesare.
+Celulele unei baterii se conectează în serie, în paralel sau în combinații ale celor două pentru a obține tensiunea, capacitatea și curentul necesare.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-În serie se adună tensiunile, iar capacitatea în Ah este limitată de celula cea mai slabă. În paralel capacitățile se adună ideal pentru celule compatibile. Diferențele de tensiune pot cauza curenți de egalizare.
+În serie, tensiunile se adună, iar capacitatea disponibilă în Ah este limitată de celula care se descarcă prima. În paralel, tensiunea nominală rămâne cea a unei celule, iar capacitățile se adună în modelul ideal. Diferențele de tensiune dintre celule pot produce curenți de egalizare.
 
-## La ce ajută
+## *La ce ajută*
 
-Alegi configurația și folosești suporturi sau pachete adecvate.
+Configurația celulelor se alege în funcție de tensiunea cerută de aparat și de autonomia dorită.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Telecomandă cu două AA și pachet de acumulatori gestionat de BMS.
+O telecomandă poate folosi două celule AA în serie. Un pachet de acumulatori poate combina grupuri în serie și în paralel, supravegheate de un sistem de gestionare a bateriei (BMS).
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-Folosește un suport pentru două AA identice în serie și măsoară tensiunea cu polaritatea corectă. Studiază paralelul prin simulare.
+Așază două celule AA identice într-un suport cu legare în serie, respectând polaritatea indicată. Măsoară tensiunea în gol la bornele suportului și studiază conexiunea în paralel prin simulare.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. Două celule de 1,5 V și 2 Ah în serie dau nominal 3 V și 2 Ah, aproximativ 6 Wh.
-2. În paralel ideal, aceleași celule dau 1,5 V și 4 Ah, tot aproximativ 6 Wh.
+1. Ce tensiune, capacitate și energie nominală estimată au două celule identice de 1,5 V și 2 Ah conectate în serie?
+   U = 1,5 V + 1,5 V = 3 V, iar capacitatea este de 2 Ah.
+   E ≈ 3 V × 2 Ah = 6 Wh.
+   Tensiunile se adună, iar prin ambele celule trece același curent.
+
+2. Ce valori se obțin dacă aceleași celule sunt conectate în paralel, în modelul ideal?
+   U = 1,5 V, iar capacitatea este de 2 Ah + 2 Ah = 4 Ah.
+   E ≈ 1,5 V × 4 Ah = 6 Wh.
+   Celulele au aceeași tensiune la borne, iar capacitățile lor se adună.
 
 [Înapoi la cuprins](../CUPRINS.md)

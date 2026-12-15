@@ -1,32 +1,37 @@
-# 075. Tablou principal
+# *075. Tablou principal*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Sistem de distribuție
+Categorie — Sistem de distribuție
 
-## Definiție
+## *Definiție*
 
-Tablou din amonte al instalației utilizatorului, din care pleacă circuite sau tablouri secundare.
+Tabloul principal primește alimentarea generală a instalației și o distribuie către circuite finale sau tablouri secundare.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-Primește alimentarea generală și coordonează protecțiile în funcție de defecte și curenți. Întreruperea generală afectează toate plecările deservite.
+Protecțiile din tabloul principal se coordonează cu cele din aval pentru a limita întreruperea la circuitul afectat, atunci când este posibil. Deschiderea întrerupătorului general deconectează toate plecările de la alimentarea comună.
 
-## La ce ajută
+## *La ce ajută*
 
-Înțelegi ierarhia alimentării și izolarea zonelor.
+Schema tabloului principal arată ce zone sunt alimentate de fiecare plecare și ce circuite se opresc la o deconectare.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Intrare de clădire și distribuție către etaje.
+Tabloul principal al unei clădiri poate alimenta tablourile de etaj și circuitele din spațiile comune.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-Etichetează pe schemă intrarea, deconectarea generală și plecările spre două subtablouri.
+Desenează o schemă unifilară și marchează intrarea, întrerupătorul general și cele două plecări către tablourile secundare.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. Două plecări trifazate echilibrate cu același factor de putere au 20 A și 25 A pe fază. Curentul simultan pe fază este 45 A.
-2. Dacă protecția generală deconectează alimentarea comună și nu există sursă alternativă, ambele subtablouri rămân fără alimentare.
+1. Ce curent trece prin fiecare fază a alimentării comune dacă două plecări trifazate echilibrate absorb simultan 20 A și 25 A pe fază, iar pe fiecare fază curenții celor două plecări sunt sinusoidali și în fază între ei?
+   I_total = 20 A + 25 A = 45 A pe fază.
+   Valorile eficace se adună direct deoarece curenții de pe aceeași fază au același defazaj față de tensiunea de fază.
+
+2. Ce se întâmplă cu cele două tablouri secundare când protecția generală întrerupe alimentarea comună și nu există o sursă alternativă?
+   Ambele tablouri rămân fără alimentare.
+   Cele două plecări sunt racordate în aval de protecția generală.
 
 [Înapoi la cuprins](../CUPRINS.md)

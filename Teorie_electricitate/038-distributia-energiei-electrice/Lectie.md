@@ -1,32 +1,37 @@
-# 038. Distribuția energiei electrice
+# *038. Distribuția energiei electrice*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Generarea energiei
+Categorie — Generarea energiei
 
-## Definiție
+## *Definiție*
 
-Livrarea energiei de la stații către utilizatorii finali.
+Distribuția energiei electrice asigură alimentarea consumatorilor finali prin rețele locale de medie și joasă tensiune.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-Transformatoare și plecări de medie și joasă tensiune alimentează zonele de consum. Protecțiile limitează aria întreruptă de defect.
+Liniile de medie tensiune alimentează posturile de transformare, care reduc tensiunea pentru circuitele de joasă tensiune. Protecțiile coordonate permit deconectarea ramurii defecte și menținerea alimentării pe celelalte ramuri.
 
-## La ce ajută
+## *La ce ajută*
 
-Înțelegi ce se întâmplă între stație și contor.
+Schema rețelei de distribuție te ajută să urmărești traseul energiei de la stație până la contor și să identifici ce zonă poate fi izolată în caz de defect.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Posturi de cartier și alimentări rurale.
+Posturile de transformare alimentează cartiere urbane, iar liniile de distribuție asigură alimentarea localităților rurale.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-Desenează un radial cu două ramuri, un transformator și o protecție pe fiecare ramură.
+Desenează o rețea radială în care un transformator alimentează două ramuri de joasă tensiune. Marchează câte o protecție la începutul fiecărei ramuri și arată care ramură se deconectează în caz de defect.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. Dacă ramurile cer simultan 25 kVA și 35 kVA, pentru sarcini cu același factor de putere totalul este 60 kVA.
-2. Pe o ramură rezistivă de 0,12 Ω dus-întors, 20 A produc ΔU = 2,4 V.
+1. Ce putere aparentă totală cer simultan două ramuri de 25 kVA și 35 kVA dacă sarcinile au același factor de putere și sunt ambele inductive?
+   S_totală = 25 kVA + 35 kVA = 60 kVA.
+   În aceste condiții, puterile aparente ale ramurilor se pot aduna direct.
+
+2. Ce cădere de tensiune apare pe o ramură cu rezistența totală dus-întors de 0,12 Ω, parcursă de un curent de 20 A, dacă traseul este considerat pur rezistiv?
+   ΔU = 20 A × 0,12 Ω = 2,4 V.
+   Calculul folosește rezistența totală a conductoarelor de dus și de întors.
 
 [Înapoi la cuprins](../CUPRINS.md)

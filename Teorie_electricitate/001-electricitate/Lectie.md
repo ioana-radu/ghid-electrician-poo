@@ -2,11 +2,11 @@
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Bazele electricității
+Categorie — Bazele electricității
 
 ## Definiție
 
-Ansamblul fenomenelor legate de sarcini electrice, aflate în repaus sau în mișcare.
+Electricitatea reprezintă ansamblul fenomenelor legate de sarcini electrice, aflate în repaus sau în mișcare.
 
 ## Principiu și teorie
 
@@ -14,13 +14,15 @@ Un câmp electric exercită forțe asupra sarcinilor. Într-un circuit bateria m
 
 ## La ce ajută
 
-Leagă sursa, conductoarele și consumatorul într-un model comun.
+Electricitatea este cea care leagă sursa, conductoarele și consumatorul într-un model comun.
 
 ## Aplicații în viața reală
 
-Încărcarea electrostatică a unui balon și alimentarea unui LED.
+Câteva dintre utilizările sale frecvente sunt încărcarea electrostatică a unui balon și alimentarea unui LED.
 
 ## Exemplu de utilizare
+
+Experiment: 
 
 Montează o sursă de 5 V, un rezistor de 330 Ω și un LED roșu în serie, cu anodul către plus.
 

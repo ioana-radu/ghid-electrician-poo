@@ -1,35 +1,40 @@
-# 086. Standarde de împământare
+# *086. Standarde de împământare*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Sistem de împământare
+Categorie — Sistem de împământare
 
-## Definiție
+## *Definiție*
 
-Documente tehnice care stabilesc cerințe de proiectare, legare de protecție și verificare.
+Standardele de împământare stabilesc cerințe tehnice pentru legarea la pământ și pentru conductoarele care asigură protecția electrică.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-IEC 60364-5-54 tratează aranjamentele de împământare și conductoarele de protecție. Criteriile de acceptare depind de sistem și de documentele aplicabile instalației.
+IEC 60364-5-54 tratează instalațiile de legare la pământ și conductoarele de protecție, inclusiv cele pentru legarea echipotențială. Criteriile de verificare depind de schema de împământare și de documentele aplicabile instalației.
 
-## La ce ajută
+## *La ce ajută*
 
-Știi ce trebuie verificat într-un proiect și ce măsurători cer justificare.
+Standardele indică ce legături trebuie prevăzute în proiect și ce date trebuie consemnate pentru verificarea protecției.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Proiect nou, verificare periodică și recepția unei instalații.
+Cerințele tehnice se folosesc la proiectarea instalațiilor noi, la recepție și la verificările periodice.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-Citește domeniul standardului IEC și marchează într-un proiect simulativ unde s-ar documenta PE, electrodul și legarea echipotențială.
+Pe schema unui proiect didactic, marchează conductorul PE, priza de pământ și legăturile echipotențiale. Indică unde se consemnează rezultatele verificărilor.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. R_A = 25 Ω și IΔn = 0,03 A dau produsul 0,75 V. Acesta verifică doar calculul ilustrativ, nu întreaga conformitate.
-2. Dacă o fișă arată numai rezistența electrodului, lipsesc date precum sistemul, protecția și rezultatele pentru continuitate și deconectare.
+1. Ce valoare are produsul R_A × IΔn într-un sistem TT dacă R_A = 25 Ω, iar IΔn = 30 mA?
+   R_A × IΔn = 25 Ω × 0,030 A = 0,75 V.
+   Rezultatul se folosește la verificarea coordonării dintre legarea la pământ și protecția diferențială.
 
-## Surse
+2. Ce informații mai sunt necesare dacă fișa de verificare conține doar rezistența prizei de pământ?
+   Fișa trebuie să precizeze schema de împământare, protecțiile instalate și rezultatele verificărilor aplicabile.
+   Continuitatea conductorului PE și deconectarea automată se verifică separat.
+
+## *Surse*
 
 - [IEC 60364-5-54 — împământare și conductoare de protecție](https://webstore.iec.ch/en/publication/68865)
 

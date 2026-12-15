@@ -1,18 +1,16 @@
 # Electricitate și electronică
 
-105 lecții din 17 capturi, inclusiv intrările cu lacăt. Cele două intrări „Conexiune în serie” au foldere proprii, după categoria din capturi.
+Materialul didactic conține 105 lecții de pregătire din domeniul Electricitate și electrotehnică, destinate învățării noțiunilor importante. Temele de studiu sunt grupate pe capitole pentru o structurare optimă a materiei.
 
 ## Cum folosești materialul
 
-Începe cu lecțiile 001–013, apoi 040–045. Încearcă montajele cu LED și divizor, apoi filtrul RC din lecția 096.
+Începe cu lecțiile 001–013, apoi parcurge 040–042, 044-045 pentru aplicarea teoriei prezentate. Încearcă montajele cu LED și divizor, apoi filtrul RC din lecția 096. Lecția 043 cu circuite RLC se recomandă a se studia după ce treci de rezolvarea circuitelor RC (mai simple). Este o ordine recomandată, orientativă pentru a asimila cât mai natural informațiile prezentate.
 
-Pentru montajele de învățare folosește o sursă izolată de 5–12 V DC cu limitare de curent. Oprește sursa când schimbi conexiunile. Pentru rețea, tablouri și șiruri fotovoltaice, folosește scheme sau simulări. Lucrările pe instalații reale intră în responsabilitatea personalului calificat.
+Pentru montajele de învățare folosește o sursă izolată de 5–12 V DC cu limitare de curent. E important să oprești sursa când schimbi conexiunile. Pentru rețea, tablouri și șiruri fotovoltaice folosește scheme sau simulări. Lucrările pe instalații reale intră în responsabilitatea personalului calificat.
 
-Capturile sunt numerotate în ordinea numelor, cu fotografia fără sufix înainte de (1) din același moment.
 
 ## Bazele electricității
 
-Capturi 1.
 
 - [001. Electricitate](001-electricitate/Lectie.md) | [Probleme rezolvate](001-electricitate/Lectie.md#probleme-rezolvate)
 - [002. Tensiune electrică](002-tensiune-electrica/Lectie.md) | [Probleme rezolvate](002-tensiune-electrica/Lectie.md#probleme-rezolvate)
@@ -22,9 +20,8 @@ Capturi 1.
 - [006. Circuit electric](006-circuit-electric/Lectie.md) | [Probleme rezolvate](006-circuit-electric/Lectie.md#probleme-rezolvate)
 - [007. Sarcină electrică](007-sarcina-electrica/Lectie.md) | [Probleme rezolvate](007-sarcina-electrica/Lectie.md#probleme-rezolvate)
 
-## Regulă și lege
+## Reguli și legi în electricitate
 
-Capturi 2.
 
 - [008. Legea lui Ohm](008-legea-lui-ohm/Lectie.md) | [Probleme rezolvate](008-legea-lui-ohm/Lectie.md#probleme-rezolvate)
 - [009. Legea lui Kirchhoff pentru curent](009-legea-lui-kirchhoff-pentru-curent/Lectie.md) | [Probleme rezolvate](009-legea-lui-kirchhoff-pentru-curent/Lectie.md#probleme-rezolvate)
@@ -35,7 +32,6 @@ Capturi 2.
 
 ## Dispozitive de protecție
 
-Capturi 3–4.
 
 - [014. Siguranță fuzibilă](014-siguranta-fuzibila/Lectie.md) | [Probleme rezolvate](014-siguranta-fuzibila/Lectie.md#probleme-rezolvate)
 - [015. MCB (întrerupător automat miniatural)](015-mcb-intrerupator-automat-miniatural/Lectie.md) | [Probleme rezolvate](015-mcb-intrerupator-automat-miniatural/Lectie.md#probleme-rezolvate)
@@ -50,7 +46,6 @@ Capturi 3–4.
 
 ## Fire și cabluri
 
-Capturi 4–6.
 
 - [024. Fir](024-fir/Lectie.md) | [Probleme rezolvate](024-fir/Lectie.md#probleme-rezolvate)
 - [025. Cablu](025-cablu/Lectie.md) | [Probleme rezolvate](025-cablu/Lectie.md#probleme-rezolvate)
@@ -65,7 +60,6 @@ Capturi 4–6.
 
 ## Generarea energiei
 
-Capturi 6–7.
 
 - [034. Generarea energiei](034-generarea-energiei/Lectie.md) | [Probleme rezolvate](034-generarea-energiei/Lectie.md#probleme-rezolvate)
 - [035. Centrale electrice](035-centrale-electrice/Lectie.md) | [Probleme rezolvate](035-centrale-electrice/Lectie.md#probleme-rezolvate)
@@ -76,7 +70,6 @@ Capturi 6–7.
 
 ## Circuite în serie și în paralel
 
-Capturi 7–8.
 
 - [040. Conexiune în serie](040-conexiune-in-serie/Lectie.md) | [Probleme rezolvate](040-conexiune-in-serie/Lectie.md#probleme-rezolvate)
 - [041. Conexiune în paralel](041-conexiune-in-paralel/Lectie.md) | [Probleme rezolvate](041-conexiune-in-paralel/Lectie.md#probleme-rezolvate)
@@ -86,7 +79,6 @@ Capturi 7–8.
 
 ## Întrerupătoare și prize
 
-Capturi 8.
 
 - [045. Conexiune în serie](045-conexiune-in-serie-intrerupatoare/Lectie.md) | [Probleme rezolvate](045-conexiune-in-serie-intrerupatoare/Lectie.md#probleme-rezolvate)
 - [046. Priză](046-priza/Lectie.md) | [Probleme rezolvate](046-priza/Lectie.md#probleme-rezolvate)
@@ -95,7 +87,6 @@ Capturi 8.
 
 ## Iluminat
 
-Capturi 9–10.
 
 - [049. Lămpi](049-lampi/Lectie.md) | [Probleme rezolvate](049-lampi/Lectie.md#probleme-rezolvate)
 - [050. Lampă LED](050-lampa-led/Lectie.md) | [Probleme rezolvate](050-lampa-led/Lectie.md#probleme-rezolvate)
@@ -109,7 +100,7 @@ Capturi 9–10.
 
 ## Transformatoare
 
-Capturi 10–11.
+
 
 - [058. Transformator](058-transformator/Lectie.md) | [Probleme rezolvate](058-transformator/Lectie.md#probleme-rezolvate)
 - [059. Principiul de funcționare al transformatorului](059-principiul-de-functionare-al-transformatorului/Lectie.md) | [Probleme rezolvate](059-principiul-de-functionare-al-transformatorului/Lectie.md#probleme-rezolvate)
@@ -121,7 +112,6 @@ Capturi 10–11.
 
 ## Motoare electrice
 
-Capturi 11–13.
 
 - [065. Motor electric](065-motor-electric/Lectie.md) | [Probleme rezolvate](065-motor-electric/Lectie.md#probleme-rezolvate)
 - [066. Motor monofazat](066-motor-monofazat/Lectie.md) | [Probleme rezolvate](066-motor-monofazat/Lectie.md#probleme-rezolvate)
@@ -134,7 +124,6 @@ Capturi 11–13.
 
 ## Sistem de distribuție
 
-Capturi 12–13.
 
 - [073. Tablou de distribuție (DB)](073-tablou-de-distributie-db/Lectie.md) | [Probleme rezolvate](073-tablou-de-distributie-db/Lectie.md#probleme-rezolvate)
 - [074. Tablou electric](074-tablou-electric/Lectie.md) | [Probleme rezolvate](074-tablou-electric/Lectie.md#probleme-rezolvate)
@@ -145,7 +134,6 @@ Capturi 12–13.
 
 ## Sistem de împământare
 
-Capturi 14.
 
 - [079. Împământare](079-impamantare/Lectie.md) | [Probleme rezolvate](079-impamantare/Lectie.md#probleme-rezolvate)
 - [080. Tipuri de împământare](080-tipuri-de-impamantare/Lectie.md) | [Probleme rezolvate](080-tipuri-de-impamantare/Lectie.md#probleme-rezolvate)
@@ -158,7 +146,6 @@ Capturi 14.
 
 ## Energie solară
 
-Capturi 15–16.
 
 - [087. Energie solară](087-energie-solara/Lectie.md) | [Probleme rezolvate](087-energie-solara/Lectie.md#probleme-rezolvate)
 - [088. Panou solar](088-panou-solar/Lectie.md) | [Probleme rezolvate](088-panou-solar/Lectie.md#probleme-rezolvate)
@@ -172,13 +159,11 @@ Capturi 15–16.
 
 ## Componente electronice
 
-Capturi 16.
 
 - [096. Componente electronice](096-componente-electronice/Lectie.md) | [Probleme rezolvate](096-componente-electronice/Lectie.md#probleme-rezolvate)
 
 ## Siguranță electrică
 
-Capturi 16–17.
 
 - [097. Introducere în siguranță](097-introducere-in-siguranta/Lectie.md) | [Probleme rezolvate](097-introducere-in-siguranta/Lectie.md#probleme-rezolvate)
 - [098. Reguli de siguranță electrică](098-reguli-de-siguranta-electrica/Lectie.md) | [Probleme rezolvate](098-reguli-de-siguranta-electrica/Lectie.md#probleme-rezolvate)

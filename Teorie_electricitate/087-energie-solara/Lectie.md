@@ -1,32 +1,37 @@
-# 087. Energie solară
+# *087. Energie solară*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Energie solară
+Categorie — Energie solară
 
-## Definiție
+## *Definiție*
 
-Energie provenită din radiația solară, utilizabilă prin conversie fotovoltaică sau termică.
+Energia solară provine din radiația Soarelui și poate fi transformată în electricitate sau căldură.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-Fotovoltaicul produce curent continuu. Iradianța este putere pe suprafață, iar iradierea exprimă energie pe suprafață în timp.
+Celulele fotovoltaice produc energie electrică în curent continuu, iar colectoarele solare termice folosesc radiația pentru a încălzi un fluid. Iradianța este puterea incidentă pe unitatea de suprafață (W/m²), iar iradierea este energia primită pe unitatea de suprafață într-un interval de timp (Wh/m²).
 
-## La ce ajută
+## *La ce ajută*
 
-Estimezi producția și diferența dintre puterea nominală și cea disponibilă.
+Iradierea și caracteristicile sistemului permit estimarea energiei produse. Puterea disponibilă în orice moment depinde de iradianță, de temperatura panourilor și de umbrire.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Iluminat autonom și producție la nivel de clădire.
+Panourile fotovoltaice pot alimenta corpuri de iluminat autonome sau pot furniza electricitate unei clădiri.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-Alimentează o sarcină didactică cu un mini-panou de 5 V și observă diferența între lumină directă și umbră.
+Conectează un mini-panou fotovoltaic nominal de 5 V la o sarcină rezistivă. Măsoară tensiunea la bornele aceleiași sarcini în lumină directă și la umbră.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. 800 W/m² pe 2 m², randament 20%. Putere idealizată ≈ 320 W.
-2. Sistem de 1 kWp, 4 ore solare echivalente și factor de performanță 0,8. Energie estimată ≈ 3,2 kWh.
+1. Ce putere electrică produce un panou de 2 m² dacă iradianța pe suprafața lui este de 800 W/m², iar randamentul este de 20%?
+   P ≈ 800 W/m² × 2 m² × 0,20 = 320 W.
+   Panoul transformă în electricitate 20% din puterea solară incidentă.
+
+2. Câtă energie produce un sistem de 1 kWp într-o zi cu 4 ore solare echivalente și un factor de performanță de 0,8?
+   E ≈ 1 kW × 4 h × 0,8 = 3,2 kWh.
+   Orele solare echivalente exprimă iradierea zilei ca durată la 1 000 W/m², iar factorul de performanță ține cont de pierderile sistemului.
 
 [Înapoi la cuprins](../CUPRINS.md)

@@ -1,32 +1,38 @@
-# 033. Selectarea cablurilor
+# *033. Selectarea cablurilor*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Fire și cabluri
+Categorie — Fire și cabluri
 
-## Definiție
+## *Definiție*
 
-Alegerea conductorului și a construcției cablului pentru condițiile reale ale circuitului.
+Selectarea unui cablu presupune alegerea materialului și a secțiunii conductoarelor, precum și a izolației și a mantalei, în funcție de condițiile circuitului.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-Se verifică curentul admisibil corectat, căderea de tensiune, defectele, tensiunea nominală, mediul și conexiunile.
+La alegerea cablului se verifică valoarea curentului admisibil în condițiile de montaj, căderea de tensiune și comportarea la scurtcircuit. Tensiunea nominală, protecția față de mediu și compatibilitatea cu bornele contează și ele.
 
-## La ce ajută
+## *La ce ajută*
 
-Previi pierderile, încălzirea și funcționarea instabilă.
+Un cablu ales corect limitează pierderile și încălzirea și menține tensiunea la bornele sarcinii în intervalul admis.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Alimentare DC la distanță și circuit exterior expus la umezeală.
+La alimentarea în curent continuu pe distanțe mari contează căderea de tensiune. La un circuit exterior, cablul trebuie să fie potrivit și pentru expunerea la umezeală.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-Pentru o sarcină de 12 V trasează dusul și întorsul și bugetează căderea totală cu tot cu conectori.
+Pentru o sarcină de 12 V, calculează căderea totală de tensiune pe conductoarele de dus și de întors și pe contacte. Compară rezultatul cu limita admisă de sarcină.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. Cu I = 2 A, ℓ = 5 m pe sens și ΔU maxim = 0,4 V, A ≥ 2 × 0,0175 × 5 × 2/0,4 = 0,875 mm² pentru criteriul de cădere.
-2. Pentru 1 mm², ΔU ≈ 0,35 V. Mai rămân 0,05 V din buget pentru contacte.
+1. Ce secțiune minimă trebuie să aibă fiecare conductor de cupru dacă sarcina absoarbe 2 A, traseul are 5 m pe sens, iar căderea admisă pe conductoare este de 0,4 V?
+   A_min = 0,0175 Ω·mm²/m × (2 × 5 m) × 2 A / 0,4 V = 0,875 mm².
+   Calculul folosește lungimea totală de 10 m și stabilește secțiunea minimă pentru criteriul căderii de tensiune.
+
+2. Câtă marjă rămâne pentru contacte din limita totală de 0,4 V dacă fiecare conductor are o secțiune de 1 mm²?
+   ΔU_cablu = 2 A × 0,0175 Ω·mm²/m × 10 m / 1 mm² ≈ 0,35 V.
+   Marja = 0,4 V − 0,35 V = 0,05 V.
+   Căderea de tensiune pe toate contactele din buclă trebuie să se încadreze în cei 0,05 V rămași.
 
 [Înapoi la cuprins](../CUPRINS.md)

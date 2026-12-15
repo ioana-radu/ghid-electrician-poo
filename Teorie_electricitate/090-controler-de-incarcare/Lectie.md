@@ -1,32 +1,37 @@
-# 090. Controler de încărcare
+# *090. Controler de încărcare*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Energie solară
+Categorie — Energie solară
 
-## Definiție
+## *Definiție*
 
-Dispozitiv care gestionează încărcarea bateriei de la panou.
+Un controler de încărcare reglează tensiunea și curentul cu care un panou fotovoltaic încarcă o baterie.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-PWM conectează panoul periodic la baterie. MPPT caută punctul optim al panoului și folosește conversie DC–DC. Profilul depinde de chimia bateriei.
+Un controler PWM reglează încărcarea prin conectarea periodică a panoului la baterie. Un controler MPPT folosește un convertor DC–DC pentru a menține panoul aproape de punctul de putere maximă. Profilul de încărcare se adaptează chimiei bateriei.
 
-## La ce ajută
+## *La ce ajută*
 
-Eviți supraîncărcarea și alegi tensiunile și curentul admisibile.
+Controlerul limitează tensiunea și curentul de încărcare pentru a proteja bateria. La alegerea lui contează și limitele de tensiune și curent ale intrării fotovoltaice.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Sistem solar autonom pentru senzori și iluminat.
+Controlerele de încărcare se folosesc în sisteme solare autonome pentru senzori și iluminat.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-Folosește simulatorul sau un kit educațional complet cu baterie compatibilă și limite de intrare specificate.
+Simulează încărcarea unei baterii compatibile de la un panou fotovoltaic. Urmărește curentul de încărcare când modifici iluminarea panoului, păstrând aceeași tensiune a bateriei.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. Panou de 90 W, MPPT cu η = 95%, baterie la 12,5 V. Curent idealizat ≈ 90 × 0,95/12,5 = 6,84 A.
-2. Dacă regulatorul poate furniza 5 A la 12,5 V, puterea maximă livrată la acel punct este 62,5 W.
+1. Ce curent de încărcare rezultă dacă panoul furnizează 90 W, controlerul MPPT are un randament de 95%, iar bateria este la 12,5 V?
+   I ≈ (90 W × 0,95) / 12,5 V = 6,84 A.
+   Valoarea rezultă din puterea disponibilă la ieșire, dacă limita de curent a controlerului permite acest regim.
+
+2. Ce putere maximă poate livra un controler limitat la 5 A dacă tensiunea bateriei este de 12,5 V?
+   P_max = 12,5 V × 5 A = 62,5 W.
+   La această tensiune, limita de curent stabilește puterea maximă de încărcare.
 
 [Înapoi la cuprins](../CUPRINS.md)

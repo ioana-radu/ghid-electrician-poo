@@ -1,32 +1,37 @@
-# 036. Rețeaua națională de electricitate
+# *036. Rețeaua națională de electricitate*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Generarea energiei
+Categorie — Generarea energiei
 
-## Definiție
+## *Definiție*
 
-Ansamblul interconectat de producători, linii, stații și consumatori.
+Rețeaua națională de electricitate cuprinde liniile și stațiile de transport și distribuție care leagă producătorii de consumatori și permit schimburi cu rețelele altor țări.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-Puterea generată și importată trebuie echilibrată cu cererea, exportul și pierderile. Dezechilibrele afectează frecvența sistemului sincron.
+Pentru ca frecvența să rămână stabilă, producția și importurile trebuie să acopere consumul, exporturile și pierderile. Într-un sistem sincron, un deficit de putere tinde să reducă frecvența, iar un surplus tinde să o crească.
 
-## La ce ajută
+## *La ce ajută*
 
-Înțelegi dispecerizarea și motivul existenței rezervelor.
+Bilanțul de putere explică de ce operatorul ajustează producția și menține rezerve pentru variații de consum sau opriri neprevăzute.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Schimburi între țări și echilibrarea vârfului de seară.
+Importurile pot contribui la acoperirea vârfului de consum de seară, iar rezervele pot compensa pierderea bruscă a unei centrale.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-Într-un tabel, simulează trei centrale, un import și consumul orar, adăugând pierderi.
+Într-un tabel, notează pentru fiecare oră producția a trei centrale, importul, consumul și pierderile, toate ca puteri medii în MW. Calculează bilanțul fiecărei ore și identifică intervalele cu deficit sau surplus.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. Producție 7000 MW, import 400 MW, consum 7300 MW, pierderi 100 MW. Bilanțul este zero.
-2. Cade o sursă de 200 MW, restul fix. Deficitul inițial este 200 MW înaintea reacției rezervelor.
+1. Care este bilanțul de putere dacă producția este de 7 000 MW, importul de 400 MW, consumul de 7 300 MW și pierderile de 100 MW, fără exporturi?
+   Bilanț = 7 000 MW + 400 MW − 7 300 MW − 100 MW = 0 MW.
+   Producția și importul acoperă exact consumul și pierderile.
+
+2. Ce deficit apare imediat dacă, din acest regim echilibrat, se oprește o sursă care furniza 200 MW, iar celelalte valori rămân constante?
+   Bilanț = 0 MW − 200 MW = −200 MW.
+   Deficitul inițial este de 200 MW, înainte ca rezervele să compenseze pierderea.
 
 [Înapoi la cuprins](../CUPRINS.md)

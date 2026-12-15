@@ -1,32 +1,37 @@
-# 073. Tablou de distribuție (DB)
+# *073. Tablou de distribuție (DB)*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Sistem de distribuție
+Categorie — Sistem de distribuție
 
-## Definiție
+## *Definiție*
 
-Ansamblu care primește o alimentare și o distribuie către circuite de plecare.
+Un tablou de distribuție primește alimentarea electrică și o repartizează către mai multe circuite de plecare.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-Bare, borne și protecții repartizează curentul. Documentația identifică originea, destinația și protecția fiecărei plecări.
+Barele și bornele distribuie alimentarea, iar aparatele de protecție deconectează circuitele în condițiile pentru care au fost alese. Schema unifilară indică alimentarea tabloului, destinația fiecărei plecări și protecția ei.
 
-## La ce ajută
+## *La ce ajută*
 
-Organizezi și interpretezi distribuția dintr-o clădire.
+Etichetele și schema tabloului te ajută să identifici circuitul care alimentează o anumită zonă și aparatul care îl protejează.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Tablou de etaj și distribuție a iluminatului.
+Un tablou de etaj poate alimenta separat iluminatul, prizele și ventilația.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-Desenează o schemă unifilară cu intrare și trei plecări etichetate.
+Desenează o schemă unifilară cu o alimentare și trei plecări. Etichetează destinația fiecărei plecări și marchează protecția ei.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. Trei sarcini monofazate simultane de 2, 4 și 6 A pe aceeași fază, cu același factor de putere, cer 12 A.
-2. Dacă plecarea de 4 A se deschide și celelalte rămân alimentate, intrarea scade la 8 A.
+1. Ce curent intră în tablou dacă trei sarcini monofazate alimentate simultan pe aceeași fază absorb 2 A, 4 A și 6 A, iar curenții lor sunt sinusoidali și în fază între ei?
+   I_intrare = 2 A + 4 A + 6 A = 12 A.
+   Valorile eficace se adună direct deoarece curenții sunt în fază.
+
+2. Ce curent intră în tablou după deconectarea plecării de 4 A, dacă valorile curenților din celelalte două plecări rămân aceleași?
+   I_intrare = 2 A + 6 A = 8 A.
+   Alimentarea comună mai transportă doar curenții celor două circuite rămase în funcțiune.
 
 [Înapoi la cuprins](../CUPRINS.md)

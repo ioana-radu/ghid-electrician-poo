@@ -1,32 +1,37 @@
-# 089. Invertor solar
+# *089. Invertor solar*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Energie solară
+Categorie — Energie solară
 
-## Definiție
+## *Definiție*
 
-Convertor electronic care transformă energia DC fotovoltaică în AC.
+Un invertor solar transformă energia electrică produsă în curent continuu de panourile fotovoltaice în energie electrică în curent alternativ.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-Comutatoarele electronice și filtrarea sintetizează ieșirea AC. Invertorul de rețea se sincronizează și include funcții de protecție specifice.
+Invertorul folosește comutatoare electronice și filtre pentru a obține o ieșire în curent alternativ. Un invertor conectat la rețea se sincronizează cu aceasta și oprește injecția dacă detectează pierderea rețelei.
 
-## La ce ajută
+## *La ce ajută*
 
-Potrivești domeniul DC și puterea AC cu sistemul.
+Fișa invertorului permite verificarea compatibilității dintre tensiunea și curentul șirului fotovoltaic, domeniul de urmărire a puterii maxime (MPPT) și puterea nominală la ieșire.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Invertor de șir și microinvertor pentru modul.
+Un invertor de șir preia energia de la mai multe module conectate în serie, iar un microinvertor poate deservi un singur modul.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-În simulator, trasează panou → convertor → sarcină și compară puterea intrată cu cea livrată.
+Simulează un panou fotovoltaic, un invertor și o sarcină. Compară puterea de la intrarea în curent continuu cu puterea activă livrată la ieșire.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. La 2 kW DC și η = 96%, ieșirea este 1,92 kW și pierderile sunt 80 W.
-2. Voc calculat la rece este 520 V, iar limita absolută DC este 500 V. Configurația depășește limita cu 20 V.
+1. Ce putere livrează un invertor care primește 2 kW și are un randament de 96%? Cât pierde?
+   P_ieșire = 2 kW × 0,96 = 1,92 kW, iar P_pierderi = 2 kW − 1,92 kW = 80 W.
+   Pierderile reprezintă 4% din puterea de intrare.
+
+2. Cu cât depășește un șir limita invertorului dacă tensiunea în gol calculată la rece este de 520 V, iar tensiunea maximă admisă la intrare este de 500 V?
+   ΔU = 520 V − 500 V = 20 V.
+   Șirul depășește limita de intrare în condițiile de temperatură analizate.
 
 [Înapoi la cuprins](../CUPRINS.md)

@@ -1,42 +1,49 @@
-# 041. Conexiune în paralel
+# *041. Conexiune în paralel*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Circuite în serie și în paralel
+Categorie — Circuite în serie și în paralel
 
-## Definiție
+## *Definiție*
 
-Elemente conectate la aceeași pereche de noduri.
+Două sau mai multe elemente sunt conectate în paralel când au bornele legate la aceeași pereche de noduri.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-Tensiunea e comună, iar curenții se adună. Pentru rezistoare, 1/R echiv = suma 1/R.
+Toate ramurile au aceeași tensiune la borne, iar curentul total este suma curenților din ramuri. Pentru două rezistoare în paralel, 1/R_echiv = 1/R₁ + 1/R₂.
 
-## La ce ajută
+## *La ce ajută*
 
-Alimentezi independent sarcini la aceeași tensiune.
+Conexiunea în paralel permite alimentarea mai multor sarcini la aceeași tensiune. Dacă o ramură se întrerupe, celelalte pot rămâne alimentate.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Ramuri separate de iluminat și module pe magistrala de alimentare.
+Corpurile de iluminat și modulele unui aparat pot fi alimentate în paralel de la aceeași sursă.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-La 5 V, construiește două ramuri cu câte un LED și câte un rezistor de 330 Ω per LED.
+Conectează la o sursă de 5 V două ramuri în paralel, fiecare cu un LED roșu și un rezistor de 330 Ω în serie.
 
 ~~~text
-             ┌── 330 Ω ── LED1 ──┐
-+5 V ────────┤                   ├── 0 V
-             └── 330 Ω ── LED2 ──┘
+        ┌── 330 Ω ── LED1 ──┐
++5 V ───┤                   ├── 0 V
+        └── 330 Ω ── LED2 ──┘
 ~~~
 
-1. Orientează anozii către +5 V și dă fiecărui LED propriul rezistor, deoarece căderile directe pot fi diferite.
-2. Măsoară pe fiecare rezistor și calculează curenții din căderile de tensiune.
-3. Oprește sursa și scoate o ramură. La repornire, cealaltă continuă să lumineze. Pentru LED-uri roșii de circa 2 V, curentul total scade de la aproximativ 18 mA la 9 mA.
+1. Leagă anodul fiecărui LED la rezistorul din ramura sa și catodul la 0 V. Fiecare rezistor limitează curentul prin LED-ul său.
 
-## Probleme rezolvate
+2. Măsoară tensiunea la bornele fiecărui rezistor și calculează curentul împărțind tensiunea măsurată la 330 Ω.
 
-1. Două rezistoare de 1 kΩ în paralel au R echiv = 500 Ω. La 5 V consumă total 10 mA.
-2. Elimini o ramură. Rezistența revine la 1 kΩ și curentul sursei scade la 5 mA.
+3. Oprește sursa, deconectează o ramură și repornește montajul. Celălalt LED rămâne aprins. Dacă pe fiecare LED cad aproximativ 2 V, curentul total scade de la aproximativ 18 mA la 9 mA.
+
+## *Probleme rezolvate*
+
+1. Ce rezistență echivalentă au două rezistoare de 1 kΩ în paralel și ce curent total absorb la 5 V?
+   R_echiv = 1 kΩ / 2 = 500 Ω, iar I_total = 5 V / 500 Ω = 10 mA.
+   Prin fiecare rezistor trec 5 mA, iar cei doi curenți se adună.
+
+2. Ce rezistență și ce curent rămân dacă deconectezi unul dintre rezistoare?
+   R_echiv = 1 kΩ, iar I_total = 5 V / 1 kΩ = 5 mA.
+   Sursa alimentează doar ramura rămasă, care are în continuare 5 V la borne.
 
 [Înapoi la cuprins](../CUPRINS.md)

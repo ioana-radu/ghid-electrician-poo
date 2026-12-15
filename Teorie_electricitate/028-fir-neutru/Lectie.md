@@ -1,32 +1,37 @@
-# 028. Fir neutru
+# *028. Fir neutru*
 
 [Mergi direct la problemele rezolvate](#probleme-rezolvate)
 
-Categoria din capturi — Fire și cabluri
+Categorie — Fire și cabluri
 
-## Definiție
+## *Definiție*
 
-Conductor activ N legat la punctul neutru al sursei, prin care poate circula curent de funcționare.
+Conductorul neutru, notat N, este legat la punctul neutru al sursei și poate transporta curent în regim normal.
 
-## Principiu și teorie
+## *Principiu și teorie*
 
-În monofazat închide bucla cu L. În trifazat curentul său este suma vectorială a curenților de fază, inclusiv efectele armonicilor.
+Într-un circuit monofazat, faza și neutrul formează calea curentului prin sarcină. Într-un circuit trifazat cu neutru, curentul din N depinde de suma instantanee a curenților de fază. Curenții sinusoidali echilibrați se compensează, iar armonicile de ordin 3 și multiplii acesteia se pot aduna în neutru.
 
-## La ce ajută
+## *La ce ajută*
 
-Interpretezi dezechilibrele și diferența dintre N și PE.
+Înțelegerea rolului neutrului ajută la analiza sarcinilor trifazate dezechilibrate. Neutrul poate transporta curentul de sarcină, iar conductorul de protecție (PE) asigură o cale pentru curentul de defect.
 
-## Aplicații în viața reală
+## *Aplicații în viața reală*
 
-Iluminat monofazat și distribuție trifazată cu sarcini inegale.
+Neutrul face parte din circuitul unei lămpi monofazate. Într-o distribuție trifazată cu sarcini inegale pe faze, prin neutru poate circula curent.
 
-## Exemplu de utilizare
+## *Exemplu de utilizare*
 
-Pe schemă, trasează curentul normal pe L și N pentru un receptor de clasă I, apoi trasează distinct PE.
+Pe schema unui receptor monofazat de clasă I, trasează circuitul de funcționare prin L, sarcină și N. Marchează separat legătura dintre PE și carcasa metalică a receptorului.
 
-## Probleme rezolvate
+## *Probleme rezolvate*
 
-1. La o sarcină monofazată de 3 A, neutrul conduce tot 3 A în regim normal.
-2. Trei curenți sinusoidali egali de 5 A depărtați cu 120° au sumă vectorială zero.
+1. Ce curent trece prin neutru dacă o sarcină monofazată absoarbe 3 A?
+   I_N = 3 A.
+   Faza și neutrul fac parte din aceeași buclă, deci curenții au aceeași valoare eficace.
+
+2. Ce curent trece prin neutru dacă cei trei curenți de fază sunt sinusoidali, au câte 5 A și sunt defazați cu 120° între ei?
+   I_N = 0 A.
+   Cei trei curenți formează un sistem echilibrat, iar suma lor instantanee este zero.
 
 [Înapoi la cuprins](../CUPRINS.md)
