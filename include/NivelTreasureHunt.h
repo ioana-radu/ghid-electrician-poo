@@ -12,19 +12,18 @@
 
 class NivelTreasureHunt {
 private:
-    int idNivel = 1;
-    std::string titluNivel = "Nivel 1";
+    int idNivel;
+    std::string titluNivel;
     ModulTeoretic modulTeoretic;
     std::vector<IntrebareQuiz> intrebari;
     std::unique_ptr<ComponentaElectronica> componentaRecompensa;
     bool nivelCompletat = false;
-    int scorMinimPromovare = 50;
+    int scorMinimPromovare;
 
     void valideaza() const;
 
 public:
     // Constructori
-    NivelTreasureHunt();
     NivelTreasureHunt(int id, std::string titlu, ModulTeoretic modul,
                       const ComponentaElectronica& recompensa, int scorMinim);
 

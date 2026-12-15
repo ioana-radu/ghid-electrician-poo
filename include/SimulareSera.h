@@ -1,6 +1,7 @@
 #ifndef SIMULARE_SERA_H
 #define SIMULARE_SERA_H
 
+#include <cmath>
 #include <iosfwd>
 
 // The tag prevents mixing power and energy in calculations.
@@ -18,7 +19,33 @@ class UnitateWattOra;
 using PutereW = MarimeElectrica<UnitateWatt>;
 using EnergieWh = MarimeElectrica<UnitateWattOra>;
 
+template <typename Unitate>
+[[nodiscard]] bool esteFinita(MarimeElectrica<Unitate> marime) {
+    return std::isfinite(marime.valoareNumerica());
+}
+
 [[nodiscard]] EnergieWh energiePeDurata(PutereW putere, double minute);
+
+class BilantEnergetic {
+    EnergieWh productie;
+    EnergieWh consum;
+
+public:
+    BilantEnergetic();
+    explicit BilantEnergetic(EnergieWh contributie);
+    BilantEnergetic(EnergieWh produsa, EnergieWh consumata);
+    BilantEnergetic(const BilantEnergetic& altul);
+    BilantEnergetic& operator=(const BilantEnergetic& altul);
+    ~BilantEnergetic();
+
+    BilantEnergetic& operator+=(const BilantEnergetic& altul);
+    [[nodiscard]] double valoareNumerica() const;
+
+    friend std::ostream& operator<<(std::ostream& out, const BilantEnergetic& bilant);
+};
+
+std::istream& operator>>(std::istream& in, BilantEnergetic& bilant);
+[[nodiscard]] BilantEnergetic operator+(BilantEnergetic total, const BilantEnergetic& interval);
 
 class IntervalSera {
     double radiatie;

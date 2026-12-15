@@ -2,6 +2,7 @@
 #define SENZOR_MONITORIZARE_H
 
 #include <string>
+#include <memory>
 
 #include "ComponentaElectronica.h"
 
@@ -11,9 +12,9 @@ public:
     enum class Rol { Monitorizare, UmiditateSol };
 
 private:
+    class ProfilCalibrare;
     std::string marimeMasurata;
-    double pragAlerta;
-    double valoareCalibrareOffset;
+    std::unique_ptr<ProfilCalibrare> calibrare;
     Rol rol;
 
     void valideazaParametriSenzor() const;
@@ -25,6 +26,9 @@ public:
     SenzorMonitorizare(std::string denumireComp, double tensiuneNominalaComp, double curentMaximComp,
                        bool functional, std::string marime, double prag, double calibrareOffset = 0.0,
                        Rol rolSenzor = Rol::Monitorizare);
+    SenzorMonitorizare(const SenzorMonitorizare& altul);
+    SenzorMonitorizare& operator=(const SenzorMonitorizare& altul);
+    ~SenzorMonitorizare() override;
 
     [[nodiscard]] std::unique_ptr<ComponentaElectronica> clone() const override;
 

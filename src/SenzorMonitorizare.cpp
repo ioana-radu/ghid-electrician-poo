@@ -1,9 +1,33 @@
 #include "SenzorMonitorizare.h"
 
 #include <iostream>
+#include <cmath>
 #include <utility>
 
 #include "EroriCircuit.h"
+
+class SenzorMonitorizare::ProfilCalibrare {
+    double pragAlerta;
+    double offset;
+
+public:
+    ProfilCalibrare(double prag, double corectie) : pragAlerta(prag), offset(corectie) {
+        if (!std::isfinite(prag) || !std::isfinite(corectie)) {
+            throw ConfiguratieInvalidaException("Pragul si offsetul senzorului trebuie sa fie finite.");
+        }
+    }
+
+    [[nodiscard]] bool atingePragul(double citire) const { return citire + offset >= pragAlerta; }
+    [[nodiscard]] double prag() const { return pragAlerta; }
+    [[nodiscard]] double corectie() const { return offset; }
+
+    void calibreazaLaZero(double referinta) {
+        if (!std::isfinite(referinta)) {
+            throw ConfiguratieInvalidaException("Referinta de calibrare trebuie sa fie finita.");
+        }
+        offset = -referinta;
+    }
+};
 
 void SenzorMonitorizare::valideazaParametriSenzor() const {
     if (marimeMasurata.empty()) {
@@ -16,11 +40,28 @@ SenzorMonitorizare::SenzorMonitorizare(std::string denumireComp, double tensiune
                                        std::string marime, double prag, double calibrareOffset, Rol rolSenzor)
     : ComponentaElectronica(std::move(denumireComp), tensiuneNominalaComp, curentMaximComp, functional),
       marimeMasurata(std::move(marime)),
-      pragAlerta(prag),
-      valoareCalibrareOffset(calibrareOffset),
+      calibrare(std::make_unique<ProfilCalibrare>(prag, calibrareOffset)),
       rol(rolSenzor) {
     valideazaParametriSenzor();
 }
+
+SenzorMonitorizare::SenzorMonitorizare(const SenzorMonitorizare& altul)
+    : ComponentaElectronica(altul), marimeMasurata(altul.marimeMasurata),
+      calibrare(std::make_unique<ProfilCalibrare>(*altul.calibrare)), rol(altul.rol) {}
+
+SenzorMonitorizare& SenzorMonitorizare::operator=(const SenzorMonitorizare& altul) {
+    if (this != &altul) {
+        auto marimeNoua = altul.marimeMasurata;
+        auto profilNou = std::make_unique<ProfilCalibrare>(*altul.calibrare);
+        ComponentaElectronica::operator=(altul);
+        marimeMasurata = std::move(marimeNoua);
+        calibrare = std::move(profilNou);
+        rol = altul.rol;
+    }
+    return *this;
+}
+
+SenzorMonitorizare::~SenzorMonitorizare() = default;
 
 std::unique_ptr<ComponentaElectronica> SenzorMonitorizare::clone() const {
     return std::make_unique<SenzorMonitorizare>(*this);
@@ -48,7 +89,7 @@ bool SenzorMonitorizare::necesitaIrigare(double citire) const {
     if (!getEsteFunctionala()) {
         throw ComponentaDefectaException("Senzorul '" + getDenumire() + "' nu poate comanda irigarea.");
     }
-    return citire + valoareCalibrareOffset < pragAlerta;
+    return !calibrare->atingePragul(citire);
 }
 
 bool SenzorMonitorizare::masoaraUmiditateaSolului() const {
@@ -61,16 +102,16 @@ std::string SenzorMonitorizare::getTipComponenta() const {
 
 void SenzorMonitorizare::afiseazaDetaliiSpecifice(std::ostream& out) const {
     out << "  - Marime monitorizata: " << marimeMasurata << "\n"
-        << "  - Prag de alerta: " << pragAlerta << "\n"
-        << "  - Offset calibrare: " << valoareCalibrareOffset << "\n";
+        << "  - Prag de alerta: " << calibrare->prag() << "\n"
+        << "  - Offset calibrare: " << calibrare->corectie() << "\n";
 }
 
 void SenzorMonitorizare::autocalibrare(double referintaZero) {
-    valoareCalibrareOffset = -referintaZero;
+    calibrare->calibreazaLaZero(referintaZero);
 }
 
 bool SenzorMonitorizare::esteStareCritica(double citireMediu) const {
-    return (citireMediu + valoareCalibrareOffset) >= pragAlerta;
+    return calibrare->atingePragul(citireMediu);
 }
 
 const std::string& SenzorMonitorizare::getMarimeMasurata() const {
@@ -78,9 +119,9 @@ const std::string& SenzorMonitorizare::getMarimeMasurata() const {
 }
 
 double SenzorMonitorizare::getPragAlerta() const {
-    return pragAlerta;
+    return calibrare->prag();
 }
 
 double SenzorMonitorizare::getValoareCalibrareOffset() const {
-    return valoareCalibrareOffset;
+    return calibrare->corectie();
 }

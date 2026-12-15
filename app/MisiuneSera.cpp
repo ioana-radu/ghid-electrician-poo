@@ -1,6 +1,7 @@
 #include "MisiuneSera.h"
 
 #include <algorithm>
+#include <array>
 #include <charconv>
 #include <chrono>
 #include <fstream>
@@ -20,6 +21,7 @@
 #include <nlohmann_json.hpp>
 
 #include "ActuatorSera.h"
+#include "AcumulatorLitiu.h"
 #include "CircuitElectric.h"
 #include "EroriCircuit.h"
 #include "NivelTreasureHunt.h"
@@ -30,6 +32,8 @@ namespace {
 using nlohmann::json;
 using Ceas = std::chrono::steady_clock;
 using BancaReparatii = std::map<std::string, IntrebareQuiz>;
+using RecompenseMisiune = std::array<std::unique_ptr<ComponentaElectronica>, 3>;
+constexpr std::size_t nivelePePiesa() { return 5; }
 
 // Keep source documents in UTF-8 and render their text on ASCII-only terminals.
 std::string textPentruConsola(std::string_view text) {
@@ -84,14 +88,16 @@ std::string textPentruConsola(std::string_view text) {
 class ModulDeStudiu {
     NivelTreasureHunt etapa;
     std::vector<std::string> lectii;
+    std::string personalitate;
 
 public:
-    ModulDeStudiu(const NivelTreasureHunt& nivel, std::vector<std::string> subiecte)
-        : etapa(nivel), lectii(std::move(subiecte)) {}
+    ModulDeStudiu(const NivelTreasureHunt& nivel, std::vector<std::string> subiecte, std::string mentor)
+        : etapa(nivel), lectii(std::move(subiecte)), personalitate(std::move(mentor)) {}
 
     NivelTreasureHunt& nivel() { return etapa; }
     const NivelTreasureHunt& nivel() const { return etapa; }
     const std::vector<std::string>& subiecte() const { return lectii; }
+    const std::string& mentor() const { return personalitate; }
 };
 
 json citesteJson(const std::filesystem::path& cale) {
@@ -128,17 +134,18 @@ std::unique_ptr<ComponentaElectronica> citesteRecompensa(const json& date) {
         return std::make_unique<ActuatorSera>(denumire, tensiune, curent, functionala,
             textPentruConsola(date.at("rol").get<std::string>()), date.at("putere").get<double>());
     }
+    if (tip == "acumulator") {
+        return std::make_unique<AcumulatorLitiu>(denumire, tensiune, curent, functionala,
+            date.at("capacitate").get<double>(), date.at("incarcare").get<double>(), date.at("cicluri").get<int>());
+    }
     throw std::runtime_error("Tip de recompensa necunoscut: " + tip);
 }
 
 IntrebareQuiz citesteIntrebare(const json& intrebare) {
-    auto variante = intrebare.at("variante").get<std::vector<std::string>>();
-    for (auto& varianta : variante) {
-        varianta = textPentruConsola(varianta);
-    }
-    return IntrebareQuiz(textPentruConsola(intrebare.at("enunt").get<std::string>()), std::move(variante),
+    return IntrebareQuiz(intrebare.at("enunt").get<std::string>(),
+        intrebare.at("variante").get<std::vector<std::string>>(),
         intrebare.at("corect").get<int>(), intrebare.at("puncte").get<int>(),
-        textPentruConsola(intrebare.at("indiciu").get<std::string>()));
+        intrebare.at("indiciu").get<std::string>());
 }
 
 BancaReparatii citesteBancaReparatii(const json& date, const json& dictionar) {
@@ -158,29 +165,35 @@ BancaReparatii citesteBancaReparatii(const json& date, const json& dictionar) {
     return banca;
 }
 
-std::vector<ModulDeStudiu> citesteModule(const json& lectii, const json& quizuri, const json& dictionar) {
-    if (!lectii.is_array() || lectii.empty()) {
-        throw std::runtime_error("Manualul trebuie sa contina cel putin o lectie.");
+std::vector<ModulDeStudiu> citesteModule(const json& lectii, const json& quizuri, const json& dictionar,
+    const RecompenseMisiune& recompense) {
+    if (!lectii.is_array() || lectii.size() != nivelePePiesa() * recompense.size()) {
+        throw ConfiguratieInvalidaException("Manualul trebuie sa contina cinci capitole pentru fiecare piesa.");
     }
     std::vector<ModulDeStudiu> manual;
     std::set<std::string> lectiiIncluse;
-    std::set<int> idModule;
     manual.reserve(lectii.size());
     for (const auto& date : lectii) {
         const auto id = date.at("id").get<int>();
-        if (!idModule.insert(id).second) {
-            throw std::runtime_error("ID de modul duplicat: " + std::to_string(id));
+        if (id != static_cast<int>(manual.size() + 1)) {
+            throw ConfiguratieInvalidaException("Nivelurile trebuie numerotate consecutiv, de la 1.");
         }
         const auto titlu = textPentruConsola(date.at("titlu").get<std::string>());
         const auto dificultate = date.at("dificultate").get<int>();
         const auto prag = date.at("prag").get<int>();
-        const auto recompensa = citesteRecompensa(date.at("recompensa"));
+        const auto mentor = textPentruConsola(date.at("mentor").get<std::string>());
+        if (mentor.empty()) {
+            throw ConfiguratieInvalidaException("Fiecare nivel trebuie sa aiba un mentor.");
+        }
         ModulTeoretic modul(titlu, dificultate, 0, true);
-        NivelTreasureHunt nivel(id, titlu, modul, *recompensa, prag);
+        if (!manual.empty() && !(manual.back().nivel().getModulTeoretic() < modul)) {
+            throw ConfiguratieInvalidaException("Dificultatea nivelurilor trebuie sa creasca.");
+        }
+        NivelTreasureHunt nivel(id, titlu, modul, *recompense[manual.size() / nivelePePiesa()], prag);
 
         const auto& intrebari = quizuri.at(std::to_string(id));
         if (!intrebari.is_array() || intrebari.empty()) {
-            throw std::runtime_error("Quizul este gol la lectia: " + titlu);
+            throw ConfiguratieInvalidaException("Fiecare capitol trebuie sa aiba un quiz: " + titlu);
         }
         int punctajMaxim = 0;
         std::vector<std::string> subiecte;
@@ -201,7 +214,7 @@ std::vector<ModulDeStudiu> citesteModule(const json& lectii, const json& quizuri
         if (prag > punctajMaxim) {
             throw std::runtime_error("Pragul depaseste punctajul maxim la lectia: " + titlu);
         }
-        manual.emplace_back(nivel, std::move(subiecte));
+        manual.emplace_back(nivel, std::move(subiecte), mentor);
     }
     if (lectiiIncluse.size() != dictionar.size()) {
         throw std::runtime_error("Fiecare lectie din dictionar trebuie sa aiba o intrebare.");
@@ -229,8 +242,33 @@ std::string citesteLectie(const std::filesystem::path& director, const json& int
     return continut;
 }
 
-void afiseazaDefinitie(std::string_view cod, const json& dictionar,
-                      const std::filesystem::path& director, std::ostream& out) {
+void afiseazaTextPeRanduri(std::ostream& out, std::string_view text) {
+    constexpr std::size_t latime = 72;
+    while (!text.empty()) {
+        const auto sfarsit = text.find('\n');
+        auto rand = text.substr(0, sfarsit);
+        while (rand.size() > latime) {
+            auto pauza = rand.rfind(' ', latime);
+            if (pauza == 0 || pauza == std::string_view::npos) {
+                pauza = rand.find(' ', latime);
+                if (pauza == std::string_view::npos) {
+                    break;
+                }
+            }
+            out << rand.substr(0, pauza) << '\n';
+            const auto inceput = rand.find_first_not_of(' ', pauza);
+            rand = inceput == std::string_view::npos ? std::string_view{} : rand.substr(inceput);
+        }
+        out << rand << '\n';
+        if (sfarsit == std::string_view::npos) {
+            break;
+        }
+        text.remove_prefix(sfarsit + 1);
+    }
+}
+
+void afiseazaRezumat(std::string_view cod, const json& dictionar,
+                     const std::filesystem::path& director, std::ostream& out, bool includeTeoria = false) {
     const auto intrare = dictionar.find(std::string(cod));
     if (intrare == dictionar.end()) {
         out << "Cod de lectie necunoscut. Foloseste trei cifre, de exemplu d 088.\n";
@@ -238,16 +276,14 @@ void afiseazaDefinitie(std::string_view cod, const json& dictionar,
     }
     std::istringstream continut(textPentruConsola(citesteLectie(director, *intrare)));
     std::string linie;
-    bool inDefinitie = false;
+    bool afiseazaSectiunea = false;
     out << textPentruConsola(intrare->at("termen").get<std::string>()) << '\n';
     while (std::getline(continut, linie)) {
         if (linie.starts_with("## ")) {
-            if (inDefinitie) {
-                return;
-            }
-            inDefinitie = linie == "## Definitie";
-        } else if (inDefinitie) {
-            out << linie << '\n';
+            std::erase(linie, '*');
+            afiseazaSectiunea = linie == "## Definitie" || (includeTeoria && linie == "## Principiu si teorie");
+        } else if (afiseazaSectiunea) {
+            afiseazaTextPeRanduri(out, linie + '\n');
         }
     }
 }
@@ -262,12 +298,15 @@ void afiseazaLectie(std::string_view text, std::ostream& out) {
             inSchema = !inSchema;
             continue;
         }
+        bool subtitlu = false;
         if (!inSchema) {
             if (linie.ends_with("](#probleme-rezolvate)") || linie.ends_with("](../CUPRINS.md)")) {
                 continue;
             }
-            if (linie.starts_with("# ") || linie.starts_with("## ")) {
+            subtitlu = linie.starts_with("## ");
+            if (linie.starts_with("# ") || subtitlu) {
                 linie.erase(0, linie.find(' ') + 1);
+                std::erase(linie, '*');
             } else if (linie.starts_with("Categoria din capturi - ")) {
                 linie.replace(0, std::string_view("Categoria din capturi - ").size(), "Categorie: ");
             } else if (linie.starts_with("- [") && linie.ends_with(')')) {
@@ -278,33 +317,84 @@ void afiseazaLectie(std::string_view text, std::ostream& out) {
                     linie.pop_back();
                 }
             }
+            for (auto inceput = linie.find("**"); inceput != std::string::npos;
+                 inceput = linie.find("**", inceput)) {
+                const auto sfarsit = linie.find("**", inceput + 2);
+                if (sfarsit == std::string::npos) {
+                    break;
+                }
+                linie.erase(sfarsit, 2);
+                linie.erase(inceput, 2);
+            }
         }
         if (linie.empty() && randGol) {
             continue;
         }
-        out << linie << '\n';
+        if (inSchema) {
+            out << linie << '\n';
+        } else if (subtitlu) {
+            afiseazaTextPeRanduri(out, "-- " + linie + " --");
+        } else {
+            afiseazaTextPeRanduri(out, linie + '\n');
+        }
         randGol = linie.empty();
     }
 }
 
 bool parcurgeLectia(const std::string& cod, const json& dictionar,
                     const std::filesystem::path& director, std::istream& in, std::ostream& out) {
-    out << '\n';
-    afiseazaLectie(citesteLectie(director, dictionar.at(cod)), out);
+    const auto& intrare = dictionar.at(cod);
+    const auto lectie = citesteLectie(director, intrare);
+    const auto titlu = textPentruConsola(intrare.at("termen").get<std::string>());
+    auto pozitie = lectie.find("\n## Probleme rezolvate");
+    if (pozitie == std::string::npos) {
+        pozitie = lectie.find("\n## *Probleme rezolvate*");
+    }
+    const auto probleme = pozitie == std::string::npos ? std::string_view{} : std::string_view(lectie).substr(pozitie);
+    enum class Ecran { Inceput, LectieCompleta, Probleme, Dictionar };
+    auto ecran = Ecran::Inceput;
+    out << "\nLectia " << cod << " - " << titlu << '\n';
     std::string comanda;
-    out << "Enter pentru a continua sau d <cod> pentru dictionar: " << std::flush;
-    while (std::getline(in, comanda)) {
-        if (comanda.empty()) {
+    while (true) {
+        const bool poateVedeaProbleme = !probleme.empty() &&
+            (ecran == Ecran::Inceput || ecran == Ecran::Dictionar);
+        const bool poateVedeaLectiaCompleta = ecran == Ecran::Probleme || ecran == Ecran::Dictionar;
+        const bool poateContinua = ecran == Ecran::LectieCompleta || ecran == Ecran::Probleme;
+        if (ecran == Ecran::Inceput) {
+            out << "Enter: afiseaza lectia completa | ";
+        } else if (poateContinua) {
+            out << "Enter: continua la urmatoarea lectie | ";
+        }
+        if (poateVedeaLectiaCompleta) {
+            out << "t: lectia completa | ";
+        }
+        if (poateVedeaProbleme) {
+            out << "p: problemele rezolvate | ";
+        }
+        out << "d <cod>: dictionar\n> " << std::flush;
+        if (!std::getline(in, comanda)) {
+            return false;
+        }
+        if (comanda.empty() && poateContinua) {
             return true;
         }
         if (comanda.starts_with("d ")) {
-            afiseazaDefinitie(std::string_view(comanda).substr(2), dictionar, director, out);
+            const auto codCautat = comanda.substr(2);
+            afiseazaRezumat(codCautat, dictionar, director, out);
+            if (dictionar.contains(codCautat)) {
+                ecran = Ecran::Dictionar;
+            }
+        } else if (comanda == "p" && poateVedeaProbleme) {
+            afiseazaLectie(probleme, out);
+            ecran = Ecran::Probleme;
+        } else if ((comanda == "t" && poateVedeaLectiaCompleta) ||
+                   (comanda.empty() && ecran == Ecran::Inceput)) {
+            afiseazaLectie(lectie, out);
+            ecran = Ecran::LectieCompleta;
         } else {
-            out << "Comanda necunoscuta.\n";
+            out << "Comanda indisponibila aici. Alege una dintre optiunile de mai jos.\n";
         }
-        out << "> " << std::flush;
     }
-    return false;
 }
 
 std::optional<int> citesteOptiune(std::istream& in, std::ostream& out, std::size_t maxim) {
@@ -327,41 +417,23 @@ std::optional<int> citesteOptiune(std::istream& in, std::ostream& out, std::size
     return std::nullopt;
 }
 
-std::size_t urmatorulModul(const std::vector<ModulDeStudiu>& manual, std::size_t curenta, bool accelerat) {
-    if (accelerat) {
-        const auto dificultate = manual[curenta].nivel().getModulTeoretic().getDificultate();
-        auto candidat = manual.size();
-        for (std::size_t i = curenta + 1; i < manual.size(); ++i) {
-            const auto& nivel = manual[i].nivel();
-            if (!nivel.getEsteCompletat() && nivel.getModulTeoretic().getDificultate() > dificultate + 1) {
-                if (candidat == manual.size() || nivel.getModulTeoretic() < manual[candidat].nivel().getModulTeoretic()) {
-                    candidat = i;
-                }
-            }
-        }
-        if (candidat != manual.size()) {
-            return candidat;
-        }
-    }
-    const auto pozitie = std::ranges::find_if(manual, [](const ModulDeStudiu& modul) {
-        return !modul.nivel().getEsteCompletat();
-    });
-    return static_cast<std::size_t>(pozitie - manual.begin());
-}
-
 // Alternate between completed modules so the test draws on all stages already studied.
 std::vector<std::string> selecteazaProba(const std::vector<ModulDeStudiu>& manual,
+                                        const std::set<std::string>& studiate,
                                         const std::set<std::string>& folosite,
                                         const std::set<std::string>& deConsolidat) {
     constexpr std::size_t numarIntrebari = 6;
     std::vector<std::vector<std::string>> subiecteStudiate;
     for (const auto& modul : manual) {
-        if (modul.nivel().getEsteCompletat()) {
-            subiecteStudiate.push_back(modul.subiecte());
-            auto& subiecte = subiecteStudiate.back();
+        std::vector<std::string> subiecte;
+        std::ranges::copy_if(modul.subiecte(), std::back_inserter(subiecte), [&](const auto& cod) {
+            return studiate.contains(cod) && !folosite.contains(cod);
+        });
+        if (!subiecte.empty()) {
             std::stable_partition(subiecte.begin(), subiecte.end(), [&](const std::string& cod) {
                 return deConsolidat.contains(cod);
             });
+            subiecteStudiate.push_back(std::move(subiecte));
         }
     }
     std::vector<std::string> coduri;
@@ -371,9 +443,6 @@ std::vector<std::string> selecteazaProba(const std::vector<ModulDeStudiu>& manua
         for (std::size_t i = 0; i < subiecteStudiate.size() && coduri.size() < numarIntrebari; ++i) {
             const auto& subiecte = subiecteStudiate[i];
             auto& pozitie = pozitii[i];
-            while (pozitie < subiecte.size() && folosite.contains(subiecte[pozitie])) {
-                ++pozitie;
-            }
             if (pozitie < subiecte.size()) {
                 coduri.push_back(subiecte[pozitie++]);
             }
@@ -389,11 +458,13 @@ enum class RezultatReparatie { Reusita, Abandonata, Esuata };
 
 std::optional<bool> intreabaPentruReparare(const IntrebareQuiz& intrebare, std::size_t numar,
                                           std::istream& in, std::ostream& out) {
-    out << "Intrebarea de reparare " << numar << ". " << intrebare.getEnunt() << '\n';
+    std::ostringstream text;
+    text << "Intrebarea de reparare " << numar << ". " << intrebare.getEnunt() << '\n';
     const auto& variante = intrebare.getVariante();
     for (std::size_t i = 0; i < variante.size(); ++i) {
-        out << "   " << i + 1 << ") " << variante[i] << '\n';
+        text << "   " << i + 1 << ") " << variante[i] << '\n';
     }
+    afiseazaTextPeRanduri(out, textPentruConsola(text.str()));
     out << "> " << std::flush;
     const auto raspuns = citesteOptiune(in, out, variante.size());
     if (!raspuns) {
@@ -403,7 +474,8 @@ std::optional<bool> intreabaPentruReparare(const IntrebareQuiz& intrebare, std::
 }
 
 RezultatReparatie ruleazaProbaReparare(const std::vector<std::string>& coduri, const BancaReparatii& banca,
-                                      std::set<std::string>& folosite, const json& dictionar,
+                                      std::set<std::string>& folosite, const std::vector<std::string>& parcurs,
+                                      const json& dictionar,
                                       const std::filesystem::path& directorTeorie, std::istream& in,
                                       std::ostream& out) {
     out << "\nPiesa este defecta. Proba de reparare are cinci intrebari avansate.\n";
@@ -423,16 +495,13 @@ RezultatReparatie ruleazaProbaReparare(const std::vector<std::string>& coduri, c
     const auto& codSuplimentar = coduri.back();
     const auto& suplimentara = banca.at(codSuplimentar);
     folosite.insert(codSuplimentar);
-    out << "Ai gresit in proba. Raspunde corect la intrebarea suplimentara.\n";
-    const auto raspuns = intreabaPentruReparare(suplimentara, coduri.size(), in, out);
-    if (!raspuns) {
-        return RezultatReparatie::Abandonata;
+    out << "\nRecapitulare generala: definitii si principii din toate nivelurile parcurse.\n";
+    for (const auto& cod : parcurs) {
+        afiseazaRezumat(cod, dictionar, directorTeorie, out, true);
     }
-    if (*raspuns) {
-        return RezultatReparatie::Reusita;
-    }
-    out << "Recapituleaza lectia " << codSuplimentar << ", apoi reincearca aceeasi intrebare.\n";
-    if (!parcurgeLectia(codSuplimentar, dictionar, directorTeorie, in, out)) {
+    out << "Apasa Enter pentru ultima intrebare.\n" << std::flush;
+    std::string confirmare;
+    if (!std::getline(in, confirmare)) {
         return RezultatReparatie::Abandonata;
     }
     const auto ultimaIncercare = intreabaPentruReparare(suplimentara, coduri.size(), in, out);
@@ -455,14 +524,35 @@ void monteazaRecompensa(std::unique_ptr<ComponentaElectronica> componenta, std::
 void simuleazaCircuitulMontat(const CircuitElectric& circuit, std::istream& in, std::ostream& out) {
     const IrigareDupaUmiditate automata;
     const IrigareProgramata programata;
+    BilantEnergetic total;
     std::string linie;
     for (;;) {
-        out << "\n1) Irigare dupa umiditate\n2) Irigare programata\n0) Iesire\n> " << std::flush;
+        out << "\n1) Irigare dupa umiditate\n2) Irigare programata"
+            << "\n3) Adauga un interval masurat\n0) Iesire\n> " << std::flush;
         if (!std::getline(in, linie) || linie == "0") {
             return;
         }
+        if (linie == "3") {
+            out << "Introdu productia si consumul masurate in Wh, separate prin spatiu: " << std::flush;
+            if (!std::getline(in, linie)) {
+                return;
+            }
+            std::istringstream valori(linie);
+            BilantEnergetic masurat;
+            if (!(valori >> masurat) || !(valori >> std::ws).eof()) {
+                out << "Introdu exact doua valori finite si nenegative.\n";
+                continue;
+            }
+            try {
+                total = total + masurat;
+                out << "Interval masurat: " << masurat << "\nTotalul sesiunii: " << total.valoareNumerica() << " Wh.\n";
+            } catch (const EroareSera& eroare) {
+                out << textPentruConsola(eroare.what()) << '\n';
+            }
+            continue;
+        }
         if (linie != "1" && linie != "2") {
-            out << "Alege 0, 1 sau 2.\n";
+            out << "Alege 0, 1, 2 sau 3.\n";
             continue;
         }
         const PoliticaIrigare& politica = linie == "1"
@@ -476,7 +566,8 @@ void simuleazaCircuitulMontat(const CircuitElectric& circuit, std::istream& in, 
             std::istringstream valori(linie);
             const auto interval = IntervalSera::citeste(valori);
             const auto bilant = circuit.simuleazaSarcinaCircuit(interval, politica);
-            out << "Bilant energetic (productie minus consum): " << bilant.valoareNumerica() << " Wh.\n";
+            total += bilant;
+            out << bilant << "\nTotalul sesiunii: " << total.valoareNumerica() << " Wh.\n";
         } catch (const EroareSera& eroare) {
             out << textPentruConsola(eroare.what()) << '\n';
         }
@@ -493,16 +584,159 @@ std::filesystem::path gasesteDirectorDate(const std::filesystem::path& executabi
     return executabil.parent_path() / local;
 }
 
+int ruleazaDemoArhitectura(const std::filesystem::path& directorDate, std::ostream& out, std::ostream& erori) {
+    try {
+        const auto date = citesteJson(directorDate / "demo.json");
+        const auto tensiune = date.at("tensiune").get<double>();
+        const auto initial = ComponentaElectronica::getContorComponente();
+        const auto& configuratii = date.at("componente");
+        if (!configuratii.is_array() || configuratii.empty()) {
+            throw ConfiguratieInvalidaException("Demonstratia cere cel putin o componenta.");
+        }
+        std::vector<std::unique_ptr<ComponentaElectronica>> componente;
+        CircuitElectric circuit(date.at("circuit").get<std::string>(), tensiune);
+        out << "=== Demonstratie POO: circuitul serei ===\n"
+            << "Tensiunea este in gama standard: "
+            << (ComponentaElectronica::esteTensiuneInGamaStandard(tensiune) ? "DA" : "NU") << '\n';
+        for (const auto& configuratie : configuratii) {
+            auto componenta = citesteRecompensa(configuratie);
+            monteazaRecompensa(componenta->clone(), componente.size(), circuit, out);
+            componente.push_back(std::move(componenta));
+        }
+        out << "Componente active pentru demonstratie: "
+            << ComponentaElectronica::getContorComponente() - initial
+            << ". Piese secundare in circuit: " << circuit.numarComponenteSecundare() << '\n' << circuit;
+
+        const IrigareDupaUmiditate automata;
+        const IrigareProgramata programata;
+        for (const auto& valori : date.at("intervale")) {
+            const IntervalSera interval(valori.at("radiatie").get<double>(), valori.at("umiditate").get<double>(),
+                                       valori.at("durata").get<double>(), valori.at("irigare").get<double>());
+            const auto bilantAutomat = circuit.simuleazaSarcinaCircuit(interval, automata);
+            out << "\nRadiatie: " << interval.radiatieWmp() << " W/m^2.\n"
+                << "Automat: " << bilantAutomat << "\nProgramat: "
+                << circuit.simuleazaSarcinaCircuit(interval, programata) << '\n';
+            const double deficit = std::max(0.0, -bilantAutomat.valoareNumerica());
+            if (deficit > 0) {
+                for (const auto& componenta : componente) {
+                    if (const auto* acumulator = dynamic_cast<const AcumulatorLitiu*>(componenta.get())) {
+                        const auto rezerva = acumulator->rezervaDisponibila(tensiune);
+                        out << "Deficit acoperibil din rezerva: "
+                            << std::min(deficit, rezerva.valoareNumerica()) << " Wh.\n";
+                        break;
+                    }
+                }
+            }
+        }
+
+        CircuitElectric copie(circuit);
+        copie.optimizeazaSauCalibreazaEchipamente();
+        CircuitElectric rezerva(date.at("circuit_rezerva").get<std::string>(),
+                               date.at("tensiune_rezerva").get<double>());
+        rezerva = copie;
+        out << "\nCopie independenta dupa calibrare, atribuita prin Copy-and-Swap:\n" << rezerva;
+
+        const auto& quiz = date.at("quiz");
+        std::istringstream configuratieModul(quiz.at("modul").get<std::string>());
+        ModulTeoretic modul;
+        if (!(configuratieModul >> modul)) {
+            throw ConfiguratieInvalidaException("Modul demonstrativ invalid.");
+        }
+        modul.afiseazaDetaliiEtapa(out);
+        out << "Recomandat pentru incepatori: "
+            << (modul.esteRecomandatPentruIncepatori() ? "DA" : "NU") << '\n';
+        NivelTreasureHunt nivel(quiz.at("id").get<int>(), modul.getDenumire(), modul, *componente.front(),
+                                quiz.at("prag").get<int>());
+        for (const auto& intrebare : quiz.at("intrebari")) {
+            nivel.adaugaIntrebare(citesteIntrebare(intrebare));
+        }
+        std::ostringstream fisaQuiz;
+        fisaQuiz << nivel;
+        afiseazaTextPeRanduri(out, textPentruConsola(fisaQuiz.str()));
+        const auto raspunsuri = quiz.at("raspunsuri").get<std::vector<int>>();
+        auto incercare = nivel;
+        const auto scor = incercare.rezolvaQuiz(raspunsuri);
+        const auto timp = quiz.at("timp").get<int>();
+        int greseli = 0;
+        for (std::size_t i = 0; i < raspunsuri.size(); ++i) {
+            if (!incercare.getIntrebari()[i].verificaRaspuns(raspunsuri[i])) {
+                ++greseli;
+            }
+        }
+        if (incercare.finalizeazaNivel(scor, timp, greseli)) {
+            nivel = std::move(incercare);
+        }
+        out << "Scor quiz demonstrativ: " << scor << ". "
+            << (nivel.getEsteCompletat() ? "PROMOVAT" : "RESPINS") << '\n';
+        if (nivel.getEsteCompletat()) {
+            auto modulPromovat = nivel.getModulTeoretic();
+            if (greseli == 0) {
+                ++modulPromovat;
+            }
+            const auto scorTotal = scor + modulPromovat.calculeazaPunctajFinal(timp, greseli);
+            out << "Punctaj cu bonusuri in atelierul demonstrativ: " << scorTotal
+                << ". Dificultate recomandata: " << nivel.determinaUrmatorulNivelDificultate(scorTotal) << '\n';
+        }
+
+        for (const auto& caz : date.at("erori")) {
+            try {
+                if (caz.contains("configuratie")) {
+                    (void)citesteRecompensa(caz.at("configuratie"));
+                } else {
+                    auto componenta = componente.at(caz.at("componenta").get<std::size_t>())->clone();
+                    if (caz.value("defecta", false)) {
+                        componenta->marcheazaDefecta();
+                    }
+                    (void)componenta->simuleazaFunctionare(caz.at("parametru").get<double>(),
+                                                          caz.at("tensiune").get<double>());
+                }
+                erori << "Un caz demonstrativ nu a declansat exceptia asteptata.\n";
+                return 1;
+            } catch (const EroareSera& eroare) {
+                out << "[Prins prin EroareSera] " << textPentruConsola(eroare.what()) << '\n';
+            }
+        }
+        return 0;
+    } catch (const std::exception& eroare) {
+        erori << "Demonstratia nu poate continua: " << textPentruConsola(eroare.what()) << '\n';
+        return 1;
+    }
+}
+
 int ruleazaMisiuneSera(const std::filesystem::path& directorDate, std::istream& in,
                       std::ostream& out, std::ostream& erori) {
     try {
         const auto date = citesteJson(directorDate / "manual.json");
         const auto dictionar = citesteJson(directorDate / "dictionar.json");
         const auto quizuri = citesteJson(directorDate / "quizuri.json");
+        const auto indicii = citesteJson(directorDate / "indicii.json");
         const auto bancaReparatii = citesteBancaReparatii(
             citesteJson(directorDate / "reparatii.json"), dictionar);
         const auto directorTeorie = (directorDate / ".." / "Teorie_electricitate").lexically_normal();
-        auto manual = citesteModule(date.at("module"), quizuri, dictionar);
+        const auto& piese = date.at("piese");
+        RecompenseMisiune recompense;
+        if (!piese.is_array() || piese.size() != recompense.size()) {
+            throw ConfiguratieInvalidaException("Sera trebuie sa aiba trei piese.");
+        }
+        std::size_t defecte = 0;
+        for (std::size_t i = 0; i < recompense.size(); ++i) {
+            const auto& piesa = piese.at(i);
+            auto recompensa = citesteRecompensa(piesa.at("recompensa"));
+            if (!recompensa->getEsteFunctionala()) {
+                ++defecte;
+            }
+            recompense[i] = std::move(recompensa);
+        }
+        if (defecte != 2 || !recompense.front()->getEsteFunctionala()) {
+            throw ConfiguratieInvalidaException("Prima piesa trebuie sa functioneze, celelalte doua trebuie reparate.");
+        }
+        auto manual = citesteModule(date.at("module"), quizuri, dictionar, recompense);
+        if (!indicii.is_array() || indicii.size() != manual.size() ||
+            std::ranges::any_of(indicii, [](const json& indiciu) {
+                return !indiciu.is_string() || indiciu.get<std::string>().empty();
+            })) {
+            throw ConfiguratieInvalidaException("Fiecare nivel trebuie sa aiba un indiciu pentru piesa.");
+        }
         CircuitElectric circuit(textPentruConsola(date.at("sera").get<std::string>()),
                                 date.at("tensiune").get<double>());
         const auto timpAccelerat = std::chrono::seconds(date.at("secunde_pe_intrebare").get<int>());
@@ -510,7 +744,16 @@ int ruleazaMisiuneSera(const std::filesystem::path& directorDate, std::istream& 
             throw std::runtime_error("Timpul pentru traseul accelerat trebuie sa fie pozitiv.");
         }
 
-        out << "Misiunea Sera Inteligenta\nNumele ucenicului: " << std::flush;
+        const auto pregatire = date.at("pregatire_inainte").get<std::map<std::string, std::vector<std::string>>>();
+        for (const auto& [cod, lectii] : pregatire) {
+            if (!dictionar.contains(cod) || std::ranges::any_of(lectii, [&](const std::string& pregatitoare) {
+                    return pregatitoare == cod || !dictionar.contains(pregatitoare);
+                })) {
+                throw ConfiguratieInvalidaException("Cod necunoscut sau circular in lista lectiilor pregatitoare.");
+            }
+        }
+        afiseazaTextPeRanduri(out, textPentruConsola(date.at("bun_venit").get<std::string>()));
+        out << "\nNumele ucenicului: " << std::flush;
         std::string ucenic;
         if (!std::getline(in, ucenic)) {
             return 0;
@@ -523,14 +766,44 @@ int ruleazaMisiuneSera(const std::filesystem::path& directorDate, std::istream& 
         std::size_t curenta = 0;
         std::set<std::string> intrebariReparareFolosite;
         std::set<std::string> lectiiDeConsolidat;
+        std::set<std::string> studiate;
+        std::vector<std::string> parcurs;
+        const auto studiaza = [&](const std::string& cod) {
+            if (!parcurgeLectia(cod, dictionar, directorTeorie, in, out)) {
+                return false;
+            }
+            if (studiate.insert(cod).second) {
+                parcurs.push_back(cod);
+            }
+            return true;
+        };
         while (curenta < manual.size()) {
             auto& modul = manual[curenta];
             auto& nivel = modul.nivel();
-            out << "\n=== " << nivel.getTitluNivel() << " ===\n";
-            auto lectiiDeParcurs = modul.subiecte();
+            const auto piesaCurenta = curenta / nivelePePiesa();
+            const auto ultimulNivelPiesa = (piesaCurenta + 1) * nivelePePiesa() - 1;
+            out << "\n=== Capitolul " << nivel.getIdNivel() << "/" << manual.size() << ": "
+                << nivel.getTitluNivel() << " ===\nMentor: " << modul.mentor()
+                << " | Dificultate: " << nivel.getModulTeoretic().getDificultate() << "\n";
+            bool recapitulare = false;
             while (true) {
-                for (const auto& cod : lectiiDeParcurs) {
-                    if (!parcurgeLectia(cod, dictionar, directorTeorie, in, out)) {
+                for (const auto& cod : modul.subiecte()) {
+                    if (!recapitulare && studiate.contains(cod)) {
+                        out << "Lectia " << cod << " a fost parcursa ca pregatire pentru un capitol anterior.\n";
+                        continue;
+                    }
+                    const auto introducere = pregatire.find(cod);
+                    if (introducere != pregatire.end()) {
+                        for (const auto& preliminara : introducere->second) {
+                            if (!studiate.contains(preliminara)) {
+                                out << "Lectie pregatitoare pentru " << cod << ".\n";
+                                if (!studiaza(preliminara)) {
+                                    return 0;
+                                }
+                            }
+                        }
+                    }
+                    if (!studiaza(cod)) {
                         return 0;
                     }
                 }
@@ -539,13 +812,16 @@ int ruleazaMisiuneSera(const std::filesystem::path& directorDate, std::istream& 
                 if (!std::getline(in, confirmare)) {
                     return 0;
                 }
-                lectiiDeParcurs.clear();
+                std::vector<std::string> lectiiDeParcurs;
 
                 std::vector<int> raspunsuri;
                 const auto start = Ceas::now();
                 for (const auto& intrebare : nivel.getIntrebari()) {
                     const auto& cod = modul.subiecte()[raspunsuri.size()];
-                    out << intrebare << "> " << std::flush;
+                    std::ostringstream text;
+                    text << modul.mentor() << " intreaba: " << intrebare;
+                    afiseazaTextPeRanduri(out, textPentruConsola(text.str()));
+                    out << "> " << std::flush;
                     const auto raspuns = citesteOptiune(in, out, intrebare.getVariante().size());
                     if (!raspuns) {
                         return 0;
@@ -562,23 +838,40 @@ int ruleazaMisiuneSera(const std::filesystem::path& directorDate, std::istream& 
                 for (std::size_t i = 0; i < raspunsuri.size(); ++i) {
                     const auto& intrebare = nivel.getIntrebari()[i];
                     if (!intrebare.verificaRaspuns(raspunsuri[i])) {
-                        out << "Lectia " << modul.subiecte()[i] << ": " << intrebare.getIndiciu() << '\n';
+                        afiseazaTextPeRanduri(out, "Lectia " + modul.subiecte()[i] + ": " +
+                            textPentruConsola(intrebare.getIndiciu()));
                     }
                 }
                 const auto timpRaportat = static_cast<int>(std::min<std::chrono::seconds::rep>(
                     secunde, std::numeric_limits<int>::max()));
                 if (!nivel.finalizeazaNivel(scor, timpRaportat, static_cast<int>(lectiiDeParcurs.size()))) {
                     out << "Pragul este " << nivel.getScorMinimPromovare()
-                        << " puncte. Recapituleaza lectiile la care ai gresit.\n";
+                        << " puncte. Traseu INAPOI: recapituleaza lectiile capitolului.\n";
+                    recapitulare = true;
                     continue;
                 }
                 lectiiDeConsolidat.insert(lectiiDeParcurs.begin(), lectiiDeParcurs.end());
+                afiseazaTextPeRanduri(out, modul.mentor() + " iti ofera un indiciu pentru piesa: " +
+                    textPentruConsola(indicii.at(curenta).get<std::string>()));
+                if (curenta < ultimulNivelPiesa) {
+                    const auto timpLimita = timpAccelerat * static_cast<std::chrono::seconds::rep>(raspunsuri.size());
+                    const bool accelerat = lectiiDeParcurs.empty() && durata < timpLimita;
+                    const auto urmator = std::min(curenta + (accelerat ? 2 : 1), ultimulNivelPiesa);
+                    if (urmator > curenta + 1) {
+                        out << "Traseu SUPER-INAINTE: sari la capitolul " << urmator + 1 << ".\n";
+                    } else {
+                        out << "Traseu INAINTE: continui la capitolul " << urmator + 1 << ".\n";
+                    }
+                    curenta = urmator;
+                    break;
+                }
                 auto recompensa = nivel.getComponentaRecompensa()->clone();
                 out << "Recompensa castigata: " << recompensa->getDenumire() << ".\n";
                 if (!recompensa->getEsteFunctionala()) {
-                    const auto proba = selecteazaProba(manual, intrebariReparareFolosite, lectiiDeConsolidat);
+                    out << modul.mentor() << " conduce proba de reparare.\n";
+                    const auto proba = selecteazaProba(manual, studiate, intrebariReparareFolosite, lectiiDeConsolidat);
                     const auto rezultat = ruleazaProbaReparare(proba, bancaReparatii,
-                        intrebariReparareFolosite, dictionar, directorTeorie, in, out);
+                        intrebariReparareFolosite, parcurs, dictionar, directorTeorie, in, out);
                     if (rezultat == RezultatReparatie::Esuata) {
                         out << "GAME OVER. Ai pierdut toate componentele. Misiunea s-a incheiat.\n";
                         return 0;
@@ -589,13 +882,8 @@ int ruleazaMisiuneSera(const std::filesystem::path& directorDate, std::istream& 
                     recompensa->reparaSauCalibreaza();
                     out << "Componenta a fost reparata.\n";
                 }
-                monteazaRecompensa(std::move(recompensa), curenta, circuit, out);
-                const auto timpLimita = timpAccelerat * static_cast<std::chrono::seconds::rep>(raspunsuri.size());
-                const auto urmator = urmatorulModul(manual, curenta, lectiiDeParcurs.empty() && durata < timpLimita);
-                if (urmator < manual.size() && urmator > curenta + 1) {
-                    out << "Traseu accelerat: treci la un modul mai dificil.\n";
-                }
-                curenta = urmator;
+                monteazaRecompensa(std::move(recompensa), piesaCurenta, circuit, out);
+                curenta = ultimulNivelPiesa + 1;
                 break;
             }
         }

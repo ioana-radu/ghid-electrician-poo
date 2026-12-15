@@ -19,8 +19,6 @@ void IntrebareQuiz::valideaza() const {
     }
 }
 
-IntrebareQuiz::IntrebareQuiz() = default;
-
 IntrebareQuiz::IntrebareQuiz(std::string enuntIntrebare, std::vector<std::string> varianteRaspuns,
                              int indexCorect, int punctaj, std::string indiciu)
     : enunt(std::move(enuntIntrebare)),
@@ -52,7 +50,7 @@ const std::string& IntrebareQuiz::getIndiciu() const {
 }
 
 bool IntrebareQuiz::verificaRaspuns(int indexAles) const {
-    return indexAles == indexRaspunsCorect;
+    return indexAles == getIndexRaspunsCorect();
 }
 
 int IntrebareQuiz::evalueazaRaspuns(int indexAles) const {

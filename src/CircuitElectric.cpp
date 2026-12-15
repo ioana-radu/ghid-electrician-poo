@@ -65,7 +65,7 @@ void CircuitElectric::adaugaComponentaSecundara(std::unique_ptr<ComponentaElectr
     componenteSecundare.push_back(std::move(comp));
 }
 
-EnergieWh CircuitElectric::simuleazaSarcinaCircuit(const IntervalSera& interval,
+BilantEnergetic CircuitElectric::simuleazaSarcinaCircuit(const IntervalSera& interval,
                                                  const PoliticaIrigare& irigare) const {
     if (!componentaPrincipala) {
         throw ComponentaDefectaException("Circuitul '" + denumireCircuit + "' nu are nicio componenta principala conectata!");
@@ -82,13 +82,13 @@ EnergieWh CircuitElectric::simuleazaSarcinaCircuit(const IntervalSera& interval,
     const double minuteIrigare = irigare.decideDurata(interval, senzor);
     // Simulate copies so a failed run or a different policy cannot change the installed equipment.
     const auto contributie = [&](const ComponentaElectronica& componenta) {
-        return componenta.clone()->energieInInterval(interval, minuteIrigare, tensiuneAlimentare).valoareNumerica();
+        return BilantEnergetic(componenta.clone()->energieInInterval(interval, minuteIrigare, tensiuneAlimentare));
     };
-    const double energieNeta = std::accumulate(componenteSecundare.begin(), componenteSecundare.end(),
-        contributie(*componentaPrincipala), [&](double total, const auto& componenta) {
-            return total + contributie(*componenta);
+    return std::accumulate(componenteSecundare.begin(), componenteSecundare.end(),
+        contributie(*componentaPrincipala), [&](BilantEnergetic total, const auto& componenta) {
+            total += contributie(*componenta);
+            return total;
         });
-    return EnergieWh(energieNeta);
 }
 
 void CircuitElectric::optimizeazaSauCalibreazaEchipamente() {
@@ -125,7 +125,7 @@ void CircuitElectric::afiseazaSchemaCircuit(std::ostream& out) const {
     out << "-> Componenta Principala:\n";
     if (componentaPrincipala) {
         // Apel prin pointer de baza catre interfata Non-Virtuala afiseaza()
-        componentaPrincipala->afiseaza(out);
+        out << *componentaPrincipala;
     } else {
         out << "   [Slot liber - nicio componenta montata]\n";
     }
@@ -134,7 +134,7 @@ void CircuitElectric::afiseazaSchemaCircuit(std::ostream& out) const {
     for (std::size_t i = 0; i < componenteSecundare.size(); ++i) {
         out << "  #" << (i + 1) << " ";
         if (componenteSecundare[i]) {
-            componenteSecundare[i]->afiseaza(out);
+            out << *componenteSecundare[i];
         }
     }
     out << "========================================================\n";
@@ -152,8 +152,8 @@ const ComponentaElectronica* CircuitElectric::getComponentaPrincipala() const {
     return componentaPrincipala.get();
 }
 
-const std::vector<std::unique_ptr<ComponentaElectronica>>& CircuitElectric::getComponenteSecundare() const {
-    return componenteSecundare;
+std::size_t CircuitElectric::numarComponenteSecundare() const {
+    return componenteSecundare.size();
 }
 
 std::ostream& operator<<(std::ostream& out, const CircuitElectric& circuit) {

@@ -33,6 +33,7 @@ echo "Cppcheck pass 2 (unusedFunction)"
 # * -j >1: "unusedFunction check requires --cppcheck-build-dir to be active with -j"
 # * --cppcheck-build-dir (any -j): verdict cached per TU, no cross TU agg, creates FP
 cppcheck --enable=unusedFunction \
+    --check-level=exhaustive \
     -j 1 \
     "${COMMON_ARGS[@]}"
 rc_unused=$?

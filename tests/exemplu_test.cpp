@@ -29,7 +29,7 @@ int main() {
         assert(!mImplicit.getEsteDeblocat());
         assert(mImplicit.esteRecomandatPentruIncepatori());
         assert(ModulTeoretic::limiteazaDificultatea(0) == 1);
-        assert(ModulTeoretic::limiteazaDificultatea(6) == 5);
+        assert(ModulTeoretic::limiteazaDificultatea(22) == 21);
 
         ModulTeoretic mParam("Circuite Serie-Paralel", 2, 50, true);
         assert(mParam.getDenumire() == "Circuite Serie-Paralel");
@@ -70,10 +70,14 @@ int main() {
         assert(!dateModul.fail());
         assert(copie.getDenumire() == "Comanda_pompei");
         assert(mParam < copie);
-        std::istringstream dateInvalide("Modul_invalid 8 20 1");
+        std::istringstream dateCuTitluCompus("\"Comanda pompei\" 4 20 1");
+        dateCuTitluCompus >> copie;
+        assert(!dateCuTitluCompus.fail());
+        assert(copie.getDenumire() == "Comanda pompei");
+        std::istringstream dateInvalide("Modul_invalid 22 20 1");
         dateInvalide >> copie;
         assert(dateInvalide.fail());
-        assert(copie.getDenumire() == "Comanda_pompei");
+        assert(copie.getDenumire() == "Comanda pompei");
     }
 
     // =========================================================================
@@ -253,7 +257,7 @@ int main() {
         circuit.adaugaComponentaSecundara(pompa.clone());
 
         assert(circuit.getComponentaPrincipala() != nullptr);
-        assert(circuit.getComponenteSecundare().size() == 2);
+        assert(circuit.numarComponenteSecundare() == 2);
 
         // Simulare polimorfica prin pointerul de baza
         const IrigareProgramata programata;
@@ -269,7 +273,7 @@ int main() {
         assert(copieCircuit.getDenumireCircuit() == circuit.getDenumireCircuit());
         assert(copieCircuit.getComponentaPrincipala() != nullptr);
         assert(copieCircuit.getComponentaPrincipala() != circuit.getComponentaPrincipala()); // adrese diferite!
-        assert(copieCircuit.getComponenteSecundare().size() == 2);
+        assert(copieCircuit.numarComponenteSecundare() == 2);
 
         // Copy-and-swap assignment
         CircuitElectric altCircuit("Circuit Nou", 12.0);
@@ -288,6 +292,40 @@ int main() {
     }
 
     // =========================================================================
+    // O copie sau o atribuire a senzorului pastreaza un profil independent.
+    {
+        const auto tip = SenzorMonitorizare::Rol::UmiditateSol;
+        const SenzorMonitorizare original("Senzor sol", 24.0, 0.05, true, "Umiditate", 30.0, 0.0, tip);
+        SenzorMonitorizare copie(original);
+        copie.autocalibrare(5.0);
+        assert(copie.necesitaIrigare(32.0));
+        assert(!original.necesitaIrigare(32.0));
+        SenzorMonitorizare atribuit("Senzor generic", 12.0, 0.1, false, "Temperatura", 50.0);
+        atribuit = copie;
+        atribuit.autocalibrare(10.0);
+        assert(atribuit.masoaraUmiditateaSolului());
+        assert(atribuit.getTensiuneNominala() == 24.0);
+        assert(atribuit.necesitaIrigare(36.0));
+        assert(!copie.necesitaIrigare(36.0));
+        assert(original.getValoareCalibrareOffset() == 0.0);
+    }
+
+    // Cumularea intervalelor masurate si simulate.
+    {
+        BilantEnergetic masurat;
+        std::istringstream intrare("60 12");
+        intrare >> masurat;
+        assert(!intrare.fail());
+        const BilantEnergetic interval(EnergieWh(-8));
+        const auto combinat = masurat + interval;
+        assert(combinat.valoareNumerica() == 40);
+        assert(masurat.valoareNumerica() == 48);
+        std::istringstream invalid("40 -3");
+        invalid >> masurat;
+        assert(invalid.fail());
+        assert(masurat.valoareNumerica() == 48);
+    }
+
     // Bilant in Wh si cele doua politici de irigare
     {
         CircuitElectric circuit("Sera", 24.0);

@@ -52,10 +52,10 @@ ComponentaElectronica::~ComponentaElectronica() {
 }
 
 void ComponentaElectronica::afiseaza(std::ostream& out) const {
-    out << "[" << getTipComponenta() << "] " << denumire << "\n"
-        << "  - Tensiune nominala: " << tensiuneNominala << " V\n"
-        << "  - Curent maxim admis: " << curentMaxim << " A\n"
-        << "  - Stare tehnica: " << (esteFunctionala ? "FUNCTIONALA (Gata de montaj)" : "DEFECTA / ARSA") << "\n";
+    out << "[" << getTipComponenta() << "] " << getDenumire() << "\n"
+        << "  - Tensiune nominala: " << getTensiuneNominala() << " V\n"
+        << "  - Curent maxim admis: " << getCurentMaxim() << " A\n"
+        << "  - Stare tehnica: " << (getEsteFunctionala() ? "FUNCTIONALA (Gata de montaj)" : "DEFECTA / ARSA") << "\n";
     afiseazaDetaliiSpecifice(out);
 }
 

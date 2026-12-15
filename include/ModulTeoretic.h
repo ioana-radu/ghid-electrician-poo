@@ -7,7 +7,7 @@
 class ModulTeoretic {
 private:
     static constexpr int dificultateMin = 1;
-    static constexpr int dificultateMax = 5;
+    static constexpr int dificultateMax = 21;
     static constexpr int puncteBonusPerIncrement = 10;
 
     std::string denumire = "Necunoscut";
@@ -53,7 +53,6 @@ public:
     void deblocheazaModul();
     [[nodiscard]] int calculeazaPunctajFinal(int timpSecunde, int incercariGresite) const;
     [[nodiscard]] bool esteRecomandatPentruIncepatori() const;
-    void afiseazaDetaliiEtapa() const;
     void afiseazaDetaliiEtapa(std::ostream& out) const;
 };
 

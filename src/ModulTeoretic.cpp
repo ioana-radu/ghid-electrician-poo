@@ -1,7 +1,7 @@
 #include "ModulTeoretic.h"
 
 #include <algorithm>
-#include <iostream>
+#include <iomanip>
 #include <istream>
 #include <ostream>
 #include <stdexcept>
@@ -16,7 +16,7 @@ void ModulTeoretic::valideaza() const {
         throw std::invalid_argument("Denumirea modulului nu poate fi vida!");
     }
     if (dificultate < dificultateMin || dificultate > dificultateMax) {
-        throw std::invalid_argument("Dificultatea trebuie sa fie intre 1 si 5!");
+        throw std::invalid_argument("Dificultatea trebuie sa fie intre 1 si " + std::to_string(dificultateMax));
     }
     if (puncteRecompensa < 0) {
         throw std::invalid_argument("Punctele de recompensa nu pot fi negative!");
@@ -87,7 +87,7 @@ bool operator<(const ModulTeoretic& stanga, const ModulTeoretic& dreapta) {
 
 void ModulTeoretic::setDificultate(int dificultateNoua) {
     if (dificultateNoua < dificultateMin || dificultateNoua > dificultateMax) {
-        throw std::invalid_argument("Dificultatea trebuie sa fie intre 1 si 5!");
+        throw std::invalid_argument("Dificultatea trebuie sa fie intre 1 si " + std::to_string(dificultateMax));
     }
     dificultate = dificultateNoua;
 }
@@ -113,10 +113,10 @@ void ModulTeoretic::setEsteDeblocat(bool deblocatNou) {
 
 // 4. Operatori de afișare și citire (<< și >>)
 std::ostream& operator<<(std::ostream& out, const ModulTeoretic& modul) {
-    out << "[Modul Electric] Titlu: " << modul.denumire
-        << " | Dificultate: " << modul.dificultate
-        << " | Puncte Recompensa: " << modul.puncteRecompensa
-        << " | Status: " << (modul.esteDeblocat ? "Deblocat" : "Blocat");
+    out << "[Modul Electric] Titlu: " << modul.getDenumire()
+        << " | Dificultate: " << modul.getDificultate()
+        << " | Puncte Recompensa: " << modul.getPuncte()
+        << " | Status: " << (modul.getEsteDeblocat() ? "Deblocat" : "Blocat");
     return out;
 }
 
@@ -125,15 +125,19 @@ std::istream& operator>>(std::istream& in, ModulTeoretic& modul) {
     int dif = 0;
     int puncte = 0;
     bool deblocat = false;
-    if (in >> denumireNoua >> dif >> puncte >> deblocat) {
+    if (in >> std::quoted(denumireNoua) >> dif >> puncte >> deblocat) {
+        // Cppcheck does not model extraction through std::quoted.
+        // cppcheck-suppress knownConditionTrueFalse
         if (denumireNoua.empty() || dif < ModulTeoretic::dificultateMin ||
             dif > ModulTeoretic::dificultateMax || puncte < 0) {
             in.setstate(std::ios::failbit);
         } else {
-            modul.denumire = std::move(denumireNoua);
-            modul.dificultate = dif;
-            modul.puncteRecompensa = puncte;
-            modul.esteDeblocat = deblocat;
+            ModulTeoretic configurat;
+            configurat.setDenumire(std::move(denumireNoua));
+            configurat.setDificultate(dif);
+            configurat.setPuncte(puncte);
+            configurat.setEsteDeblocat(deblocat);
+            modul = configurat;
         }
     }
     return in;
@@ -147,7 +151,7 @@ ModulTeoretic& ModulTeoretic::operator++() {
 
 // 6. Metode specifice temei
 void ModulTeoretic::deblocheazaModul() {
-    esteDeblocat = true;
+    setEsteDeblocat(true);
 }
 
 int ModulTeoretic::calculeazaPunctajFinal(int timpSecunde, int incercariGresite) const {
@@ -168,10 +172,6 @@ int ModulTeoretic::calculeazaPunctajFinal(int timpSecunde, int incercariGresite)
 
 bool ModulTeoretic::esteRecomandatPentruIncepatori() const {
     return dificultate <= 2;
-}
-
-void ModulTeoretic::afiseazaDetaliiEtapa() const {
-    afiseazaDetaliiEtapa(std::cout);
 }
 
 void ModulTeoretic::afiseazaDetaliiEtapa(std::ostream& out) const {

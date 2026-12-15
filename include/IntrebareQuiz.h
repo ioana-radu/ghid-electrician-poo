@@ -7,17 +7,16 @@
 
 class IntrebareQuiz {
 private:
-    std::string enunt = "Intrebare implicita";
-    std::vector<std::string> variante = {"A", "B"};
-    int indexRaspunsCorect = 0;
-    int punctajIntrebare = 10;
-    std::string indiciuTehnic = "Revizuieste notiunile de baza.";
+    std::string enunt;
+    std::vector<std::string> variante;
+    int indexRaspunsCorect;
+    int punctajIntrebare;
+    std::string indiciuTehnic;
 
     void valideaza() const;
 
 public:
     // Constructori
-    IntrebareQuiz();
     IntrebareQuiz(std::string enuntIntrebare, std::vector<std::string> varianteRaspuns,
                   int indexCorect, int punctaj, std::string indiciu);
 

@@ -1,6 +1,7 @@
 #ifndef CIRCUIT_ELECTRIC_H
 #define CIRCUIT_ELECTRIC_H
 
+#include <cstddef>
 #include <iosfwd>
 #include <memory>
 #include <string>
@@ -42,7 +43,7 @@ public:
     void adaugaComponentaSecundara(std::unique_ptr<ComponentaElectronica> comp);
 
     // Apel polimorfic de nivel inalt: simuleaza intregul circuit electric
-    [[nodiscard]] EnergieWh simuleazaSarcinaCircuit(const IntervalSera& interval,
+    [[nodiscard]] BilantEnergetic simuleazaSarcinaCircuit(const IntervalSera& interval,
                                                     const PoliticaIrigare& irigare) const;
 
     // Downcast cu sens folosind dynamic_cast pe pointer de clasa de baza
@@ -55,10 +56,10 @@ public:
     [[nodiscard]] const std::string& getDenumireCircuit() const;
     [[nodiscard]] double getTensiuneAlimentare() const;
     [[nodiscard]] const ComponentaElectronica* getComponentaPrincipala() const;
-    [[nodiscard]] const std::vector<std::unique_ptr<ComponentaElectronica>>& getComponenteSecundare() const;
+    [[nodiscard]] std::size_t numarComponenteSecundare() const;
 
-    // Operator de afisare
-    friend std::ostream& operator<<(std::ostream& out, const CircuitElectric& circuit);
 };
+
+std::ostream& operator<<(std::ostream& out, const CircuitElectric& circuit);
 
 #endif // CIRCUIT_ELECTRIC_H

@@ -4,7 +4,6 @@
 #include <utility>
 
 #include "EroriCircuit.h"
-#include "PanouSolar.h"
 
 void NivelTreasureHunt::valideaza() const {
     if (idNivel <= 0) {
@@ -19,17 +18,6 @@ void NivelTreasureHunt::valideaza() const {
     if (!componentaRecompensa) {
         throw ConfiguratieInvalidaException("Nivelul trebuie sa aiba o componenta electronica drept recompensa!");
     }
-}
-
-NivelTreasureHunt::NivelTreasureHunt()
-    : idNivel(1),
-      titluNivel("Nivel 1: Introducere in Circuitul Serei"),
-      modulTeoretic("Teorie Fundamentala Circuite", 1, 30, true),
-      intrebari(),
-      componentaRecompensa(std::make_unique<PanouSolar>("Panou Solar Implicit", 12.0, 2.5, true, 0.18, 0.8, 30.0)),
-      nivelCompletat(false),
-      scorMinimPromovare(50) {
-    valideaza();
 }
 
 NivelTreasureHunt::NivelTreasureHunt(int id, std::string titlu, ModulTeoretic modul,
@@ -159,12 +147,15 @@ std::ostream& operator<<(std::ostream& out, const NivelTreasureHunt& nivel) {
         << "--------------------------------------------------------\n"
         << "  COMPONENTA PREMIU:\n";
     if (nivel.componentaRecompensa) {
-        nivel.componentaRecompensa->afiseaza(out);
+        out << *nivel.componentaRecompensa;
     } else {
         out << "  [Fara componenta premiu]\n";
     }
     out << "--------------------------------------------------------\n"
-        << "  Numar provocari si intrebari active: " << nivel.intrebari.size() << "\n"
-        << "========================================================";
+        << "  Numar provocari si intrebari active: " << nivel.intrebari.size() << '\n';
+    for (const auto& intrebare : nivel.intrebari) {
+        out << intrebare;
+    }
+    out << "========================================================";
     return out;
 }
