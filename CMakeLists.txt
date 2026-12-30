@@ -83,6 +83,8 @@ add_library(${MAIN_LIBRARY_NAME} STATIC
         src/IntrebareQuiz.cpp
         include/IntrebareQuiz.h
         src/NivelTreasureHunt.cpp
+        src/ModulDeStudiu.cpp
+        include/ModulDeStudiu.h
         include/NivelTreasureHunt.h)
 
 # NOTE: update EXECUTABLE_NAME in .github/workflows/cmake.yml when changing name here
