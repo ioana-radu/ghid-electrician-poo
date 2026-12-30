@@ -11,23 +11,38 @@ class SenzorMonitorizare::ProfilCalibrare {
     double offset;
 
 public:
-    ProfilCalibrare(double prag, double corectie) : pragAlerta(prag), offset(corectie) {
-        if (!std::isfinite(prag) || !std::isfinite(corectie)) {
-            throw ConfiguratieInvalidaException("Pragul si offsetul senzorului trebuie sa fie finite.");
-        }
-    }
-
-    [[nodiscard]] bool atingePragul(double citire) const { return citire + offset >= pragAlerta; }
-    [[nodiscard]] double prag() const { return pragAlerta; }
-    [[nodiscard]] double corectie() const { return offset; }
-
-    void calibreazaLaZero(double referinta) {
-        if (!std::isfinite(referinta)) {
-            throw ConfiguratieInvalidaException("Referinta de calibrare trebuie sa fie finita.");
-        }
-        offset = -referinta;
-    }
+    ProfilCalibrare(double prag, double corectie);
+    [[nodiscard]] bool atingePragul(double citire) const;
+    [[nodiscard]] double prag() const;
+    [[nodiscard]] double corectie() const;
+    void calibreazaLaZero(double referinta);
 };
+
+SenzorMonitorizare::ProfilCalibrare::ProfilCalibrare(double prag, double corectie)
+    : pragAlerta(prag), offset(corectie) {
+    if (!std::isfinite(prag) || !std::isfinite(corectie)) {
+        throw ConfiguratieInvalidaException("Pragul si offsetul senzorului trebuie sa fie finite.");
+    }
+}
+
+bool SenzorMonitorizare::ProfilCalibrare::atingePragul(double citire) const {
+    return citire + offset >= pragAlerta;
+}
+
+double SenzorMonitorizare::ProfilCalibrare::prag() const {
+    return pragAlerta;
+}
+
+double SenzorMonitorizare::ProfilCalibrare::corectie() const {
+    return offset;
+}
+
+void SenzorMonitorizare::ProfilCalibrare::calibreazaLaZero(double referinta) {
+    if (!std::isfinite(referinta)) {
+        throw ConfiguratieInvalidaException("Referinta de calibrare trebuie sa fie finita.");
+    }
+    offset = -referinta;
+}
 
 void SenzorMonitorizare::valideazaParametriSenzor() const {
     if (marimeMasurata.empty()) {

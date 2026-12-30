@@ -91,14 +91,31 @@ class ModulDeStudiu {
     std::string personalitate;
 
 public:
-    ModulDeStudiu(const NivelTreasureHunt& nivel, std::vector<std::string> subiecte, std::string mentor)
-        : etapa(nivel), lectii(std::move(subiecte)), personalitate(std::move(mentor)) {}
-
-    NivelTreasureHunt& nivel() { return etapa; }
-    const NivelTreasureHunt& nivel() const { return etapa; }
-    const std::vector<std::string>& subiecte() const { return lectii; }
-    const std::string& mentor() const { return personalitate; }
+    ModulDeStudiu(const NivelTreasureHunt& nivel, std::vector<std::string> subiecte, std::string mentor);
+    NivelTreasureHunt& nivel();
+    const NivelTreasureHunt& nivel() const;
+    const std::vector<std::string>& subiecte() const;
+    const std::string& mentor() const;
 };
+
+ModulDeStudiu::ModulDeStudiu(const NivelTreasureHunt& nivel, std::vector<std::string> subiecte, std::string mentor)
+    : etapa(nivel), lectii(std::move(subiecte)), personalitate(std::move(mentor)) {}
+
+NivelTreasureHunt& ModulDeStudiu::nivel() {
+    return etapa;
+}
+
+const NivelTreasureHunt& ModulDeStudiu::nivel() const {
+    return etapa;
+}
+
+const std::vector<std::string>& ModulDeStudiu::subiecte() const {
+    return lectii;
+}
+
+const std::string& ModulDeStudiu::mentor() const {
+    return personalitate;
+}
 
 json citesteJson(const std::filesystem::path& cale) {
     std::ifstream fisier(cale);
@@ -186,7 +203,7 @@ std::vector<ModulDeStudiu> citesteModule(const json& lectii, const json& quizuri
             throw ConfiguratieInvalidaException("Fiecare nivel trebuie sa aiba un mentor.");
         }
         ModulTeoretic modul(titlu, dificultate, 0, true);
-        if (!manual.empty() && !(manual.back().nivel().getModulTeoretic() < modul)) {
+        if (!manual.empty() && !(std::as_const(manual.back()).nivel().getModulTeoretic() < modul)) {
             throw ConfiguratieInvalidaException("Dificultatea nivelurilor trebuie sa creasca.");
         }
         NivelTreasureHunt nivel(id, titlu, modul, *recompense[manual.size() / nivelePePiesa()], prag);
