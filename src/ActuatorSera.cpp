@@ -1,5 +1,6 @@
 #include "ActuatorSera.h"
 
+#include <cmath>
 #include <iostream>
 #include <utility>
 
@@ -9,8 +10,8 @@ void ActuatorSera::valideazaParametriActuator() const {
     if (rolSera.empty()) {
         throw ConfiguratieInvalidaException("Rolul actuatorului in sera nu poate fi vid!");
     }
-    if (putereNominalaW <= 0.0) {
-        throw ConfiguratieInvalidaException("Puterea nominala a actuatorului trebuie sa fie strict pozitiva!");
+    if (!std::isfinite(putereNominalaW) || putereNominalaW <= 0.0) {
+        throw ConfiguratieInvalidaException("Puterea nominala a actuatorului trebuie sa fie finita si strict pozitiva!");
     }
     if (totalCicluriComutare < 0) {
         throw ConfiguratieInvalidaException("Numarul de cicluri de comutare nu poate fi negativ!");
@@ -42,8 +43,8 @@ double ActuatorSera::simuleazaFunctionare(double parametruMediu, double tensiune
     }
 
     // parametruMediu reprezinta durata activarii in minute (ex: irigare timp de 5 minute)
-    if (parametruMediu < 0.0) {
-        throw ConfiguratieInvalidaException("Durata activarii actuatorului nu poate fi negativa!");
+    if (!std::isfinite(parametruMediu) || parametruMediu < 0.0) {
+        throw ConfiguratieInvalidaException("Durata activarii actuatorului trebuie sa fie finita si nenegativa!");
     }
 
     if (parametruMediu > 0) {

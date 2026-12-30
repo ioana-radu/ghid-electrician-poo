@@ -1,5 +1,6 @@
 #include "CircuitElectric.h"
 
+#include <cmath>
 #include <iostream>
 #include <numeric>
 #include <utility>
@@ -13,8 +14,8 @@ void CircuitElectric::valideazaCircuit() const {
     if (denumireCircuit.empty()) {
         throw ConfiguratieInvalidaException("Denumirea circuitului nu poate fi vida!");
     }
-    if (tensiuneAlimentare <= 0.0) {
-        throw TensiuneInvalidaException("Tensiunea de alimentare a circuitului trebuie sa fie strict pozitiva!");
+    if (!std::isfinite(tensiuneAlimentare) || tensiuneAlimentare <= 0.0) {
+        throw TensiuneInvalidaException("Tensiunea de alimentare a circuitului trebuie sa fie finita si strict pozitiva!");
     }
 }
 
