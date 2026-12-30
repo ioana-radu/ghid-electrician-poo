@@ -43,4 +43,4 @@ Rezervăm dreptunghiul de la (110, 45) cu dimensiunea 200 × 80 px pentru formul
 
 Paleta ghidează accentele și interfața. Asociem stările pieselor cu pictograme și text, ca să poată fi distinse și fără culoare.
 
-Ilustrațiile au fost generate cu OpenAI ImageGen după conceptul vizual ales pentru proiect și exportate la dimensiunile de joc. Ucenica are momentan un singur cadru de repaus. Animațiile sunt planificate în #20.
+Ucenica are momentan un singur cadru de repaus. Animațiile sunt planificate în #20.
