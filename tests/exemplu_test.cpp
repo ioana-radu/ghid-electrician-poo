@@ -2,6 +2,7 @@
 #include <cassert>
 #include <chrono>
 #include <cmath>
+#include <fstream>
 #include <limits>
 #include <memory>
 #include <sstream>
@@ -13,6 +14,7 @@
 #include "CircuitElectric.h"
 #include "ComponentaElectronica.h"
 #include "EroriCircuit.h"
+#include "HartaSera.h"
 #include "IntrebareQuiz.h"
 #include "ModulDeStudiu.h"
 #include "ModulTeoretic.h"
@@ -21,6 +23,53 @@
 #include "SenzorMonitorizare.h"
 
 namespace {
+void verificaHarta() {
+    using Zona = HartaSera::Zona;
+    std::ifstream fisier("assets/grafica/traseu.txt");
+    const HartaSera start(fisier);
+    const auto mergi = [](HartaSera& harta, int dx, int dy, int pasi) {
+        for (int i = 0; i < pasi; ++i) {
+            harta.pas(dx, dy);
+        }
+    };
+    auto laborator = start;
+    mergi(laborator, 0, -1, 100);
+    assert(laborator.zonaCurenta() == Zona::Laborator);
+    assert(laborator.pozitieY() == 116);
+
+    auto atelier = start;
+    mergi(atelier, 0, -1, 16);
+    mergi(atelier, -1, 0, 84);
+    mergi(atelier, 0, -1, 4);
+    mergi(atelier, -1, 0, 14);
+    mergi(atelier, 0, -1, 24);
+    assert(atelier.zonaCurenta() == Zona::Atelier);
+
+    auto sera = start;
+    mergi(sera, 0, -1, 19);
+    mergi(sera, 1, 0, 100);
+    assert(sera.zonaCurenta() == Zona::Pod);
+    mergi(sera, 0, 1, 50);
+    assert(sera.pozitieY() == 151);
+    mergi(sera, 0, -1, 50);
+    assert(sera.pozitieY() == 145);
+    mergi(sera, 1, 0, 37);
+    mergi(sera, 0, -1, 8);
+    mergi(sera, 1, 0, 20);
+    mergi(sera, 0, -1, 25);
+    assert(sera.zonaCurenta() == Zona::Sera);
+    assert(sera.pozitieX() == 365 && sera.pozitieY() == 124);
+    assert(start.pozitieX() == 208 && start.pozitieY() == 167);
+    std::istringstream invalid("0 0 drum 10 10 20 20");
+    bool respins = false;
+    try {
+        const HartaSera imposibila(invalid);
+    } catch (const ConfiguratieInvalidaException&) {
+        respins = true;
+    }
+    assert(respins);
+}
+
 void verificaProgresCapitol() {
     using namespace std::chrono_literals;
     using Traseu = ModulDeStudiu::Traseu;
@@ -122,6 +171,7 @@ void verificaParametriElectrici() {
 }
 
 int main() {
+    verificaHarta();
     verificaProgresCapitol();
     verificaOperatoriBilant();
     verificaParametriElectrici();
