@@ -11,7 +11,7 @@
 INPUT_FILENAME=${INPUT_FILENAME:-tastatura.txt}
 RUN_INTERACTIVE=${RUN_INTERACTIVE:-false}
 BUILD_DIR=${BUILD_DIR:-build}
-EXECUTABLE_NAMES=${EXECUTABLE_NAMES:-${EXECUTABLE_NAME:-oop_main} ${TESTS_EXECUTABLE_NAME:-oop_test}}
+EXECUTABLE_NAMES=${EXECUTABLE_NAMES:-${EXECUTABLE_NAME:-ghid-electrician} ${TESTS_EXECUTABLE_NAME:-oop_test}}
 SCRIPT_RUN_DIR="$(dirname "${0}")"
 
 # TODO: refactor into functions
@@ -62,7 +62,7 @@ for executable in "${EXECUTABLES[@]}"; do
     if [[ ! -f "${BIN_DIR}/${executable}" ]]; then
         echo "Error: ${BIN_DIR}/${executable} not found."
         echo "Build and install it (bash ./scripts/cmake.sh install), or check fewer executables:"
-        echo "    bash ./scripts/run_valgrind.sh ${BIN_DIR} ${EXECUTABLE_NAME:-oop_main}"
+        echo "    bash ./scripts/run_valgrind.sh ${BIN_DIR} ${EXECUTABLE_NAME:-ghid-electrician}"
         exit_code=1
         continue
     fi

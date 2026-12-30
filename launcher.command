@@ -1,2 +1,2 @@
 #!/bin/sh
-cd "$(dirname "${0}")" && ./oop_main
+cd "$(dirname "${0}")" && ./ghid-electrician

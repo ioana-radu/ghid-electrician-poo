@@ -1,0 +1,32 @@
+{
+  "circuit": "Sistem Central de Alimentare si Automatizare",
+  "tensiune": 24,
+  "circuit_rezerva": "Circuit Rezerva",
+  "tensiune_rezerva": 12,
+  "componente": [
+    {"tip":"panou","denumire":"Panou Fotovoltaic Monocristalin","tensiune":24,"curent":10,"functionala":true,"eficienta":0.22,"suprafata":1.8,"unghi":30},
+    {"tip":"senzor","denumire":"Senzor Umiditate Industrial","tensiune":24,"curent":0.05,"functionala":true,"marime":"Umiditate sol","umiditate_sol":true,"prag":40,"offset":0},
+    {"tip":"actuator","denumire":"Pompa Submersibila","tensiune":24,"curent":3.5,"functionala":true,"rol":"Irigare Sera","putere":60},
+    {"tip":"acumulator","denumire":"Banc Acumulatori LiFePO4","tensiune":24,"curent":40,"functionala":true,"capacitate":100,"incarcare":85,"cicluri":12}
+  ],
+  "intervale": [
+    {"radiatie":850,"umiditate":60,"durata":30,"irigare":15},
+    {"radiatie":0,"umiditate":25,"durata":30,"irigare":15}
+  ],
+  "quiz": {
+    "id": 1,
+    "modul": "\"Independenta Energetica a Serei\" 2 20 0",
+    "prag": 80,
+    "timp": 45,
+    "raspunsuri": [1, 0],
+    "intrebari": [
+      {"enunt":"Ce rol are dioda de blocare intr-un circuit cu panou fotovoltaic?","variante":["Amplifica tensiunea","Previne descarcarea bateriei prin panou","Raceste panoul"],"corect":1,"puncte":40,"indiciu":"Urmareste sensul curentului."},
+      {"enunt":"Ce componenta actioneaza cand solul este sub pragul de umiditate?","variante":["Pompa de irigare","Senzorul de lumina","Panoul fotovoltaic"],"corect":0,"puncte":40,"indiciu":"Actuatorul transporta apa."}
+    ]
+  },
+  "erori": [
+    {"componenta":0,"parametru":800,"tensiune":80},
+    {"componenta":2,"parametru":10,"tensiune":24,"defecta":true},
+    {"configuratie":{"tip":"panou","denumire":"Panou de test","tensiune":24,"curent":5,"functionala":true,"eficienta":1.5,"suprafata":1,"unghi":30}}
+  ]
+}
