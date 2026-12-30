@@ -40,10 +40,16 @@ function(configure_sfml)
     set(SFML_BUILD_NETWORK OFF CACHE BOOL "")
     FetchContent_Declare(SFML
         SYSTEM EXCLUDE_FROM_ALL
-        URL https://github.com/SFML/SFML/archive/refs/tags/3.1.0.tar.gz
-        URL_HASH SHA256=91209a112c2bd0bc6f4ce0d5f3e413cfb48b57c0de59f5507dc81f71b1ad7a5c
-        TLS_VERIFY ON)
+        GIT_REPOSITORY https://github.com/SFML/SFML.git
+        GIT_TAG 3.1.0
+        GIT_SHALLOW TRUE
+        GIT_CONFIG http.sslVerify=true)
     FetchContent_MakeAvailable(SFML)
+    if(MSVC AND USE_ASAN)
+        foreach(module sfml-system sfml-window sfml-graphics)
+            set_custom_stdlib_and_sanitizers(${module} true)
+        endforeach()
+    endif()
     if(TARGET freetype)
         # Avoid collisions between private C macros in combined FreeType sources.
         set_target_properties(freetype PROPERTIES UNITY_BUILD OFF)
