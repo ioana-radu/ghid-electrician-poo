@@ -24,6 +24,7 @@
 #include "AcumulatorLitiu.h"
 #include "CircuitElectric.h"
 #include "EroriCircuit.h"
+#include "ModulDeStudiu.h"
 #include "NivelTreasureHunt.h"
 #include "PanouSolar.h"
 #include "SenzorMonitorizare.h"
@@ -33,7 +34,7 @@ using nlohmann::json;
 using Ceas = std::chrono::steady_clock;
 using BancaReparatii = std::map<std::string, IntrebareQuiz>;
 using RecompenseMisiune = std::array<std::unique_ptr<ComponentaElectronica>, 3>;
-constexpr std::size_t nivelePePiesa() { return 5; }
+using Traseu = ModulDeStudiu::Traseu;
 
 // Keep source documents in UTF-8 and render their text on ASCII-only terminals.
 std::string textPentruConsola(std::string_view text) {
@@ -83,38 +84,6 @@ std::string textPentruConsola(std::string_view text) {
         }
     }
     return rezultat;
-}
-
-class ModulDeStudiu {
-    NivelTreasureHunt etapa;
-    std::vector<std::string> lectii;
-    std::string personalitate;
-
-public:
-    ModulDeStudiu(const NivelTreasureHunt& nivel, std::vector<std::string> subiecte, std::string mentor);
-    NivelTreasureHunt& nivel();
-    const NivelTreasureHunt& nivel() const;
-    const std::vector<std::string>& subiecte() const;
-    const std::string& mentor() const;
-};
-
-ModulDeStudiu::ModulDeStudiu(const NivelTreasureHunt& nivel, std::vector<std::string> subiecte, std::string mentor)
-    : etapa(nivel), lectii(std::move(subiecte)), personalitate(std::move(mentor)) {}
-
-NivelTreasureHunt& ModulDeStudiu::nivel() {
-    return etapa;
-}
-
-const NivelTreasureHunt& ModulDeStudiu::nivel() const {
-    return etapa;
-}
-
-const std::vector<std::string>& ModulDeStudiu::subiecte() const {
-    return lectii;
-}
-
-const std::string& ModulDeStudiu::mentor() const {
-    return personalitate;
 }
 
 json citesteJson(const std::filesystem::path& cale) {
@@ -184,7 +153,7 @@ BancaReparatii citesteBancaReparatii(const json& date, const json& dictionar) {
 
 std::vector<ModulDeStudiu> citesteModule(const json& lectii, const json& quizuri, const json& dictionar,
     const RecompenseMisiune& recompense) {
-    if (!lectii.is_array() || lectii.size() != nivelePePiesa() * recompense.size()) {
+    if (!lectii.is_array() || lectii.size() != ModulDeStudiu::nivelePePiesa * recompense.size()) {
         throw ConfiguratieInvalidaException("Manualul trebuie sa contina cinci capitole pentru fiecare piesa.");
     }
     std::vector<ModulDeStudiu> manual;
@@ -203,10 +172,10 @@ std::vector<ModulDeStudiu> citesteModule(const json& lectii, const json& quizuri
             throw ConfiguratieInvalidaException("Fiecare nivel trebuie sa aiba un mentor.");
         }
         ModulTeoretic modul(titlu, dificultate, 0, true);
-        if (!manual.empty() && !(std::as_const(manual.back()).nivel().getModulTeoretic() < modul)) {
+        if (!manual.empty() && !(manual.back().nivel().getModulTeoretic() < modul)) {
             throw ConfiguratieInvalidaException("Dificultatea nivelurilor trebuie sa creasca.");
         }
-        NivelTreasureHunt nivel(id, titlu, modul, *recompense[manual.size() / nivelePePiesa()], prag);
+        NivelTreasureHunt nivel(id, titlu, modul, *recompense[manual.size() / ModulDeStudiu::nivelePePiesa], prag);
 
         const auto& intrebari = quizuri.at(std::to_string(id));
         if (!intrebari.is_array() || intrebari.empty()) {
@@ -804,9 +773,8 @@ int ruleazaMisiuneSera(const std::filesystem::path& directorDate, std::istream& 
         };
         while (curenta < manual.size()) {
             auto& modul = manual[curenta];
-            auto& nivel = modul.nivel();
-            const auto piesaCurenta = curenta / nivelePePiesa();
-            const auto ultimulNivelPiesa = (piesaCurenta + 1) * nivelePePiesa() - 1;
+            const auto& nivel = modul.nivel();
+            const auto piesaCurenta = curenta / ModulDeStudiu::nivelePePiesa;
             out << "\n=== Capitolul " << nivel.getIdNivel() << "/" << manual.size() << ": "
                 << nivel.getTitluNivel() << " ===\nMentor: " << modul.mentor()
                 << " | Dificultate: " << nivel.getModulTeoretic().getDificultate() << "\n";
@@ -837,12 +805,10 @@ int ruleazaMisiuneSera(const std::filesystem::path& directorDate, std::istream& 
                 if (!std::getline(in, confirmare)) {
                     return 0;
                 }
-                std::vector<std::string> lectiiDeParcurs;
 
                 std::vector<int> raspunsuri;
                 const auto start = Ceas::now();
                 for (const auto& intrebare : nivel.getIntrebari()) {
-                    const auto& cod = modul.subiecte()[raspunsuri.size()];
                     std::ostringstream text;
                     text << modul.mentor() << " intreaba: " << intrebare;
                     afiseazaTextPeRanduri(out, textPentruConsola(text.str()));
@@ -852,37 +818,28 @@ int ruleazaMisiuneSera(const std::filesystem::path& directorDate, std::istream& 
                         return 0;
                     }
                     raspunsuri.push_back(*raspuns);
-                    if (!intrebare.verificaRaspuns(*raspuns)) {
-                        lectiiDeParcurs.push_back(cod);
-                    }
                 }
-                const auto durata = Ceas::now() - start;
-                const int scor = nivel.rezolvaQuiz(raspunsuri);
-                const auto secunde = std::chrono::duration_cast<std::chrono::seconds>(durata).count();
-                out << "Scor: " << scor << " puncte. Timp: " << secunde << " s.\n";
-                for (std::size_t i = 0; i < raspunsuri.size(); ++i) {
-                    const auto& intrebare = nivel.getIntrebari()[i];
-                    if (!intrebare.verificaRaspuns(raspunsuri[i])) {
-                        afiseazaTextPeRanduri(out, "Lectia " + modul.subiecte()[i] + ": " +
-                            textPentruConsola(intrebare.getIndiciu()));
-                    }
+                const auto durata = std::chrono::duration_cast<std::chrono::seconds>(Ceas::now() - start);
+                const auto traseu = modul.evalueaza(raspunsuri, durata, timpAccelerat);
+                out << "Scor: " << modul.scor() << " puncte. Timp: " << durata.count() << " s.\n";
+                for (const auto i : modul.raspunsuriGresite()) {
+                    afiseazaTextPeRanduri(out, "Lectia " + modul.subiecte()[i] + ": " +
+                        textPentruConsola(nivel.getIntrebari()[i].getIndiciu()));
                 }
-                const auto timpRaportat = static_cast<int>(std::min<std::chrono::seconds::rep>(
-                    secunde, std::numeric_limits<int>::max()));
-                if (!nivel.finalizeazaNivel(scor, timpRaportat, static_cast<int>(lectiiDeParcurs.size()))) {
+                if (traseu == Traseu::Recapitulare) {
                     out << "Pragul este " << nivel.getScorMinimPromovare()
                         << " puncte. Traseu INAPOI: recapituleaza lectiile capitolului.\n";
                     recapitulare = true;
                     continue;
                 }
-                lectiiDeConsolidat.insert(lectiiDeParcurs.begin(), lectiiDeParcurs.end());
+                for (const auto i : modul.raspunsuriGresite()) {
+                    lectiiDeConsolidat.insert(modul.subiecte()[i]);
+                }
                 afiseazaTextPeRanduri(out, modul.mentor() + " iti ofera un indiciu pentru piesa: " +
                     textPentruConsola(indicii.at(curenta).get<std::string>()));
-                if (curenta < ultimulNivelPiesa) {
-                    const auto timpLimita = timpAccelerat * static_cast<std::chrono::seconds::rep>(raspunsuri.size());
-                    const bool accelerat = lectiiDeParcurs.empty() && durata < timpLimita;
-                    const auto urmator = std::min(curenta + (accelerat ? 2 : 1), ultimulNivelPiesa);
-                    if (urmator > curenta + 1) {
+                if (traseu != Traseu::Recompensa) {
+                    const auto urmator = curenta + (traseu == Traseu::Accelerat ? 2 : 1);
+                    if (traseu == Traseu::Accelerat) {
                         out << "Traseu SUPER-INAINTE: sari la capitolul " << urmator + 1 << ".\n";
                     } else {
                         out << "Traseu INAINTE: continui la capitolul " << urmator + 1 << ".\n";
@@ -908,7 +865,7 @@ int ruleazaMisiuneSera(const std::filesystem::path& directorDate, std::istream& 
                     out << "Componenta a fost reparata.\n";
                 }
                 monteazaRecompensa(std::move(recompensa), piesaCurenta, circuit, out);
-                curenta = ultimulNivelPiesa + 1;
+                ++curenta;
                 break;
             }
         }

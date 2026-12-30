@@ -1,5 +1,6 @@
 #undef NDEBUG
 #include <cassert>
+#include <chrono>
 #include <cmath>
 #include <limits>
 #include <memory>
@@ -13,12 +14,54 @@
 #include "ComponentaElectronica.h"
 #include "EroriCircuit.h"
 #include "IntrebareQuiz.h"
+#include "ModulDeStudiu.h"
 #include "ModulTeoretic.h"
 #include "NivelTreasureHunt.h"
 #include "PanouSolar.h"
 #include "SenzorMonitorizare.h"
 
 namespace {
+void verificaProgresCapitol() {
+    using namespace std::chrono_literals;
+    using Traseu = ModulDeStudiu::Traseu;
+    const auto capitol = [](int id) {
+        const PanouSolar panou("Panou", 24, 2, true, 0.2, 1, 30);
+        NivelTreasureHunt nivel(id, "Circuit", ModulTeoretic("Circuit", 1, 0, true), panou, 50);
+        nivel.adaugaIntrebare(IntrebareQuiz("Tensiune?", {"V", "A"}, 0, 50, "Volt"));
+        nivel.adaugaIntrebare(IntrebareQuiz("Curent?", {"V", "A"}, 1, 50, "Amper"));
+        return ModulDeStudiu(nivel, {"tensiune", "curent"}, "Mentor");
+    };
+    auto modul = capitol(1);
+    auto copie = modul;
+    const auto esec = modul.evalueaza({1, 0}, 3s, 5s);
+    assert(esec == Traseu::Recapitulare);
+    assert(modul.scor() == 0 && modul.raspunsuriGresite().size() == 2);
+    assert(!modul.nivel().getEsteCompletat());
+    const auto reluare = modul.evalueaza({0, 1}, 9s, 5s);
+    const auto direct = copie.evalueaza({0, 1}, 9s, 5s);
+    assert(reluare == Traseu::Accelerat && direct == reluare);
+    assert(modul.scor() == 100 && copie.scor() == modul.scor());
+    assert(modul.raspunsuriGresite().empty());
+    const auto limita = capitol(1).evalueaza({0, 1}, 10s, 5s);
+    assert(limita == Traseu::Inainte);
+    auto partial = capitol(2);
+    const auto prag = partial.evalueaza({0, 0}, 1s, 5s);
+    assert(prag == Traseu::Inainte && partial.scor() == 50);
+    assert(partial.subiecte().at(partial.raspunsuriGresite().at(0)) == "curent");
+    const auto penultim = capitol(4).evalueaza({0, 1}, 1s, 5s);
+    assert(penultim == Traseu::Inainte);
+    auto final = capitol(5);
+    const auto premiu = final.evalueaza({0, 1}, 1s, 5s);
+    assert(premiu == Traseu::Recompensa);
+    assert(final.nivel().getComponentaRecompensa()->getDenumire() == "Panou");
+    try {
+        (void)final.evalueaza({0, 1}, 1s, 5s);
+        assert(false && "Un capitol finalizat nu poate acorda din nou recompensa");
+    } catch (const ConfiguratieInvalidaException&) {
+        assert(final.nivel().getEsteCompletat());
+    }
+}
+
 void verificaOperatoriBilant() {
     BilantEnergetic primul;
     std::istringstream intrare("100 30");
@@ -79,6 +122,7 @@ void verificaParametriElectrici() {
 }
 
 int main() {
+    verificaProgresCapitol();
     verificaOperatoriBilant();
     verificaParametriElectrici();
     // =========================================================================
