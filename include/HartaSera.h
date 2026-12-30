@@ -15,7 +15,7 @@ private:
 
     public:
         Regiune(int x1, int y1, int x2, int y2, Zona zona);
-        [[nodiscard]] Zona zonaLa(int x, int y) const;
+        [[nodiscard]] Zona zonaLa(int px, int py) const;
     };
 
     std::vector<Regiune> regiuni;

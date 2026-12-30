@@ -13,8 +13,8 @@ HartaSera::Regiune::Regiune(int x1, int y1, int x2, int y2, Zona zona)
     }
 }
 
-HartaSera::Zona HartaSera::Regiune::zonaLa(int x, int y) const {
-    return x >= stanga && x <= dreapta && y >= sus && y <= jos ? tip : Zona::Blocata;
+HartaSera::Zona HartaSera::Regiune::zonaLa(int px, int py) const {
+    return px >= stanga && px <= dreapta && py >= sus && py <= jos ? tip : Zona::Blocata;
 }
 
 HartaSera::HartaSera(std::istream& date) {
