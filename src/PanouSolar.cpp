@@ -8,13 +8,13 @@
 #include "EroriCircuit.h"
 
 void PanouSolar::valideazaParametriPanou() const {
-    if (eficientaFotovoltaica <= 0.0 || eficientaFotovoltaica > 1.0) {
-        throw ConfiguratieInvalidaException("Eficienta panoului trebuie sa fie subunitara si pozitiva (ex: 0.20)!");
+    if (!std::isfinite(eficientaFotovoltaica) || eficientaFotovoltaica <= 0.0 || eficientaFotovoltaica > 1.0) {
+        throw ConfiguratieInvalidaException("Eficienta panoului trebuie sa fie in intervalul (0, 1] (ex: 0.20)!");
     }
-    if (suprafataMp <= 0.0) {
-        throw ConfiguratieInvalidaException("Suprafata panoului fotovoltaic trebuie sa fie strict pozitiva!");
+    if (!std::isfinite(suprafataMp) || suprafataMp <= 0.0) {
+        throw ConfiguratieInvalidaException("Suprafata panoului fotovoltaic trebuie sa fie finita si strict pozitiva!");
     }
-    if (unghiOrientareGrade < 0.0 || unghiOrientareGrade > 90.0) {
+    if (!std::isfinite(unghiOrientareGrade) || unghiOrientareGrade < 0.0 || unghiOrientareGrade > 90.0) {
         throw ConfiguratieInvalidaException("Unghiul de orientare trebuie sa fie intre 0 si 90 grade!");
     }
 }
@@ -36,8 +36,8 @@ double PanouSolar::simuleazaFunctionare(double parametruMediu, double tensiuneAl
     if (!getEsteFunctionala()) {
         throw ComponentaDefectaException("Panoul solar '" + getDenumire() + "' este deteriorat si nu produce energie!");
     }
-    if (parametruMediu < 0.0) {
-        throw ConfiguratieInvalidaException("Radiatia solara incidenta nu poate fi negativa!");
+    if (!std::isfinite(parametruMediu) || parametruMediu < 0.0) {
+        throw ConfiguratieInvalidaException("Radiatia solara incidenta trebuie sa fie finita si nenegativa!");
     }
     if (!verificaCompatibilitateTensiune(tensiuneAlimentare)) {
         throw TensiuneInvalidaException("Tensiunea retelei de incarcare (" + std::to_string(tensiuneAlimentare) +
@@ -70,7 +70,7 @@ void PanouSolar::afiseazaDetaliiSpecifice(std::ostream& out) const {
 }
 
 void PanouSolar::optimizeazaUnghiOrientare(double azimutOptim) {
-    if (azimutOptim < 0.0 || azimutOptim > 90.0) {
+    if (!std::isfinite(azimutOptim) || azimutOptim < 0.0 || azimutOptim > 90.0) {
         throw ConfiguratieInvalidaException("Azimutul optim calculat este in afara intervalului valid [0, 90]!");
     }
     unghiOrientareGrade = azimutOptim;

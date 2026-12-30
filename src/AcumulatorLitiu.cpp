@@ -1,15 +1,16 @@
 #include "AcumulatorLitiu.h"
 
+#include <cmath>
 #include <iostream>
 #include <utility>
 
 #include "EroriCircuit.h"
 
 void AcumulatorLitiu::valideazaParametriAcumulator() const {
-    if (capacitateAmperiOra <= 0.0) {
-        throw ConfiguratieInvalidaException("Capacitatea acumulatorului trebuie sa fie strict pozitiva!");
+    if (!std::isfinite(capacitateAmperiOra) || capacitateAmperiOra <= 0.0) {
+        throw ConfiguratieInvalidaException("Capacitatea acumulatorului trebuie sa fie finita si strict pozitiva!");
     }
-    if (nivelIncarcareProcent < 0.0 || nivelIncarcareProcent > 100.0) {
+    if (!std::isfinite(nivelIncarcareProcent) || nivelIncarcareProcent < 0.0 || nivelIncarcareProcent > 100.0) {
         throw ConfiguratieInvalidaException("Nivelul de incarcare trebuie sa fie intre 0% si 100%!");
     }
     if (cicluriIncarcare < 0) {
@@ -33,8 +34,8 @@ std::unique_ptr<ComponentaElectronica> AcumulatorLitiu::clone() const {
 
 double AcumulatorLitiu::simuleazaFunctionare(double parametruMediu, double tensiuneAlimentare) {
     const EnergieWh rezerva = rezervaDisponibila(tensiuneAlimentare);
-    if (parametruMediu < 0.0) {
-        throw ConfiguratieInvalidaException("Parametrul de energie pentru acumulator nu poate fi negativ!");
+    if (!std::isfinite(parametruMediu) || parametruMediu < 0.0) {
+        throw ConfiguratieInvalidaException("Parametrul de energie pentru acumulator trebuie sa fie finit si nenegativ!");
     }
     ++cicluriIncarcare;
     return rezerva.valoareNumerica();

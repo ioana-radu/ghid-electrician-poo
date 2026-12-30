@@ -1,6 +1,7 @@
 #undef NDEBUG
 #include <cassert>
 #include <cmath>
+#include <limits>
 #include <memory>
 #include <sstream>
 #include <string>
@@ -17,7 +18,42 @@
 #include "PanouSolar.h"
 #include "SenzorMonitorizare.h"
 
+namespace {
+void verificaParametriElectrici() {
+    const auto verificaRespingere = [](const auto& operatie) {
+        const int initial = ComponentaElectronica::getContorComponente();
+        try {
+            operatie();
+        } catch (const EroareSera&) {
+            assert(ComponentaElectronica::getContorComponente() == initial);
+            return;
+        }
+        assert(false && "Parametru invalid acceptat");
+    };
+    const double infinit = std::numeric_limits<double>::infinity();
+    const double nanValue = std::numeric_limits<double>::quiet_NaN();
+    for (double x : {0.0, -1.0, nanValue, infinit, -infinit}) {
+        verificaRespingere([x] { (void)CircuitElectric("Sera", x); });
+        verificaRespingere([x] { (void)AcumulatorLitiu("Baterie", x, 2, true, 10); });
+        verificaRespingere([x] { (void)AcumulatorLitiu("Baterie", 24, x, true, 10); });
+        verificaRespingere([x] { (void)AcumulatorLitiu("Baterie", 24, 2, true, x); });
+        verificaRespingere([x] { (void)ActuatorSera("Pompa", 24, 2, true, "Irigare", x); });
+        verificaRespingere([x] { (void)PanouSolar("Panou", 24, 2, true, x, 1, 30); });
+    }
+    PanouSolar panou("Panou", 24, 2, true, 0.2, 1, 0);
+    const SenzorMonitorizare senzor("Sol", 24, 0.05, true, "Umiditate", 30, 0);
+    for (double x : {nanValue, infinit, -infinit}) {
+        verificaRespingere([&] { (void)panou.simuleazaFunctionare(x, 24); });
+        verificaRespingere([&] { (void)panou.simuleazaFunctionare(500, x); });
+        verificaRespingere([&] { (void)senzor.necesitaIrigare(x); });
+    }
+    const double noaptea = panou.simuleazaFunctionare(0, 24);
+    assert(noaptea == 0);
+}
+}
+
 int main() {
+    verificaParametriElectrici();
     // =========================================================================
     // PARTEA 1: Testare ModulTeoretic
     // =========================================================================

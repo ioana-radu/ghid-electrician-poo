@@ -1,5 +1,6 @@
 #include "ComponentaElectronica.h"
 
+#include <cmath>
 #include <iostream>
 #include <utility>
 
@@ -11,11 +12,11 @@ void ComponentaElectronica::valideazaParametriBaza() const {
     if (denumire.empty()) {
         throw ConfiguratieInvalidaException("Denumirea componentei nu poate fi vida!");
     }
-    if (tensiuneNominala <= 0.0) {
-        throw TensiuneInvalidaException("Tensiunea nominala trebuie sa fie strict pozitiva!");
+    if (!std::isfinite(tensiuneNominala) || tensiuneNominala <= 0.0) {
+        throw TensiuneInvalidaException("Tensiunea nominala trebuie sa fie finita si strict pozitiva!");
     }
-    if (curentMaxim <= 0.0) {
-        throw ConfiguratieInvalidaException("Curentul maxim suportat trebuie sa fie strict pozitiv!");
+    if (!std::isfinite(curentMaxim) || curentMaxim <= 0.0) {
+        throw ConfiguratieInvalidaException("Curentul maxim suportat trebuie sa fie finit si strict pozitiv!");
     }
 }
 
@@ -68,8 +69,8 @@ void ComponentaElectronica::marcheazaDefecta() {
 }
 
 bool ComponentaElectronica::verificaCompatibilitateTensiune(double tensiuneCircuit) const {
-    if (tensiuneCircuit < 0.0) {
-        throw TensiuneInvalidaException("Tensiunea aplicata in circuit nu poate fi negativa!");
+    if (!std::isfinite(tensiuneCircuit) || tensiuneCircuit < 0.0) {
+        throw TensiuneInvalidaException("Tensiunea aplicata in circuit trebuie sa fie finita si nenegativa!");
     }
     // O marja de toleranta sigura de maxim +15% peste tensiunea nominala
     return tensiuneCircuit <= tensiuneNominala * 1.15;

@@ -89,6 +89,9 @@ bool SenzorMonitorizare::necesitaIrigare(double citire) const {
     if (!getEsteFunctionala()) {
         throw ComponentaDefectaException("Senzorul '" + getDenumire() + "' nu poate comanda irigarea.");
     }
+    if (!std::isfinite(citire)) {
+        throw ConfiguratieInvalidaException("Citirea senzorului trebuie sa fie finita.");
+    }
     return !calibrare->atingePragul(citire);
 }
 
