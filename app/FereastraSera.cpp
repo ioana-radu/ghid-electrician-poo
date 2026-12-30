@@ -1,11 +1,48 @@
 #include "FereastraSera.h"
+#include "HartaSera.h"
 
 #include <SFML/Graphics.hpp>
 #include <algorithm>
 #include <cmath>
+#include <fstream>
 #include <stdexcept>
 
 namespace {
+using Zona = HartaSera::Zona;
+
+bool esteIntrare(Zona zona) {
+    return zona == Zona::Atelier || zona == Zona::Laborator || zona == Zona::Sera;
+}
+
+sf::String indicatie(Zona zona) {
+    switch (zona) {
+        case Zona::Atelier: return U"E   Atelier";
+        case Zona::Laborator: return U"E   Laborator";
+        case Zona::Sera: return U"E   Sera inteligentă";
+        case Zona::Pod: return U"Pod   →   Seră";
+        default: return U"WASD / Săgeți   Mers";
+    }
+}
+
+void deplaseaza(HartaSera& traseu, float secunde, float& rest) {
+    using Tasta = sf::Keyboard::Key;
+    const auto apasata = [](Tasta a, Tasta b) {
+        return sf::Keyboard::isKeyPressed(a) || sf::Keyboard::isKeyPressed(b);
+    };
+    const int dx = apasata(Tasta::D, Tasta::Right) - apasata(Tasta::A, Tasta::Left);
+    const int dy = apasata(Tasta::S, Tasta::Down) - apasata(Tasta::W, Tasta::Up);
+    if (dx == 0 && dy == 0) {
+        rest = 0.f;
+        return;
+    }
+    constexpr float viteza = 62.f;
+    rest += viteza * std::min(secunde, 0.1f) / (dx != 0 && dy != 0 ? std::sqrt(2.f) : 1.f);
+    while (rest >= 1.f) {
+        traseu.pas(dx, dy);
+        rest -= 1.f;
+    }
+}
+
 std::filesystem::path cautaFont() {
     for (const auto* cale : {"C:/Windows/Fonts/segoeuib.ttf",
                              "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
@@ -66,8 +103,13 @@ void deschideFereastra(const std::filesystem::path& directorDate) {
     sf::RectangleShape bara({480, 24});
     bara.setPosition({0, 246});
     bara.setFillColor(sf::Color(10, 32, 36, 240));
-    bool inLaborator = false;
+    std::ifstream fisier(imagini / "traseu.txt");
+    HartaSera traseu(fisier);
+    Zona interior = Zona::Drum;
+    sf::Clock ceas;
+    float rest = 0.f;
     while (fereastra.isOpen()) {
+        const auto secunde = ceas.restart().asSeconds();
         while (const auto eveniment = fereastra.pollEvent()) {
             if (eveniment->is<sf::Event::Closed>()) {
                 return;
@@ -79,13 +121,20 @@ void deschideFereastra(const std::filesystem::path& directorDate) {
                 if (tasta->code == sf::Keyboard::Key::Escape) {
                     return;
                 }
-                if (tasta->code == sf::Keyboard::Key::Enter) {
-                    inLaborator = !inLaborator;
+                if (tasta->code == sf::Keyboard::Key::Enter || tasta->code == sf::Keyboard::Key::E) {
+                    if (esteIntrare(interior)) {
+                        interior = Zona::Drum;
+                    } else if (esteIntrare(traseu.zonaCurenta())) {
+                        interior = traseu.zonaCurenta();
+                    }
                 }
             }
         }
         fereastra.clear(sf::Color(8, 24, 28));
-        if (inLaborator) {
+        if (fereastra.hasFocus() && !esteIntrare(interior)) {
+            deplaseaza(traseu, secunde, rest);
+        }
+        if (interior == Zona::Laborator) {
             plaseaza(fereastra, laborator, {0, 0});
             mesaj(fereastra, font, U"Legea lui Ohm", {220, 62}, 16, crem);
             mesaj(fereastra, font, U"U = R × I", {220, 90}, 21, galben);
@@ -96,11 +145,24 @@ void deschideFereastra(const std::filesystem::path& directorDate) {
             plaseaza(fereastra, panou, {394, 142});
             plaseaza(fereastra, pompa, {366, 135});
             plaseaza(fereastra, senzor, {362, 163});
-            plaseaza(fereastra, ucenica, {199, 135});
+            plaseaza(fereastra, ucenica, {static_cast<float>(traseu.pozitieX() - 9),
+                                        static_cast<float>(traseu.pozitieY() - 32)});
+            if (interior == Zona::Atelier || interior == Zona::Sera) {
+                sf::RectangleShape panouInfo({300, 82});
+                panouInfo.setPosition({90, 35});
+                panouInfo.setFillColor(sf::Color(10, 32, 36, 245));
+                fereastra.draw(panouInfo);
+                const bool atelier = interior == Zona::Atelier;
+                mesaj(fereastra, font, atelier ? U"Atelier de reparații" : U"Sera inteligentă",
+                      {240, 56}, 15, galben);
+                mesaj(fereastra, font, atelier ? U"Aici vei repara senzorul și pompa." : U"Aici vei monta piesele circuitului.",
+                      {240, 79}, 12, crem);
+                mesaj(fereastra, font, U"Studiază lecțiile la laborator.", {240, 98}, 11, crem);
+            }
         }
         fereastra.draw(bara);
-        mesaj(fereastra, font, inLaborator ? U"Laborator" : U"Sera inteligentă", {72, 258}, 12, galben);
-        mesaj(fereastra, font, inLaborator ? U"Enter   Înapoi la hartă" : U"Enter   Intră în laborator",
+        mesaj(fereastra, font, interior == Zona::Laborator ? U"Laborator" : U"Harta serei", {72, 258}, 12, galben);
+        mesaj(fereastra, font, esteIntrare(interior) ? sf::String(U"E   Înapoi la hartă") : indicatie(traseu.zonaCurenta()),
               {254, 258}, 11, crem);
         mesaj(fereastra, font, U"Esc   Meniu", {429, 258}, 11, crem);
         fereastra.display();

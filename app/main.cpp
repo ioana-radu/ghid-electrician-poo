@@ -22,7 +22,7 @@ int main(int argc, char* argv[]) {
     for (;;) {
         std::cout << "1) Joaca misiunea\n2) Demonstratie Tema 2\n";
 #ifdef GHID_SFML
-        std::cout << "3) Exploreaza harta si laboratorul (previzualizare)\n";
+        std::cout << "3) Exploreaza harta serei (WASD / sageti, E pentru interactiune)\n";
 #endif
         std::cout << "0) Iesire\n> " << std::flush;
         if (!std::getline(std::cin, alegere) || alegere == "0") {
