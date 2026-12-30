@@ -626,13 +626,18 @@ int ruleazaDemoArhitectura(const std::filesystem::path& directorDate, std::ostre
 
         const IrigareDupaUmiditate automata;
         const IrigareProgramata programata;
+        BilantEnergetic totalAutomat;
+        BilantEnergetic totalProgramat;
         for (const auto& valori : date.at("intervale")) {
             const IntervalSera interval(valori.at("radiatie").get<double>(), valori.at("umiditate").get<double>(),
                                        valori.at("durata").get<double>(), valori.at("irigare").get<double>());
             const auto bilantAutomat = circuit.simuleazaSarcinaCircuit(interval, automata);
+            const auto bilantProgramat = circuit.simuleazaSarcinaCircuit(interval, programata);
+            totalAutomat += bilantAutomat;
+            totalProgramat += bilantProgramat;
             out << "\nRadiatie: " << interval.radiatieWmp() << " W/m^2.\n"
                 << "Automat: " << bilantAutomat << "\nProgramat: "
-                << circuit.simuleazaSarcinaCircuit(interval, programata) << '\n';
+                << bilantProgramat << '\n';
             const double deficit = std::max(0.0, -bilantAutomat.valoareNumerica());
             if (deficit > 0) {
                 for (const auto& componenta : componente) {
@@ -645,6 +650,9 @@ int ruleazaDemoArhitectura(const std::filesystem::path& directorDate, std::ostre
                 }
             }
         }
+
+        out << "\nTotal pe aceleasi intervale, inainte de folosirea rezervei:\n"
+            << "Automat: " << totalAutomat << "\nProgramat: " << totalProgramat << '\n';
 
         CircuitElectric copie(circuit);
         copie.optimizeazaSauCalibreazaEchipamente();

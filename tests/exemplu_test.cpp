@@ -19,6 +19,32 @@
 #include "SenzorMonitorizare.h"
 
 namespace {
+void verificaOperatoriBilant() {
+    BilantEnergetic primul;
+    std::istringstream intrare("100 30");
+    intrare >> primul;
+    assert(!intrare.fail());
+    const BilantEnergetic alDoilea(EnergieWh(10), EnergieWh(20));
+    const auto suma = primul + alDoilea;
+    assert(primul.valoareNumerica() == 70);
+    assert(alDoilea.valoareNumerica() == -10);
+    assert(suma.valoareNumerica() == 60);
+    primul += alDoilea;
+    assert(primul.valoareNumerica() == suma.valoareNumerica());
+    std::ostringstream afisare;
+    afisare << primul;
+    assert(afisare.str().find("Productie: 110 Wh") != std::string::npos);
+    assert(afisare.str().find("Consum: 50 Wh") != std::string::npos);
+    for (const auto* text : {"-1 5", "5 -1", "3", "7 abc"}) {
+        std::istringstream dateInvalide(text);
+        dateInvalide >> primul;
+        assert(dateInvalide.fail());
+        std::ostringstream dupa;
+        dupa << primul;
+        assert(dupa.str() == afisare.str());
+    }
+}
+
 void verificaParametriElectrici() {
     const auto verificaRespingere = [](const auto& operatie) {
         const int initial = ComponentaElectronica::getContorComponente();
@@ -53,6 +79,7 @@ void verificaParametriElectrici() {
 }
 
 int main() {
+    verificaOperatoriBilant();
     verificaParametriElectrici();
     // =========================================================================
     // PARTEA 1: Testare ModulTeoretic
