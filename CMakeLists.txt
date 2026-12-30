@@ -31,6 +31,28 @@ include(cmake/RegisterTests.cmake)
 
 # External dependencies with FetchContent
 
+option(GHID_SFML "Build the graphical preview alongside the console menu" ${WIN32})
+function(configure_sfml)
+    include(FetchContent)
+    # Keep the application portable even in shared builds of the other targets.
+    set(BUILD_SHARED_LIBS OFF)
+    set(SFML_BUILD_AUDIO OFF CACHE BOOL "")
+    set(SFML_BUILD_NETWORK OFF CACHE BOOL "")
+    FetchContent_Declare(SFML
+        SYSTEM EXCLUDE_FROM_ALL
+        URL https://github.com/SFML/SFML/archive/refs/tags/3.1.0.tar.gz
+        URL_HASH SHA256=91209a112c2bd0bc6f4ce0d5f3e413cfb48b57c0de59f5507dc81f71b1ad7a5c
+        TLS_VERIFY ON)
+    FetchContent_MakeAvailable(SFML)
+    if(TARGET freetype)
+        # Avoid collisions between private C macros in combined FreeType sources.
+        set_target_properties(freetype PROPERTIES UNITY_BUILD OFF)
+    endif()
+endfunction()
+if(GHID_SFML)
+    configure_sfml()
+endif()
+
 # include(FetchContent)
 #
 # set(FETCHCONTENT_QUIET OFF CACHE INTERNAL "Override verbose output" FORCE)
@@ -128,6 +150,11 @@ target_include_directories(${MAIN_LIBRARY_NAME} SYSTEM PRIVATE
 # Link libraries
 
 target_link_libraries(${MAIN_EXECUTABLE_NAME} PRIVATE ${MAIN_LIBRARY_NAME})
+if(GHID_SFML)
+    target_sources(${MAIN_EXECUTABLE_NAME} PRIVATE app/FereastraSera.cpp)
+    target_compile_definitions(${MAIN_EXECUTABLE_NAME} PRIVATE GHID_SFML)
+    target_link_libraries(${MAIN_EXECUTABLE_NAME} PRIVATE SFML::Graphics)
+endif()
 
 # target_link_directories(${MAIN_EXECUTABLE_NAME} PRIVATE ${<SomeLib>_BINARY_DIR}/lib)
 # target_link_libraries(${MAIN_EXECUTABLE_NAME} <SomeLib>)
